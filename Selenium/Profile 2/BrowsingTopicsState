@@ -1,0 +1,27 @@
+{
+   "epochs": [ {
+      "calculation_time": "13407548241777018",
+      "config_version": 2,
+      "model_version": "5",
+      "padded_top_topics_start_index": 0,
+      "taxonomy_version": 2,
+      "top_topics_and_observing_domains": [ {
+         "hashed_domains": [  ],
+         "topic": 557
+      }, {
+         "hashed_domains": [  ],
+         "topic": 296
+      }, {
+         "hashed_domains": [  ],
+         "topic": 560
+      }, {
+         "hashed_domains": [  ],
+         "topic": 162
+      }, {
+         "hashed_domains": [  ],
+         "topic": 608
+      } ]
+   } ],
+   "hex_encoded_hmac_key": "08A06FFFAACADF78F5EFA5C556A17A1E3978117DBF0DB5C4777F358A7320CEC9",
+   "next_scheduled_calculation_time": "13408153041831352"
+}

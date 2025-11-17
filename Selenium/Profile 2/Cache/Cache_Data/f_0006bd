@@ -1,0 +1,1117 @@
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+
+<head id="ctl00_mainHeader"><title>
+	Metal Alloy Elemental Composition Search
+</title><meta http-equiv="Content-Style-Type" content="text/css" /><meta http-equiv="Content-Language" content="en" />
+
+        <script src="/includes/flash.js" type="text/javascript"></script>
+
+        <script src="/includes/prototype.js" type="text/javascript"></script>
+        <!-- script src="/includes/scriptaculous/effects.js" type="text/javascript"></script -->
+        <script src="/includes/matweb.js" type="text/javascript"></script>
+        <link rel="stylesheet" href="/includes/main.css" />
+
+        <script type="text/javascript">
+
+                function _onload(){
+                        matweb.debug = false; // ;
+                        //matweb.writeOverlay();
+                }
+
+                function _onkeydown(evt){
+                        //PREVENT GLOBAL AUTO-SUBMIT OF FORMS
+                        return matweb.DisableAutoSubmit(evt);
+                }
+
+                //EXAMPLE USAGE:
+                //matweb.register_onload(function(){alert("hello from onload event");});
+                //matweb.writeOverlay();
+
+
+        </script>
+
+        <style type="text/css" media="screen">
+        @import url("/ad_IES/css/styles.css");
+        </style>
+<meta name="DESCRIPTION" content="Metal Alloy Composition Search by constituent element chemistry leads to property data for ferrous (stainless steel, cast iron, tool steel, alloy steel) and nonferrous metals (beryllium, nickel, copper, aluminum, ytitanium), superalloys including Inconel, Invar and Nimonic alloys, and other engineering materials." /><meta name="KEYWORDS" content="superalloy, chromium alloys, nickel alloys, iron, Invar, Nimonic, Inconel, metal compositions, alloying elements, chemical compositions, high purity metals, aluminum,   molybdenum, sulfur, sulphur, titanium, tungsten, zirconium, beryllium, cesium, cobalt, copper, dysprosium, erbium, europium, gadolinium, gallium, germanium, gold, hafnium, holmium, indium, iridium, iron, lanthanum, lithium, lutetium, magnesium, manganese, neodymium, nickel, niobium, nitrogen, osmium, oxygen, palladium, phosphorus, platinum, potassium, praseodymium, rhenium, rhodium, rubidium, ruthenium, samarium, scandium, selenium, silicon, silver, strontium, tantalum, tin, uranium, vanadium, ytterbium, yttrium, zinc" /><style type="text/css">
+	.ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_0 { text-decoration:none; }
+	.ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_1 { color:Black; }
+	.ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_2 { padding:0px 3px 0px 3px; }
+
+</style></head>
+
+<body onload="_onload();" onkeydown="return _onkeydown(event);">
+
+<a id="Top"></a>
+
+<div id="divSiteName" style="position:absolute; top:0; left:0 ;">
+<a href="/index.aspx"><img src="/images/sitelive.gif" alt="" /></a>
+</div>
+
+<div id="divPopupOverlay" style="display:none;"></div>
+
+<div id="divPopupAlert" class="popupAlert" style="display:none;">
+        <table style="width:100%; height:100%; border-style:outset; border-width:5px; border-color:blue;" >
+                <tr><th style=" height:25px; background-color:Maroon; font-size:14px; color:White; "><span id="spanPopupAlertTitle">System Message</span></th></tr>
+                <tr><td style=" vertical-align:top; padding:3px; background-color:White;" id="tdPopupAlertMessage" ></td></tr>
+                <tr><td style=" height:25px; text-align:center; background-color:Silver;"><input type="button" id="btnPopupAlert" onclick="matweb.alertClose();" style="" value="OK" /></td></tr>
+        </table>
+</div>
+
+<form name="aspnetForm" method="post" action="CompositionSearch.aspx" id="aspnetForm">
+<div>
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__LASTFOCUS" id="__LASTFOCUS" value="" />
+<input type="hidden" name="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_ExpandState" id="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_ExpandState" value="ncnnnc" />
+<input type="hidden" name="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_SelectedNode" id="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_SelectedNode" value="" />
+<input type="hidden" name="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_PopulateLog" id="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_PopulateLog" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUKLTI1OTk4MjM2NQ9kFgJmD2QWAgIBD2QWKgIBD2QWAmYPFgIeBFRleHQFZ0RhdGEgc2hlZXRzIGZvciBvdmVyIDxzcGFuIGNsYXNzPSJncmVldGluZyI+MTg1LDAwMDwvc3Bhbj4gIG1ldGFscywgcGxhc3RpY3MsIGNlcmFtaWNzLCBhbmQgY29tcG9zaXRlcy5kAgIPZBYCZg8WAh8ABQRIT01FZAIDD2QWAmYPFgIfAAUGU0VBUkNIZAIED2QWAmYPFgIfAAUFVE9PTFNkAgUPZBYCZg8WAh8ABQlTVVBQTElFUlNkAgYPZBYCZg8WAh8ABQdGT0xERVJTZAIHD2QWAmYPFgIfAAUIQUJPVVQgVVNkAggPZBYCZg8WAh8ABQNGQVFkAgkPZBYCZg8WAh8ABQdBQ0NPVU5UZAIKD2QWAmYPFgIfAAUGTE9HIElOZAILDxBkZBYBZmQCDA9kFgJmDxYCHwAFCFNlYXJjaGVzZAIND2QWAmYPFgIfAAUIQWR2YW5jZWRkAg4PZBYCZg8WAh8ABQhDYXRlZ29yeWQCDw9kFgJmDxYCHwAFCFByb3BlcnR5ZAIQD2QWAmYPFgIfAAUGTWV0YWxzZAIRD2QWAmYPFgIfAAUKVHJhZGUgTmFtZWQCEg9kFgJmDxYCHwAFDE1hbnVmYWN0dXJlcmQCEw9kFgICAQ9kFgJmDxYCHwAFGVJlY2VudGx5IFZpZXdlZCBNYXRlcmlhbHNkAhUPZBYOAgIPZBYCZg8WAh8ABYMCPGEgaHJlZj0iL2NsaWNrdGhyb3VnaC5hc3B4P2FkZGF0YWlkPTUxNSI+PGltZyBzcmM9Ii9pbWFnZXMvYXNzZXRzL09ubGluZS1NZXRhbHMtTG9nby5wbmciIHdpZHRoPTMwMCBoZWlnaHQ9NzIgYm9yZGVyPTAgYWx0PSJPbmxpbmUgTWV0YWxzIj48L2E+PGJyPlZpc2l0IDxhIGhyZWY9Ii9jbGlja3Rocm91Z2guYXNweD9hZGRhdGFpZD01MTUiPk9ubGluZSBNZXRhbHM8L2E+IGZvciBmYXN0IHNlcnZpY2U8YnI+b24gc21hbGwgcXVhbnRpdHkgb3JkZXJzLmQCAw9kFgICAg8WAh4Fc3R5bGUFGWRpc3BsYXk6bm9uZTt3aWR0aDoyNTBweDsWBgIBD2QWAmYPZBYCZg8PFgIfAAUSRGF0YSBJbnB1dCBQcm9ibGVtZGQCAw8PFgIfAGVkZAIFDxYCHgV2YWx1ZQUCT0tkAgUPDxYEHghDbGllbnRJRAIBHgpMYW5ndWFnZUlEAgFkFgJmDxQrAAkPFg4eF1BvcHVsYXRlTm9kZXNGcm9tQ2xpZW50Zx4SRW5hYmxlQ2xpZW50U2NyaXB0Zx4JU2hvd0xpbmVzZx4ITm9kZVdyYXBnHg1OZXZlckV4cGFuZGVkZB4MU2VsZWN0ZWROb2RlZB4JTGFzdEluZGV4AgZkFggeC05vZGVTcGFjaW5nGwAAAAAAAAAAAQAAAB4JRm9yZUNvbG9yCiMeEUhvcml6b250YWxQYWRkaW5nGwAAAAAAAAhAAQAAAB4EXyFTQgKEgBhkZGRkZGQUKwAHBRcwOjAsMDoxLDA6MiwwOjMsMDo0LDA6NRQrAAIWDB8ABSVFbGVjdHJvbmljL01hZ25ldGljIEFsbG95ICgzMTkgbWF0bHMpHgVWYWx1ZQUDMjQ1HghFeHBhbmRlZGgeDFNlbGVjdEFjdGlvbgsqLlN5c3RlbS5XZWIuVUkuV2ViQ29udHJvbHMuVHJlZU5vZGVTZWxlY3RBY3Rpb24CHgtOYXZpZ2F0ZVVybAVKamF2YXNjcmlwdDpNYXRHcm91cFNlbGVjdGVkKCdFbGVjdHJvbmljL01hZ25ldGljIEFsbG95ICgzMTkgbWF0bHMpJywnMjQ1JykeEFBvcHVsYXRlT25EZW1hbmRoZBQrAAIWDB8ABRpGZXJyb3VzIE1ldGFsICg3MTgyIG1hdGxzKR8QBQMxNzYfEWgfEgsrBAIfEwU/amF2YXNjcmlwdDpNYXRHcm91cFNlbGVjdGVkKCdGZXJyb3VzIE1ldGFsICg3MTgyIG1hdGxzKScsJzE3NicpHxRnZBQrAAIWDB8ABRhJbnRlcm1ldGFsbGljICg0OCBtYXRscykfEAUDMjUxHxFoHxILKwQCHxMFPWphdmFzY3JpcHQ6TWF0R3JvdXBTZWxlY3RlZCgnSW50ZXJtZXRhbGxpYyAoNDggbWF0bHMpJywnMjUxJykfFGhkFCsAAhYMHwAFKk1ldGFsIEZvYW0sIE1lc2gsIG9yIEhvbmV5Y29tYiAoMTM4IG1hdGxzKR8QBQMxODIfEWgfEgsrBAIfEwVPamF2YXNjcmlwdDpNYXRHcm91cFNlbGVjdGVkKCdNZXRhbCBGb2FtLCBNZXNoLCBvciBIb25leWNvbWIgKDEzOCBtYXRscyknLCcxODInKR8UaGQUKwACFgwfAAUiTWV0YWwgTWF0cml4IENvbXBvc2l0ZSAoMzk2IG1hdGxzKR8QBQMxODMfEWgfEgsrBAIfEwVHamF2YXNjcmlwdDpNYXRHcm91cFNlbGVjdGVkKCdNZXRhbCBNYXRyaXggQ29tcG9zaXRlICgzOTYgbWF0bHMpJywnMTgzJykfFGhkFCsAAhYMHwAFHU5vbmZlcnJvdXMgTWV0YWwgKDkzNTQgbWF0bHMpHxAFAzE3Nx8RaB8SCysEAh8TBUJqYXZhc2NyaXB0Ok1hdEdyb3VwU2VsZWN0ZWQoJ05vbmZlcnJvdXMgTWV0YWwgKDkzNTQgbWF0bHMpJywnMTc3JykfFGdkZAILD2QWAmYPZBYEAgEPZBYCZg8QD2QWAh4Ib25jaGFuZ2UFSV9fZG9Qb3N0QmFjaygiY3RsMDBfQ29udGVudE1haW5fdWNQcm9wZXJ0eURyb3Bkb3duMV9kcnBQcm9wZXJ0eUxpc3QiLCIiKTsQFXcOIC0tIHNlbGVjdCAtLSAMQWN0aW5pdW0sIEFjDEFsdW1pbnVtLCBBbA1BbWVyaWNpdW0sIEFtDEFudGltb255LCBTYglBcmdvbiwgQXILQXJzZW5pYywgQXMMQXN0YXRpbmUsIEF0CkJhcml1bSwgQmENQmVya2VsaXVtLCBCaw1CZXJ5bGxpdW0sIEJlC0Jpc211dGgsIEJpC0JvaHJpdW0sIEJoCEJvcm9uLCBCC0Jyb21pbmUsIEJyC0NhZG1pdW0sIENkC0NhbGNpdW0sIENhD0NhbGlmb3JuaXVtLCBDZglDYXJib24sIEMKQ2VyaXVtLCBDZQpDZXNpdW0sIENzDENobG9yaW5lLCBDbAxDaHJvbWl1bSwgQ3IKQ29iYWx0LCBDbw1Db3Blcm5pdW0sIENuCkNvcHBlciwgQ3UKQ3VyaXVtLCBDbRBEYXJtc3RhZHRpdW0sIERzC0R1Ym5pdW0sIERiDkR5c3Byb3NpdW0sIER5D0VpbnN0ZWluaXVtLCBFcwpFcmJpdW0sIEVyDEV1cm9waXVtLCBFdQtGZXJtaXVtLCBGbQ1GbGVyb3ZpdW0sIEZsC0ZsdW9yaW5lLCBGDEZyYW5jaXVtLCBGcg5HYWRvbGluaXVtLCBHZAtHYWxsaXVtLCBHYQ1HZXJtYW5pdW0sIEdlCEdvbGQsIEF1C0hhZm5pdW0sIEhmC0hhc3NpdW0sIEhzCkhlbGl1bSwgSGULSG9sbWl1bSwgSG8LSHlkcm9nZW4sIEgKSW5kaXVtLCBJbglJb2RpbmUsIEkLSXJpZGl1bSwgSXIISXJvbiwgRmULS3J5cHRvbiwgS3INTGFudGhhbnVtLCBMYQ5MYXdyZW5jaXVtLCBMcghMZWFkLCBQYgtMaXRoaXVtLCBMaQ9MaXZlcm1vcml1bSwgTHYMTHV0ZXRpdW0sIEx1DU1hZ25lc2l1bSwgTWcNTWFuZ2FuZXNlLCBNbg5NZWl0bmVyaXVtLCBNdA9NZW5kb2xldml1bSwgTWQLTWVyY3VyeSwgSGcOTW9seWJkZW51bSwgTW8NTW9zY292aXVtLCBNYw1OZW9keW1pdW0sIE5kCE5lb24sIE5lDU5lcHR1bml1bSwgTnAKTmlja2VsLCBOaQxOaWhvbml1bW4gTmgbTmlvYml1bSwgTmIgKENvbHVtYml1bSwgQ2IpC05pdHJvZ2VuLCBODE5vYmVsaXVtLCBObw1PZ2FuZXNzb24sIE9nCk9zbWl1bSwgT3MJT3h5Z2VuLCBPDVBhbGxhZGl1bSwgUGQNUGhvc3Bob3J1cywgUAxQbGF0aW51bSwgUHQNUGx1dG9uaXVtLCBQdQxQb2xvbml1bSwgUG8MUG90YXNzaXVtLCBLEFByYXNlb2R5bWl1bSwgUHIOUHJvbWV0aGl1bSwgUG0QUHJvdGFjdGluaXVtLCBQYQpSYWRpdW0sIFJhCVJhZG9uLCBSbgtSaGVuaXVtLCBSZQtSaG9kaXVtLCBSaA9Sb2VudGdlbml1bSwgUmcMUnViaWRpdW0sIFJiDVJ1dGhlbml1bSwgUnURUnV0aGVyZm9yZGl1bSwgUmYMU2FtYXJpdW0sIFNtDFNjYW5kaXVtLCBTYw5TZWFib3JnaXVtLCBTZwxTZWxlbml1bSwgU2ULU2lsaWNvbiwgU2kKU2lsdmVyLCBBZwpTb2RpdW0sIE5hDVN0cm9udGl1bSwgU3IJU3VsZnVyLCBTDFRhbnRhbHVtLCBUYQ5UZWNobmV0aXVtLCBUYw1UZWxsdXJpdW0sIFRlDlRlbm5lc3NpbmUsIFRzC1RlcmJpdW0sIFRiDFRoYWxsaXVtLCBUbAtUaG9yaXVtLCBUaAtUaHVsaXVtLCBUbQdUaW4sIFNuDFRpdGFuaXVtLCBUaQtUdW5nc3RlbiwgVwpVcmFuaXVtLCBVC1ZhbmFkaXVtLCBWCVhlbm9uLCBYZQ1ZdHRlcmJpdW0sIFliCll0dHJpdW0sIFkIWmluYywgWm4NWmlyY29uaXVtLCBachV3ATADODM1AzgzNwM4NDEDOTQ2BDEwNjMDODQyBDEwNjQDODQ3Azg1MgM4NDkDODUxBDEwNjUDODQ1BDEwNjYDODU5Azg1NQM4NjIDODU0Azg2MQM4NjkDOTg1Azg2NwM4NjQEMTA4MwM4NzADODYzBDEwODEEMTA2NwM4NzEDODczAzg3MgM4NzQDODgwBDEwODUDOTgwAzg4MQM4ODYDODg1Azg4NwM4NDQDODg5BDEwNjgEMTA2OQM4OTEDODg4Azg5MgQxMDcwAzg5MwM4NzUEMTA3MQM4OTgEMTA3MgM5MzEDODk5BDEwODcDOTAxAzkwMgM5MDQEMTA3MwQxMDc0Azg5MAM5MDUEMTA4NgM5MTYEMTA3NQM5MTkDOTE3BDEwODQDOTE0AzkwOAQxMDc2BDEwODkDOTIzAzkyMAM5MzIDOTI3AzkzNgM5MzcDOTM0Azg5NAM5MzUDOTMzAzkyOQM5MzkEMTA3NwM5NDIDOTQzBDEwODIDOTQxAzk0NAQxMDc4Azk1MwM5NDcEMTA3OQM5NDgDOTQ5AzgzNgM5MDkDOTU1Azk0NQM5NTYDOTU4Azk1OQQxMDg4Azk1NwM5NjQDOTYwAzk2NQM5NTQDOTYxAzk3MQM5NjgDOTY5BDEwODADOTc1Azk3MwM5NzYDOTc3FCsDd2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnZ2dnFgFmZAIDD2QWCmYPDxYCHgdWaXNpYmxlaGRkAgQPEGRkFgBkAggPEGRkFgBkAgoPEGRkFgBkAhIPZBYEAgEPEGRkFgBkAgMPZBYCAgUPEGRkFgBkAgwPZBYCZg9kFgQCAQ9kFgJmDxAPZBYCHxUFSV9fZG9Qb3N0QmFjaygiY3RsMDBfQ29udGVudE1haW5fdWNQcm9wZXJ0eURyb3Bkb3duMl9kcnBQcm9wZXJ0eUxpc3QiLCIiKTsQFXcOIC0tIHNlbGVjdCAtLSAMQWN0aW5pdW0sIEFjDEFsdW1pbnVtLCBBbA1BbWVyaWNpdW0sIEFtDEFudGltb255LCBTYglBcmdvbiwgQXILQXJzZW5pYywgQXMMQXN0YXRpbmUsIEF0CkJhcml1bSwgQmENQmVya2VsaXVtLCBCaw1CZXJ5bGxpdW0sIEJlC0Jpc211dGgsIEJpC0JvaHJpdW0sIEJoCEJvcm9uLCBCC0Jyb21pbmUsIEJyC0NhZG1pdW0sIENkC0NhbGNpdW0sIENhD0NhbGlmb3JuaXVtLCBDZglDYXJib24sIEMKQ2VyaXVtLCBDZQpDZXNpdW0sIENzDENobG9yaW5lLCBDbAxDaHJvbWl1bSwgQ3IKQ29iYWx0LCBDbw1Db3Blcm5pdW0sIENuCkNvcHBlciwgQ3UKQ3VyaXVtLCBDbRBEYXJtc3RhZHRpdW0sIERzC0R1Ym5pdW0sIERiDkR5c3Byb3NpdW0sIER5D0VpbnN0ZWluaXVtLCBFcwpFcmJpdW0sIEVyDEV1cm9waXVtLCBFdQtGZXJtaXVtLCBGbQ1GbGVyb3ZpdW0sIEZsC0ZsdW9yaW5lLCBGDEZyYW5jaXVtLCBGcg5HYWRvbGluaXVtLCBHZAtHYWxsaXVtLCBHYQ1HZXJtYW5pdW0sIEdlCEdvbGQsIEF1C0hhZm5pdW0sIEhmC0hhc3NpdW0sIEhzCkhlbGl1bSwgSGULSG9sbWl1bSwgSG8LSHlkcm9nZW4sIEgKSW5kaXVtLCBJbglJb2RpbmUsIEkLSXJpZGl1bSwgSXIISXJvbiwgRmULS3J5cHRvbiwgS3INTGFudGhhbnVtLCBMYQ5MYXdyZW5jaXVtLCBMcghMZWFkLCBQYgtMaXRoaXVtLCBMaQ9MaXZlcm1vcml1bSwgTHYMTHV0ZXRpdW0sIEx1DU1hZ25lc2l1bSwgTWcNTWFuZ2FuZXNlLCBNbg5NZWl0bmVyaXVtLCBNdA9NZW5kb2xldml1bSwgTWQLTWVyY3VyeSwgSGcOTW9seWJkZW51bSwgTW8NTW9zY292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IENsDENocm9taXVtLCBDcgpDb2JhbHQsIENvDUNvcGVybml1bSwgQ24KQ29wcGVyLCBDdQpDdXJpdW0sIENtEERhcm1zdGFkdGl1bSwgRHMLRHVibml1bSwgRGIORHlzcHJvc2l1bSwgRHkPRWluc3RlaW5pdW0sIEVzCkVyYml1bSwgRXIMRXVyb3BpdW0sIEV1C0Zlcm1pdW0sIEZtDUZsZXJvdml1bSwgRmwLRmx1b3JpbmUsIEYMRnJhbmNpdW0sIEZyDkdhZG9saW5pdW0sIEdkC0dhbGxpdW0sIEdhDUdlcm1hbml1bSwgR2UIR29sZCwgQXULSGFmbml1bSwgSGYLSGFzc2l1bSwgSHMKSGVsaXVtLCBIZQtIb2xtaXVtLCBIbwtIeWRyb2dlbiwgSApJbmRpdW0sIEluCUlvZGluZSwgSQtJcmlkaXVtLCBJcghJcm9uLCBGZQtLcnlwdG9uLCBLcg1MYW50aGFudW0sIExhDkxhd3JlbmNpdW0sIExyCExlYWQsIFBiC0xpdGhpdW0sIExpD0xpdmVybW9yaXVtLCBMdgxMdXRldGl1bSwgTHUNTWFnbmVzaXVtLCBNZw1NYW5nYW5lc2UsIE1uDk1laXRuZXJpdW0sIE10D01lbmRvbGV2aXVtLCBNZAtNZXJjdXJ5LCBIZw5Nb2x5YmRlbnVtLCBNbw1Nb3Njb3ZpdW0sIE1jDU5lb2R5bWl1bSwgTmQITmVvbiwgTmUNTmVwdHVuaXVtLCBOcApOaWNrZWwsIE5pDE5paG9uaXVtbiBOaBtOaW9iaXVtLCBOYiAoQ29sdW1iaXVtLCBDYikLTml0cm9nZW4sIE4MTm9iZWxpdW0sIE5vDU9nYW5lc3NvbiwgT2cKT3NtaXVtLCBPcwlPeHlnZW4sIE8NUGFsbGFkaXVtLCBQZA1QaG9zcGhvcnVzLCBQDFBsYXRpbnVtLCBQdA1QbHV0b25pdW0sIFB1DFBvbG9uaXVtLCBQbwxQb3Rhc3NpdW0sIEsQUHJhc2VvZHltaXVtLCBQcg5Qcm9tZXRoaXVtLCBQbRBQcm90YWN0aW5pdW0sIFBhClJhZGl1bSwgUmEJUmFkb24sIFJuC1JoZW5pdW0sIFJlC1Job2RpdW0sIFJoD1JvZW50Z2VuaXVtLCBSZwxSdWJpZGl1bSwgUmINUnV0aGVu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ZXIgcGFydCBvZiB0aGUgbWFudWZhY3R1cmVy4oCZcyBzdGFuZGFyZCBwcm9kdWN0IGxpbmUgYWNjb3JkaW5nIHRvIG91ciBsYXRlc3QgaW5mb3JtYXRpb24uICBUaGVzZSBtYXRlcmlhbHMgbWF5IGJlIGF2YWlsYWJsZSBieSBzcGVjaWFsIG9yZGVyLCBpbiBkaXN0cmlidXRpb24gaW52ZW50b3J5LCBvciByZWluc3RhdGVkIGFzIGFuIGFjdGl2ZSBwcm9kdWN0LiAgRGF0YSBzaGVldHMgZnJvbSBtYXRlcmlhbHMgdGhhdCBhcmUgbm8gbG9uZ2VyIGF2YWlsYWJsZSByZW1haW4gaW4gTWF0V2ViIHRvIGFzc2lzdCB1c2VycyBpbiBmaW5kaW5nIHJlcGxhY2VtZW50IG1hdGVyaWFscy4gIA0KPGJyIC8+PGJyIC8+DQpVc2VycyBvZiBvdXIgQWR2YW5jZWQgU2VhcmNoIChyZWdpc3RyYXRpb24gcmVxdWlyZWQpIG1heSBleGNsdWRlIGRpc2NvbnRpbnVlZCBtYXRlcmlhbHMgZnJvbSBzZWFyY2ggcmVzdWx0cy5kZAIWD2QWAmYPFgIfAAVwPGEgaHJlZj0iL2NsaWNrdGhyb3VnaC5hc3B4P2FkZGF0YWlkPTI3NyIgY2xhc3M9ImZvb3RsaW5rIj48c3BhbiBjbGFzcz0iZm9vdCI+VHJhZGUmbmJzcDtQdWJsaWNhdGlvbnM8L3NwYW4+PC9hPmQYAQUeX19Db250cm9sc1JlcXVpcmVQb3N0QmFja0tleV9fFgMFMmN0bDAwJENvbnRlbnRNYWluJHVjTWF0R3JvdXBUcmVlX0xPRENTMSRtc1RyZWVWaWV3BRtjdGwwMCRDb250ZW50TWFpbiRidG5TdWJtaXQFGmN0bDAwJENvbnRlbnRNYWluJGJ0bkNsZWFyAnynGJMpxrGIkQ8/rjSxFBn0akQ=" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['aspnetForm'];
+if (!theForm) {
+    theForm = document.aspnetForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=M68BSyLvwBMHRYzsSV62mvczr7w5VyKnq2JbgqcAAU1ioThlC6FNEVBncBdaA4oqf8cXPzy7QERzajvFfM67hSR6S0w1&amp;t=638313619312541215" type="text/javascript"></script>
+
+
+<script src="/WebResource.axd?d=ClzPoKUn1iQnMGy7NeMJw70TvMayZ5w9nNmB7h_dY64i4BFFgjVcppyp69BFqhuzHctzc-rEantAjczzQ6UVMYkaWJw1&amp;t=638313619312541215" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+
+    function TreeView_PopulateNodeDoCallBack(context,param) {
+        WebForm_DoCallback(context.data.treeViewID,param,TreeView_ProcessNodeData,context,TreeView_ProcessNodeData,false);
+    }
+var ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_Data = null;//]]>
+</script>
+
+<script src="/ScriptResource.axd?d=148LWaywfmset9PYVR0m-KYXX9JfyGYGqOtIYBGEAzoJh5VhFBwSI6JxnmoNvgtlAprhvntpc6lTDbRMgdKxckUmc8m2qw_fOCsX0G9LC8ojUpw4cTHWXgfuT_vU6m2Kpv3mt01iCczrTE2-J5X6EeBa2281&amp;t=637769794779625837" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=v_V1UgDrDAchg8Zuc1FL4qkvmjt-bwap7ZxwVGGPleYiJ6zfDOTL6wtCmVvILjbwo_sqb2PMUTNkjO4vp6nd-E7WWXTPgSI5-nvn3YDnHrVk5bgVX4Qv6F0fV4wTSslmaLZ3k98tckojDLWAEI7jm8h0H4d7BoGYxkqsyh8-Iujfrjjm0&amp;t=637769794779625837" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=V7Zma3AISNyGTbHVRPw8svJ4Ub7xUUaeoKwImcvnuDiy-XBR331l3eTjiEP8J_QlX2qgyAHxZFLywNbNyZ50fJLVEOCjx11lIDJOiQxc0oGA3qi7XXiggiwEcIWwzb9j2Is1n1D9sU40Zusk35AtkqRKL3Y1&amp;t=633177911400000000" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=wOguQo_yd3hCG4ajcSXPC6-XdeL0hmYWSMaFjvMXt1CBqR9neJqTXyTfPki4lIz4B29Zz_83btvS12BY6KpBKT-AgP0eaXp7V3h6XRdjiozV5w_n3oQRZg5Yq1QW8UNGj0Cy9jsap_7EcU2M99CapUyVG6I1&amp;t=633177911400000000" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=MAJxSy62Z3EtRwHXuuMc8KC6PFmrPqmkpcwdpcPGeqtqUQyJ3FBQ3cFyYWN1zNID_ngA53aMZdG_dpRu3TRDH8-iqKAjPAcc2BWe63WYGrGbyHc9syJxR6lypTgvRaYmwwEmkLEsaGUniMurHc16yr1VrjmzG3HWOeu9UXNr23Wv2xzh0&amp;t=633177911400000000" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=ukx9eyyt483y_CGgCF1OToQPWzPYyCynhpMvhxN7idzW3WaKjHjpgAOcMgtXZIEcspnbyDEADdRWCSHB-hF39Ycl13KWsqdlOHElw2qgSkGmkL8iNH37htb0BNS0lxw6oHvtqYiVpw-nZeYoQ1NkgX2qXOI1&amp;t=633177911400000000" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=Ovkr-MWDypjnq0C7FVbNgOs-Mt3NaktNVf8SEOX721PoQ5mQqTM6S4igSQL1_PXvh96km3stLiqrorOgm8nnnUU6y6edTkhxmLiwfFtEXQEAAnFFQpUepgsxEd0ahMvWcDfEac0EE7J8iDb2rqSMTxk51ydfY-c-8zcKvo5Mrn83cvfN0&amp;t=633177911400000000" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=pKQF4iQYwkSn5cAwTNDM8ez4TLepowWnai-WD6NVL5h0ay9Qtt0a9vPCaI-KN9OHcv1fL8VnwxEDM6EAVtgZY06V8XJTlVrbmb8WlMvGmhwBeL3_SVtKKOS-QExY8AnVbTFl_wOknplhy8bz-9sIWNCh4XPq1WhRj7ALNAKaeruPhS7d0&amp;t=633177911400000000" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=uM6eUuIuIa_NiCgVrtwgqczDeqTqI37XalY8Ri_W2ZjXEzIKi84afVBjFk8gneIDXcFnw8yjCD1qhE8mzDTzAUSdKnbDte0yC23kMoyvxPyu7vRH9E-6JMZtE8-gELUPmoZdOZJ9nXitHKYBLw2P6skU1IkzFRegK74bETu2FdEtuaeR0&amp;t=633177911400000000" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=ewF5FMb1ckbNCdJ9rpE5xMSXy-WecqVGE8uma1_520KusuW7jTUE2tnPMG7JyR0FDIFqDUMQbsfTZlsQ0sD4YAW8MnN90GKIMPvzaP7eOG3ss8E050_l7Rpnaz7I_U3ITzBXkcJZIOPcI1PxOReT8FSeWmo1&amp;t=633177911400000000" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=3lB_EBCMPyiwzDhzWdoE-i4mLHhkIMbbkaLwMr-U1WcAoDqBHS-oYFn4gz3ZwnpzK_KZp97Ev8ZbiUNo7WMJ45h2xgOH59erMFo1BpNb87-yu3X0mFyWs5rB3ANm4lsVSIu7RZd7XUEwfZXzugJ3CoJqxvRqiTGLpcXquEF24hK3OUH-0&amp;t=633177911400000000" type="text/javascript"></script>
+<script src="../WebServices/Materials.asmx/js" type="text/javascript"></script>
+<script src="../WebServices/Folders.asmx/js" type="text/javascript"></script>
+<div>
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="019152BE" />
+</div>
+
+<!--
+The ScriptManager control is required for all ASP AJAX functionality - especially used by search pages.
+It generates the javascript required.
+Only one script manager is allowed on a page, and since this is the master page, this is the main script manager
+However, a ScriptManagerProxy control can be used to set properties and settings on indivual pages.
+For an example, see /WebControls/ucSearchResults.ascx
+-->
+<script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$ajxScriptManager', document.getElementById('aspnetForm'));
+Sys.WebForms.PageRequestManager.getInstance()._updateControls(['tctl00$ContentMain$ajxpnlProp1','tctl00$ContentMain$UpdatePanel2','tctl00$ContentMain$UpdatePanel3'], [], [], 90);
+//]]>
+</script>
+
+
+<table class="tabletight" style="width:100%; text-align:center;background-image: url(/images/gray.gif);">
+  <tr >
+    <td rowspan="2"><a href="/index.aspx"><img src="/images/logo1.gif" width="270" height="42" alt="MatWeb - Material Property Data"  /></a></td>
+
+                
+                <td style="text-align:right;vertical-align:middle; width:90%" ><span class='greeting'><span class='hiText'><a href ='/services/advertising.aspx'>Advertise with MatWeb!</a></span>&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+                <td style="text-align:right;vertical-align:middle; padding-right:5px;" ><a href='/membership/regstart.aspx'><img src='/images/buttons/btnRegisterBSF.gif' width="62" height="20" alt="Register Now" /></a></td>
+
+                
+  </tr>
+  <tr >
+    <td  align="left" valign="bottom" colspan="2"><span class="tagline">
+    
+    Data sheets for over <span class="greeting">185,000</span>  metals, plastics, ceramics, and composites.</span></td>
+  </tr>
+  <tr style="background-image:url(/images/blue.gif); background-color:#000099; " >
+    <td bgcolor="#000099"><a href="/index.aspx"><img src="/images/logo2.gif" width="270" height="23px" alt="MatWeb - Material Property Data" border="0" /></a></td>
+    <td class="topnavig8" style=" background-color:#000099;vertical-align:middle; text-align:right; white-space:nowrap;" colspan="2" align="right" valign="middle">
+        <a href="/index.aspx" class="topnavlink">HOME</a>&nbsp;&nbsp;&#8226;&nbsp;&nbsp;
+                        <a href="/search/search.aspx" class="topnavlink">SEARCH</a>&nbsp;&nbsp;&#8226;&nbsp;&nbsp;
+                        <a href="/tools/tools.aspx" class="topnavlink">TOOLS</a>&nbsp;&nbsp;&#8226;&nbsp;&nbsp;
+                        <a href="/reference/suppliers.aspx" class="topnavlink">SUPPLIERS</a>&nbsp;&nbsp;&#8226;&nbsp;&nbsp;
+                        <a href="/folders/ListFolders.aspx" class="topnavlink">FOLDERS</a>&nbsp;&nbsp;&#8226;&nbsp;&nbsp;
+                        <a href="/services/services.aspx" class="topnavlink">ABOUT US</a>&nbsp;&nbsp;&#8226;&nbsp;&nbsp;
+                        <a href="/reference/faq.aspx" class="topnavlink">FAQ</a>&nbsp;&nbsp;&#8226;&nbsp;&nbsp;
+                        
+                        <a href="/membership/login.aspx" class="topnavlink">LOG IN</a>
+                        
+                        &nbsp;
+                        
+                        &nbsp;
+    </td>
+  </tr>
+</table>
+
+<div id="divRecentMatls" class="tableborder tight" style=" display:none; position:absolute; top:95px; left:150px; width:400px; height:400px;" onmouseover="clearTimeout(tmrtmp);" onmouseout="tmrtmp=setTimeout('RecentMatls.Hide()', 800)">
+        <table class="headerblock tabletight" style="vertical-align:top; font-size:13px; width:100%;"><tr>
+                <td style="padding:3px;"> Recently Viewed Materials (most recent at top)</td>
+                <td style="padding:3px;text-align:right;"><input type="image" src="/images/buttons/btnCloseWhite.gif" onclick="RecentMatls.Hide();return false;" style="cursor:pointer;" />&nbsp;</td>
+        </tr></table>
+        <div id="divRecentMatlsBody" style="height:375px; overflow:auto; background-color:White;">
+
+                <table id="tblRecentMatls" class="tabledataformat tableloose" style="background-color:White;">
+    
+                <tr><td>
+                <p />
+                <a href="/membership/login.aspx">Login</a> to see your most recently viewed materials here.<p />
+                Or if you don't have an account with us yet, then <a href="/membership/regstart.aspx">click here to register.</a>
+                </td></tr>
+                
+                </table>
+
+        </div>
+</div>
+
+<script type="text/javascript">
+
+        var RecentMatls = new _RecentMatls();
+        var tmrtmp;
+
+        function _RecentMatls(){
+
+                var divRecentMatls;
+                var tblRecentMatls;
+                var trRecentMatlsRowTemplate;
+                var trRecentMatlsNoData;
+                var DataIsLoaded=false;
+
+                //Using prototype.js methods...
+                divRecentMatls = $("divRecentMatls");
+                tblRecentMatls = $("tblRecentMatls");
+    
+
+                divRecentMatls.style.display = "none";
+
+                this.Toggle = function(){
+                        //alert("Toggle()");
+                        if(divRecentMatls.style.display == "block"){this.Hide();}
+                        else{this.Show();}
+                }
+
+                this.Show = function(){
+                        //alert("Show()");
+                        divRecentMatls.style.display = "block";
+                        matweb.toggleSelect(divRecentMatls,0);
+                        if(!DataIsLoaded){
+            
+                        }
+                }
+
+                this.Hide = function(){
+                        //alert("Hide()");
+                        divRecentMatls.style.display = "none";
+                        matweb.toggleSelect(divRecentMatls,1);
+                }
+
+    
+
+        }//end class
+
+</script>
+
+<table class="tabletight t_ableborder t_ablegrid" style="width:100%;" >
+  <tr>
+   <td style="width:100%; height:27px; white-space:nowrap; text-align:left; vertical-align:middle;" class="tagline" >
+      <span class="navlink"><b>&nbsp;&nbsp;Searches:</b></span>
+      &nbsp;&nbsp;<a href="/search/AdvancedSearch.aspx" class="navlink"><span class="nav"><font color="#CC0000">Advanced</font></span></a>
+      &nbsp;|&nbsp;<a href="/search/MaterialGroupSearch.aspx" class="navlink"><span class="nav">Category</span></a>
+      &nbsp;|&nbsp;<a href="/search/PropertySearch.aspx" class="navlink"><span class="nav">Property</span></a>
+      &nbsp;|&nbsp;<a href="/search/CompositionSearch.aspx" class="navlink"><span class="nav">Metals</span></a>
+      &nbsp;|&nbsp;<a href="/search/SearchTradeName.aspx" class="navlink"><span class="nav">Trade Name</span></a>
+      &nbsp;|&nbsp;<a href="/search/SearchManufacturerName.aspx" class="navlink"><span class="nav">Manufacturer</span></a>
+                &nbsp;|&nbsp;<a href="javascript:RecentMatls.Toggle();" id="ctl00_lnkRecentMatls" class="navlink"><span class="nav"><font color="#CC0000">Recently Viewed Materials</font></span></a>
+    </td>
+
+    <td style="text-align:right; vertical-align:bottom; padding-right:5px;">
+
+      <table class="tabletight t_ableborder" ><tr>
+        <td style=" white-space:nowrap; vertical-align:bottom; " >
+                                        &nbsp;&nbsp;
+                                        <input name="ctl00$txtQuickText" type="text" id="ctl00_txtQuickText" style="width:100px;" maxlength="40" class="quicksearchinput" onkeydown="txtQuickText_OnKeyDown(event);" />
+                                        <input type="image" id="btnQuickTextSearch" style="vertical-align:top; width:60px; height:25px;" src="/images/buttons/btnSearch.gif" alt="Search" onclick="return btnQuickTextSearch_Click()"  />
+                                        <script type="text/javascript">
+
+                                                //SETUP THE AUTOPOST ON ENTER KEY EVENT FOR txtQuickText FIELD
+                                                //document.getElementById("ctl00_txtQuickText").onkeydown=txtQuickText_OnKeyDown;
+
+                                                function txtQuickText_OnKeyDown(evt){
+                                                        //SUBMIT THE FORM AS IF THE BUTTON WAS PUSHED
+                                                        //var UniqueID = "";
+                                                        var txtQuickText = document.getElementById('ctl00_txtQuickText');
+                                                        if(matweb.IsEnterKey(evt))
+                                                                if(checkSearchText(txtQuickText))
+                                                                        //matweb.DoPostBack(UniqueID, "");
+                                                                        window.location.href="/search/QuickText.aspx?SearchText=" + escape(txtQuickText.value);
+                                                        return false;
+                                                }
+
+                                                function btnQuickTextSearch_Click(){
+                                                        var txtQuickText = document.getElementById('ctl00_txtQuickText');
+                                                        if(checkSearchText(txtQuickText))
+                                                                window.location.href="/search/QuickText.aspx?SearchText=" + escape(txtQuickText.value);
+                                                        return false;
+                                                }
+
+                                                function checkSearchText(searchbox){
+                                                        searchbox.value = trim(searchbox.value);
+                                                        if(searchbox.value == ''){
+                                                                //alert('Please enter something to search for');
+                                                                matweb.alert('Please enter something to search for', 'Search Error');
+                                                                //searchbox.focus();
+                                                                return false;
+                                                        }
+                                                        return true;
+                                                }
+
+                                                function trim(s)  { return ltrim(rtrim(s)) }
+                                                function ltrim(s) { return s.replace(/^\s+/g, "") }
+                                                function rtrim(s) { return s.replace(/\s+$/g, "") }
+
+                                        </script>
+                                </td>
+                                </tr>
+                        </table>
+
+    </td>
+  </tr>
+  <tr style="background-image:url(/images/shad.gif);height:7px;" ><td colspan="2"></td></tr>
+</table>
+
+<!-- ====================================== MAIN CONTENT ============================================= -->
+<div style="vertical-align:top; padding-left:10px; padding-right:10px;" >
+
+
+
+
+
+
+
+	<center><a href="/clickthrough.aspx?addataid=515"><img src="/images/assets/Online-Metals-Logo.png" width=300 height=72 border=0 alt="Online Metals"></a><br>Visit <a href="/clickthrough.aspx?addataid=515">Online Metals</a> for fast service<br>on small quantity orders.
+</center>
+	
+	
+
+<div id="ctl00_ContentMain_ucModalPopup1_divPopupMessage" class="divPopupAlert" style="display:none;width:250px;">
+	<table >
+		<tr id="ctl00_ContentMain_ucModalPopup1_trTitleRow" class="divPopupAlert_TitleRow" style="cursor:move;">
+	<th><span id="ctl00_ContentMain_ucModalPopup1_lblTitle">Data Input Problem</span></th>
+</tr>
+
+		<tr class="divPopupAlert_ContentRow" ><td style="" ><span id="ctl00_ContentMain_ucModalPopup1_lblMessage"></span></td></tr>
+		<tr class="divPopupAlert_ButtonRow"><td><input name="ctl00$ContentMain$ucModalPopup1$btnOK" type="button" id="ctl00_ContentMain_ucModalPopup1_btnOK" value="OK" /></td></tr>
+	</table>
+</div>
+
+<input type="hidden" name="ctl00$ContentMain$ucModalPopup1$hndPopupControl" id="ctl00_ContentMain_ucModalPopup1_hndPopupControl" />
+
+
+	<table id="tblTitleArea" class="tabletight"><tr>
+		<td><h2><a href="#help"><img src="/images/buttons/iconHelp.gif" alt="" style="vertical-align:bottom;" /></a>Metal & Alloy Composition Search</h2></td>
+		<td style="vertical-align:middle; padding-left:25px;">
+			<div id="ctl00_ContentMain_ajxUpdateIndicator" style="display:none;">
+	
+					
+
+<div id="ucProgressIndicator" class="progressIndicator">
+Loading ...	<img src="/images/loading/LoadingProgressBar.gif" alt="" />
+</div>
+
+
+				
+</div>
+		</td>
+	</tr></table>
+
+	Try these other methods of searching:
+	<ul>
+		<li><a href="/search/SearchUNS.aspx">Metal Alloy UNS Number</a> - Select from the list of UNS numbers in MatWeb's database and find the matching data sheets.</li>
+	</ul>
+
+	<script type="text/javascript">
+		function MatGroupSelected(GroupText,MatGroupID){
+			//alert(GroupText);
+			//alert(MatGroupID);
+			div = $get("ctl00_ContentMain_divMatGroupName");
+			div.innerHTML = GroupText;
+			txtID = $get("ctl00_ContentMain_txtMatGroupID");
+			txtID.value = MatGroupID;
+			txtName = $get("ctl00_ContentMain_txtMatGroupText");
+			txtName.value = GroupText;
+		}
+	</script>
+
+	<table class="_tableborder" style="width:700px;">
+		<tr>
+			<td > 
+				<strong>Choose a Material Category</strong> (<span class="hiText">Optional</span>)
+				<div class="tableborder" style="width:300px; height:180px; overflow:scroll">
+				<a href="#ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_SkipLink"><img alt="Skip Navigation Links." src="/WebResource.axd?d=vAkieGj3ugBpu6CKp7dqvCP5iHLzPbUd2XME-h1vQcC6d5hLg7Vc1kNVzB8A45Ui3K9XZ9m3-E2pxsaJQYh2uMkAul41&amp;t=638313619312541215" width="0" height="0" style="border-width:0px;" /></a><div id="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView">
+	<table cellpadding="0" cellspacing="0" style="border-width:0;">
+		<tr>
+			<td><img src="/WebResource.axd?d=hzeik1gGhZrfDZXUWCMsBOx5b43bIFor8UCTzm_wuh92b9Z-WQU4_fQCSUw6CaP5tnc9LTU0jl0sy4Y6Cf_c8q8HFXRqeHQuscXIqqLNSZkgl2cu0&amp;t=638313619312541215" alt="" /></td><td class="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_2"><a class="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_0 ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_1" href="javascript:MatGroupSelected('Electronic/Magnetic Alloy (319 matls)','245')" id="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeViewt0">Electronic/Magnetic Alloy (319 matls)</a></td>
+		</tr><tr style="height:0px;">
+			<td></td>
+		</tr>
+	</table><table cellpadding="0" cellspacing="0" style="border-width:0;">
+		<tr style="height:0px;">
+			<td></td>
+		</tr><tr>
+			<td><a id="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeViewn1" href="javascript:TreeView_PopulateNode(ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_Data,1,document.getElementById('ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeViewn1'),document.getElementById('ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeViewt1'),null,'t','Ferrous Metal (7182 matls)','176','f','','f')"><img src="/WebResource.axd?d=TinC6igX1vPDgWh7DstWwBTHTyH4uuybDU4NW47jJD06wHdAO3YyJC_eKK1Zn5oIbwqRo4Cri8YwhA82G-LD0p14yEF1EfoIZvKleYMIuQ2K1hkE0&amp;t=638313619312541215" alt="Expand Ferrous Metal (7182 matls)" style="border-width:0;" /></a></td><td class="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_2"><a class="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_0 ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_1" href="javascript:MatGroupSelected('Ferrous Metal (7182 matls)','176')" id="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeViewt1">Ferrous Metal (7182 matls)</a></td>
+		</tr><tr style="height:0px;">
+			<td></td>
+		</tr>
+	</table><table cellpadding="0" cellspacing="0" style="border-width:0;">
+		<tr style="height:0px;">
+			<td></td>
+		</tr><tr>
+			<td><img src="/WebResource.axd?d=7_V5n1KYSQsj6PoSqgIxb0egBsAa91jSXPkbmM6FaiF14-JsNnpUDnfSdxZcvfd0OQCLDtC24pMIXigO-41cL2rsq-0xea-SSG7yZUyRcliFFqe70&amp;t=638313619312541215" alt="" /></td><td class="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_2"><a class="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_0 ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_1" href="javascript:MatGroupSelected('Intermetallic (48 matls)','251')" id="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeViewt2">Intermetallic (48 matls)</a></td>
+		</tr><tr style="height:0px;">
+			<td></td>
+		</tr>
+	</table><table cellpadding="0" cellspacing="0" style="border-width:0;">
+		<tr style="height:0px;">
+			<td></td>
+		</tr><tr>
+			<td><img src="/WebResource.axd?d=7_V5n1KYSQsj6PoSqgIxb0egBsAa91jSXPkbmM6FaiF14-JsNnpUDnfSdxZcvfd0OQCLDtC24pMIXigO-41cL2rsq-0xea-SSG7yZUyRcliFFqe70&amp;t=638313619312541215" alt="" /></td><td class="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_2"><a class="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_0 ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_1" href="javascript:MatGroupSelected('Metal Foam, Mesh, or Honeycomb (138 matls)','182')" id="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeViewt3">Metal Foam, Mesh, or Honeycomb (138 matls)</a></td>
+		</tr><tr style="height:0px;">
+			<td></td>
+		</tr>
+	</table><table cellpadding="0" cellspacing="0" style="border-width:0;">
+		<tr style="height:0px;">
+			<td></td>
+		</tr><tr>
+			<td><img src="/WebResource.axd?d=7_V5n1KYSQsj6PoSqgIxb0egBsAa91jSXPkbmM6FaiF14-JsNnpUDnfSdxZcvfd0OQCLDtC24pMIXigO-41cL2rsq-0xea-SSG7yZUyRcliFFqe70&amp;t=638313619312541215" alt="" /></td><td class="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_2"><a class="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_0 ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_1" href="javascript:MatGroupSelected('Metal Matrix Composite (396 matls)','183')" id="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeViewt4">Metal Matrix Composite (396 matls)</a></td>
+		</tr><tr style="height:0px;">
+			<td></td>
+		</tr>
+	</table><table cellpadding="0" cellspacing="0" style="border-width:0;">
+		<tr style="height:0px;">
+			<td></td>
+		</tr><tr>
+			<td><a id="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeViewn5" href="javascript:TreeView_PopulateNode(ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_Data,5,document.getElementById('ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeViewn5'),document.getElementById('ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeViewt5'),null,'l','Nonferrous Metal (9354 matls)','177','f','','t')"><img src="/WebResource.axd?d=vUBrM2nNhECNbFO0AJKq52p2zWrY5XG8nWgCDL4AfsrexStb0HREDV6GHMvdkAGDInxYtTyWXuxFUIiQv3JX2fScVRwQsrVv5srHrjOIeC3ayAG20&amp;t=638313619312541215" alt="Expand Nonferrous Metal (9354 matls)" style="border-width:0;" /></a></td><td class="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_2"><a class="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_0 ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_1" href="javascript:MatGroupSelected('Nonferrous Metal (9354 matls)','177')" id="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeViewt5">Nonferrous Metal (9354 matls)</a></td>
+		</tr><tr style="height:0px;">
+			<td></td>
+		</tr>
+	</table>
+</div><a id="ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_SkipLink"></a>
+<span id="ctl00_ContentMain_ucMatGroupTree_LODCS1_lblDebug"></span>
+
+				</div>
+				<!-- <strong>Selected Material Category:</strong> -->
+				<div id="ctl00_ContentMain_divMatGroupName" class="selectedItem">All Metals</div>
+				<input name="ctl00$ContentMain$txtMatGroupID" type="hidden" id="ctl00_ContentMain_txtMatGroupID" />
+				<input name="ctl00$ContentMain$txtMatGroupText" type="hidden" id="ctl00_ContentMain_txtMatGroupText" value="All Metals" />
+
+				<hr style="border-style:solid;" />
+
+				<b>Submit the Query</b> (<span class="hiText">Required</span>)<br/>
+				Click on the 'Find' button below to submit the query.<p/>
+				<input type="image" name="ctl00$ContentMain$btnSubmit" id="ctl00_ContentMain_btnSubmit" src="../images/buttons/btnFind.gif" alt="Find" style="border-width:0px;" />
+				<input type="image" name="ctl00$ContentMain$btnClear" id="ctl00_ContentMain_btnClear" src="../images/buttons/btnReset.gif" alt="Reset" style="border-width:0px;" />
+
+			</td>
+			
+			<td>
+			
+				<table>
+					<tr>
+						<td>
+							<strong>Choose up to 3 Material Compositions (<span class="hiText">Optional</span>)</strong> <br />
+							Set the range by entering the minimum and/or maximum values for each selected property.
+						</td>
+					</tr>
+						
+					<tr>
+						<td style="white-space:nowrap;">
+							<div id="ctl00_ContentMain_ajxpnlProp1">
+	
+									<select name="ctl00$ContentMain$ucPropertyDropdown1$drpPropertyList" onchange="__doPostBack(&quot;ctl00_ContentMain_ucPropertyDropdown1_drpPropertyList&quot;,&quot;&quot;);setTimeout('__doPostBack(\'ctl00$ContentMain$ucPropertyDropdown1$drpPropertyList\',\'\')', 0)" id="ctl00_ContentMain_ucPropertyDropdown1_drpPropertyList" class="selectedItem">
+		<option selected="selected" value="0"> -- select -- </option>
+		<option value="835">Actinium, Ac</option>
+		<option value="837">Aluminum, Al</option>
+		<option value="841">Americium, Am</option>
+		<option value="946">Antimony, Sb</option>
+		<option value="1063">Argon, Ar</option>
+		<option value="842">Arsenic, As</option>
+		<option value="1064">Astatine, At</option>
+		<option value="847">Barium, Ba</option>
+		<option value="852">Berkelium, Bk</option>
+		<option value="849">Beryllium, Be</option>
+		<option value="851">Bismuth, Bi</option>
+		<option value="1065">Bohrium, Bh</option>
+		<option value="845">Boron, B</option>
+		<option value="1066">Bromine, Br</option>
+		<option value="859">Cadmium, Cd</option>
+		<option value="855">Calcium, Ca</option>
+		<option value="862">Californium, Cf</option>
+		<option value="854">Carbon, C</option>
+		<option value="861">Cerium, Ce</option>
+		<option value="869">Cesium, Cs</option>
+		<option value="985">Chlorine, Cl</option>
+		<option value="867">Chromium, Cr</option>
+		<option value="864">Cobalt, Co</option>
+		<option value="1083">Copernium, Cn</option>
+		<option value="870">Copper, Cu</option>
+		<option value="863">Curium, Cm</option>
+		<option value="1081">Darmstadtium, Ds</option>
+		<option value="1067">Dubnium, Db</option>
+		<option value="871">Dysprosium, Dy</option>
+		<option value="873">Einsteinium, Es</option>
+		<option value="872">Erbium, Er</option>
+		<option value="874">Europium, Eu</option>
+		<option value="880">Fermium, Fm</option>
+		<option value="1085">Flerovium, Fl</option>
+		<option value="980">Fluorine, F</option>
+		<option value="881">Francium, Fr</option>
+		<option value="886">Gadolinium, Gd</option>
+		<option value="885">Gallium, Ga</option>
+		<option value="887">Germanium, Ge</option>
+		<option value="844">Gold, Au</option>
+		<option value="889">Hafnium, Hf</option>
+		<option value="1068">Hassium, Hs</option>
+		<option value="1069">Helium, He</option>
+		<option value="891">Holmium, Ho</option>
+		<option value="888">Hydrogen, H</option>
+		<option value="892">Indium, In</option>
+		<option value="1070">Iodine, I</option>
+		<option value="893">Iridium, Ir</option>
+		<option value="875">Iron, Fe</option>
+		<option value="1071">Krypton, Kr</option>
+		<option value="898">Lanthanum, La</option>
+		<option value="1072">Lawrencium, Lr</option>
+		<option value="931">Lead, Pb</option>
+		<option value="899">Lithium, Li</option>
+		<option value="1087">Livermorium, Lv</option>
+		<option value="901">Lutetium, Lu</option>
+		<option value="902">Magnesium, Mg</option>
+		<option value="904">Manganese, Mn</option>
+		<option value="1073">Meitnerium, Mt</option>
+		<option value="1074">Mendolevium, Md</option>
+		<option value="890">Mercury, Hg</option>
+		<option value="905">Molybdenum, Mo</option>
+		<option value="1086">Moscovium, Mc</option>
+		<option value="916">Neodymium, Nd</option>
+		<option value="1075">Neon, Ne</option>
+		<option value="919">Neptunium, Np</option>
+		<option value="917">Nickel, Ni</option>
+		<option value="1084">Nihoniumn Nh</option>
+		<option value="914">Niobium, Nb (Columbium, Cb)</option>
+		<option value="908">Nitrogen, N</option>
+		<option value="1076">Nobelium, No</option>
+		<option value="1089">Oganesson, Og</option>
+		<option value="923">Osmium, Os</option>
+		<option value="920">Oxygen, O</option>
+		<option value="932">Palladium, Pd</option>
+		<option value="927">Phosphorus, P</option>
+		<option value="936">Platinum, Pt</option>
+		<option value="937">Plutonium, Pu</option>
+		<option value="934">Polonium, Po</option>
+		<option value="894">Potassium, K</option>
+		<option value="935">Praseodymium, Pr</option>
+		<option value="933">Promethium, Pm</option>
+		<option value="929">Protactinium, Pa</option>
+		<option value="939">Radium, Ra</option>
+		<option value="1077">Radon, Rn</option>
+		<option value="942">Rhenium, Re</option>
+		<option value="943">Rhodium, Rh</option>
+		<option value="1082">Roentgenium, Rg</option>
+		<option value="941">Rubidium, Rb</option>
+		<option value="944">Ruthenium, Ru</option>
+		<option value="1078">Rutherfordium, Rf</option>
+		<option value="953">Samarium, Sm</option>
+		<option value="947">Scandium, Sc</option>
+		<option value="1079">Seaborgium, Sg</option>
+		<option value="948">Selenium, Se</option>
+		<option value="949">Silicon, Si</option>
+		<option value="836">Silver, Ag</option>
+		<option value="909">Sodium, Na</option>
+		<option value="955">Strontium, Sr</option>
+		<option value="945">Sulfur, S</option>
+		<option value="956">Tantalum, Ta</option>
+		<option value="958">Technetium, Tc</option>
+		<option value="959">Tellurium, Te</option>
+		<option value="1088">Tennessine, Ts</option>
+		<option value="957">Terbium, Tb</option>
+		<option value="964">Thallium, Tl</option>
+		<option value="960">Thorium, Th</option>
+		<option value="965">Thulium, Tm</option>
+		<option value="954">Tin, Sn</option>
+		<option value="961">Titanium, Ti</option>
+		<option value="971">Tungsten, W</option>
+		<option value="968">Uranium, U</option>
+		<option value="969">Vanadium, V</option>
+		<option value="1080">Xenon, Xe</option>
+		<option value="975">Ytterbium, Yb</option>
+		<option value="973">Yttrium, Y</option>
+		<option value="976">Zinc, Zn</option>
+		<option value="977">Zirconium, Zr</option>
+
+	</select>
+
+
+									
+
+<div style="white-space:nowrap;">
+	<table style=" white-space:nowrap;">
+		<tr>
+			<td style=" white-space:nowrap;">
+				Min: <input name="ctl00$ContentMain$ucPropertyEdit1$txtpMin" type="text" id="ctl00_ContentMain_ucPropertyEdit1_txtpMin" style="width:50px;" />
+				
+			</td>
+			<td style=" white-space:nowrap;">
+				Max: <input name="ctl00$ContentMain$ucPropertyEdit1$txtpMax" type="text" id="ctl00_ContentMain_ucPropertyEdit1_txtpMax" style="width:50px;" />
+				
+			</td>
+			<td style=" white-space:nowrap;">
+				Unit: <select name="ctl00$ContentMain$ucPropertyEdit1$dropPropUOMID" onchange="javascript:setTimeout('__doPostBack(\'ctl00$ContentMain$ucPropertyEdit1$dropPropUOMID\',\'\')', 0)" id="ctl00_ContentMain_ucPropertyEdit1_dropPropUOMID">
+
+	</select>
+			</td>
+		</tr>
+		<tr >
+			<td colspan="3" >
+				<span id="ctl00_ContentMain_ucPropertyEdit1_lblPropertyMinRange" class="usermessage"></span><br />
+				<span id="ctl00_ContentMain_ucPropertyEdit1_lblPropertyMaxRange" class="usermessage"></span>
+				
+			</td>
+		</tr>
+	</table>
+</div>
+
+
+
+
+								
+</div>
+						</td>
+					</tr>
+
+					<tr>
+						<td>
+							<div id="ctl00_ContentMain_UpdatePanel2">
+	
+									<select name="ctl00$ContentMain$ucPropertyDropdown2$drpPropertyList" onchange="__doPostBack(&quot;ctl00_ContentMain_ucPropertyDropdown2_drpPropertyList&quot;,&quot;&quot;);setTimeout('__doPostBack(\'ctl00$ContentMain$ucPropertyDropdown2$drpPropertyList\',\'\')', 0)" id="ctl00_ContentMain_ucPropertyDropdown2_drpPropertyList" class="selectedItem">
+		<option selected="selected" value="0"> -- select -- </option>
+		<option value="835">Actinium, Ac</option>
+		<option value="837">Aluminum, Al</option>
+		<option value="841">Americium, Am</option>
+		<option value="946">Antimony, Sb</option>
+		<option value="1063">Argon, Ar</option>
+		<option value="842">Arsenic, As</option>
+		<option value="1064">Astatine, At</option>
+		<option value="847">Barium, Ba</option>
+		<option value="852">Berkelium, Bk</option>
+		<option value="849">Beryllium, Be</option>
+		<option value="851">Bismuth, Bi</option>
+		<option value="1065">Bohrium, Bh</option>
+		<option value="845">Boron, B</option>
+		<option value="1066">Bromine, Br</option>
+		<option value="859">Cadmium, Cd</option>
+		<option value="855">Calcium, Ca</option>
+		<option value="862">Californium, Cf</option>
+		<option value="854">Carbon, C</option>
+		<option value="861">Cerium, Ce</option>
+		<option value="869">Cesium, Cs</option>
+		<option value="985">Chlorine, Cl</option>
+		<option value="867">Chromium, Cr</option>
+		<option value="864">Cobalt, Co</option>
+		<option value="1083">Copernium, Cn</option>
+		<option value="870">Copper, Cu</option>
+		<option value="863">Curium, Cm</option>
+		<option value="1081">Darmstadtium, Ds</option>
+		<option value="1067">Dubnium, Db</option>
+		<option value="871">Dysprosium, Dy</option>
+		<option value="873">Einsteinium, Es</option>
+		<option value="872">Erbium, Er</option>
+		<option value="874">Europium, Eu</option>
+		<option value="880">Fermium, Fm</option>
+		<option value="1085">Flerovium, Fl</option>
+		<option value="980">Fluorine, F</option>
+		<option value="881">Francium, Fr</option>
+		<option value="886">Gadolinium, Gd</option>
+		<option value="885">Gallium, Ga</option>
+		<option value="887">Germanium, Ge</option>
+		<option value="844">Gold, Au</option>
+		<option value="889">Hafnium, Hf</option>
+		<option value="1068">Hassium, Hs</option>
+		<option value="1069">Helium, He</option>
+		<option value="891">Holmium, Ho</option>
+		<option value="888">Hydrogen, H</option>
+		<option value="892">Indium, In</option>
+		<option value="1070">Iodine, I</option>
+		<option value="893">Iridium, Ir</option>
+		<option value="875">Iron, Fe</option>
+		<option value="1071">Krypton, Kr</option>
+		<option value="898">Lanthanum, La</option>
+		<option value="1072">Lawrencium, Lr</option>
+		<option value="931">Lead, Pb</option>
+		<option value="899">Lithium, Li</option>
+		<option value="1087">Livermorium, Lv</option>
+		<option value="901">Lutetium, Lu</option>
+		<option value="902">Magnesium, Mg</option>
+		<option value="904">Manganese, Mn</option>
+		<option value="1073">Meitnerium, Mt</option>
+		<option value="1074">Mendolevium, Md</option>
+		<option value="890">Mercury, Hg</option>
+		<option value="905">Molybdenum, Mo</option>
+		<option value="1086">Moscovium, Mc</option>
+		<option value="916">Neodymium, Nd</option>
+		<option value="1075">Neon, Ne</option>
+		<option value="919">Neptunium, Np</option>
+		<option value="917">Nickel, Ni</option>
+		<option value="1084">Nihoniumn Nh</option>
+		<option value="914">Niobium, Nb (Columbium, Cb)</option>
+		<option value="908">Nitrogen, N</option>
+		<option value="1076">Nobelium, No</option>
+		<option value="1089">Oganesson, Og</option>
+		<option value="923">Osmium, Os</option>
+		<option value="920">Oxygen, O</option>
+		<option value="932">Palladium, Pd</option>
+		<option value="927">Phosphorus, P</option>
+		<option value="936">Platinum, Pt</option>
+		<option value="937">Plutonium, Pu</option>
+		<option value="934">Polonium, Po</option>
+		<option value="894">Potassium, K</option>
+		<option value="935">Praseodymium, Pr</option>
+		<option value="933">Promethium, Pm</option>
+		<option value="929">Protactinium, Pa</option>
+		<option value="939">Radium, Ra</option>
+		<option value="1077">Radon, Rn</option>
+		<option value="942">Rhenium, Re</option>
+		<option value="943">Rhodium, Rh</option>
+		<option value="1082">Roentgenium, Rg</option>
+		<option value="941">Rubidium, Rb</option>
+		<option value="944">Ruthenium, Ru</option>
+		<option value="1078">Rutherfordium, Rf</option>
+		<option value="953">Samarium, Sm</option>
+		<option value="947">Scandium, Sc</option>
+		<option value="1079">Seaborgium, Sg</option>
+		<option value="948">Selenium, Se</option>
+		<option value="949">Silicon, Si</option>
+		<option value="836">Silver, Ag</option>
+		<option value="909">Sodium, Na</option>
+		<option value="955">Strontium, Sr</option>
+		<option value="945">Sulfur, S</option>
+		<option value="956">Tantalum, Ta</option>
+		<option value="958">Technetium, Tc</option>
+		<option value="959">Tellurium, Te</option>
+		<option value="1088">Tennessine, Ts</option>
+		<option value="957">Terbium, Tb</option>
+		<option value="964">Thallium, Tl</option>
+		<option value="960">Thorium, Th</option>
+		<option value="965">Thulium, Tm</option>
+		<option value="954">Tin, Sn</option>
+		<option value="961">Titanium, Ti</option>
+		<option value="971">Tungsten, W</option>
+		<option value="968">Uranium, U</option>
+		<option value="969">Vanadium, V</option>
+		<option value="1080">Xenon, Xe</option>
+		<option value="975">Ytterbium, Yb</option>
+		<option value="973">Yttrium, Y</option>
+		<option value="976">Zinc, Zn</option>
+		<option value="977">Zirconium, Zr</option>
+
+	</select>
+
+<br />
+									
+
+<div style="white-space:nowrap;">
+	<table style=" white-space:nowrap;">
+		<tr>
+			<td style=" white-space:nowrap;">
+				Min: <input name="ctl00$ContentMain$ucPropertyEdit2$txtpMin" type="text" id="ctl00_ContentMain_ucPropertyEdit2_txtpMin" style="width:50px;" />
+				
+			</td>
+			<td style=" white-space:nowrap;">
+				Max: <input name="ctl00$ContentMain$ucPropertyEdit2$txtpMax" type="text" id="ctl00_ContentMain_ucPropertyEdit2_txtpMax" style="width:50px;" />
+				
+			</td>
+			<td style=" white-space:nowrap;">
+				Unit: <select name="ctl00$ContentMain$ucPropertyEdit2$dropPropUOMID" onchange="javascript:setTimeout('__doPostBack(\'ctl00$ContentMain$ucPropertyEdit2$dropPropUOMID\',\'\')', 0)" id="ctl00_ContentMain_ucPropertyEdit2_dropPropUOMID">
+
+	</select>
+			</td>
+		</tr>
+		<tr >
+			<td colspan="3" >
+				<span id="ctl00_ContentMain_ucPropertyEdit2_lblPropertyMinRange" class="usermessage"></span><br />
+				<span id="ctl00_ContentMain_ucPropertyEdit2_lblPropertyMaxRange" class="usermessage"></span>
+				
+			</td>
+		</tr>
+	</table>
+</div>
+
+
+
+
+								
+</div>
+						</td>
+					</tr>
+
+					<tr>
+						<td>
+							<div id="ctl00_ContentMain_UpdatePanel3">
+	
+									<select name="ctl00$ContentMain$ucPropertyDropdown3$drpPropertyList" onchange="__doPostBack(&quot;ctl00_ContentMain_ucPropertyDropdown3_drpPropertyList&quot;,&quot;&quot;);setTimeout('__doPostBack(\'ctl00$ContentMain$ucPropertyDropdown3$drpPropertyList\',\'\')', 0)" id="ctl00_ContentMain_ucPropertyDropdown3_drpPropertyList" class="selectedItem">
+		<option selected="selected" value="0"> -- select -- </option>
+		<option value="835">Actinium, Ac</option>
+		<option value="837">Aluminum, Al</option>
+		<option value="841">Americium, Am</option>
+		<option value="946">Antimony, Sb</option>
+		<option value="1063">Argon, Ar</option>
+		<option value="842">Arsenic, As</option>
+		<option value="1064">Astatine, At</option>
+		<option value="847">Barium, Ba</option>
+		<option value="852">Berkelium, Bk</option>
+		<option value="849">Beryllium, Be</option>
+		<option value="851">Bismuth, Bi</option>
+		<option value="1065">Bohrium, Bh</option>
+		<option value="845">Boron, B</option>
+		<option value="1066">Bromine, Br</option>
+		<option value="859">Cadmium, Cd</option>
+		<option value="855">Calcium, Ca</option>
+		<option value="862">Californium, Cf</option>
+		<option value="854">Carbon, C</option>
+		<option value="861">Cerium, Ce</option>
+		<option value="869">Cesium, Cs</option>
+		<option value="985">Chlorine, Cl</option>
+		<option value="867">Chromium, Cr</option>
+		<option value="864">Cobalt, Co</option>
+		<option value="1083">Copernium, Cn</option>
+		<option value="870">Copper, Cu</option>
+		<option value="863">Curium, Cm</option>
+		<option value="1081">Darmstadtium, Ds</option>
+		<option value="1067">Dubnium, Db</option>
+		<option value="871">Dysprosium, Dy</option>
+		<option value="873">Einsteinium, Es</option>
+		<option value="872">Erbium, Er</option>
+		<option value="874">Europium, Eu</option>
+		<option value="880">Fermium, Fm</option>
+		<option value="1085">Flerovium, Fl</option>
+		<option value="980">Fluorine, F</option>
+		<option value="881">Francium, Fr</option>
+		<option value="886">Gadolinium, Gd</option>
+		<option value="885">Gallium, Ga</option>
+		<option value="887">Germanium, Ge</option>
+		<option value="844">Gold, Au</option>
+		<option value="889">Hafnium, Hf</option>
+		<option value="1068">Hassium, Hs</option>
+		<option value="1069">Helium, He</option>
+		<option value="891">Holmium, Ho</option>
+		<option value="888">Hydrogen, H</option>
+		<option value="892">Indium, In</option>
+		<option value="1070">Iodine, I</option>
+		<option value="893">Iridium, Ir</option>
+		<option value="875">Iron, Fe</option>
+		<option value="1071">Krypton, Kr</option>
+		<option value="898">Lanthanum, La</option>
+		<option value="1072">Lawrencium, Lr</option>
+		<option value="931">Lead, Pb</option>
+		<option value="899">Lithium, Li</option>
+		<option value="1087">Livermorium, Lv</option>
+		<option value="901">Lutetium, Lu</option>
+		<option value="902">Magnesium, Mg</option>
+		<option value="904">Manganese, Mn</option>
+		<option value="1073">Meitnerium, Mt</option>
+		<option value="1074">Mendolevium, Md</option>
+		<option value="890">Mercury, Hg</option>
+		<option value="905">Molybdenum, Mo</option>
+		<option value="1086">Moscovium, Mc</option>
+		<option value="916">Neodymium, Nd</option>
+		<option value="1075">Neon, Ne</option>
+		<option value="919">Neptunium, Np</option>
+		<option value="917">Nickel, Ni</option>
+		<option value="1084">Nihoniumn Nh</option>
+		<option value="914">Niobium, Nb (Columbium, Cb)</option>
+		<option value="908">Nitrogen, N</option>
+		<option value="1076">Nobelium, No</option>
+		<option value="1089">Oganesson, Og</option>
+		<option value="923">Osmium, Os</option>
+		<option value="920">Oxygen, O</option>
+		<option value="932">Palladium, Pd</option>
+		<option value="927">Phosphorus, P</option>
+		<option value="936">Platinum, Pt</option>
+		<option value="937">Plutonium, Pu</option>
+		<option value="934">Polonium, Po</option>
+		<option value="894">Potassium, K</option>
+		<option value="935">Praseodymium, Pr</option>
+		<option value="933">Promethium, Pm</option>
+		<option value="929">Protactinium, Pa</option>
+		<option value="939">Radium, Ra</option>
+		<option value="1077">Radon, Rn</option>
+		<option value="942">Rhenium, Re</option>
+		<option value="943">Rhodium, Rh</option>
+		<option value="1082">Roentgenium, Rg</option>
+		<option value="941">Rubidium, Rb</option>
+		<option value="944">Ruthenium, Ru</option>
+		<option value="1078">Rutherfordium, Rf</option>
+		<option value="953">Samarium, Sm</option>
+		<option value="947">Scandium, Sc</option>
+		<option value="1079">Seaborgium, Sg</option>
+		<option value="948">Selenium, Se</option>
+		<option value="949">Silicon, Si</option>
+		<option value="836">Silver, Ag</option>
+		<option value="909">Sodium, Na</option>
+		<option value="955">Strontium, Sr</option>
+		<option value="945">Sulfur, S</option>
+		<option value="956">Tantalum, Ta</option>
+		<option value="958">Technetium, Tc</option>
+		<option value="959">Tellurium, Te</option>
+		<option value="1088">Tennessine, Ts</option>
+		<option value="957">Terbium, Tb</option>
+		<option value="964">Thallium, Tl</option>
+		<option value="960">Thorium, Th</option>
+		<option value="965">Thulium, Tm</option>
+		<option value="954">Tin, Sn</option>
+		<option value="961">Titanium, Ti</option>
+		<option value="971">Tungsten, W</option>
+		<option value="968">Uranium, U</option>
+		<option value="969">Vanadium, V</option>
+		<option value="1080">Xenon, Xe</option>
+		<option value="975">Ytterbium, Yb</option>
+		<option value="973">Yttrium, Y</option>
+		<option value="976">Zinc, Zn</option>
+		<option value="977">Zirconium, Zr</option>
+
+	</select>
+
+<br />
+									
+
+<div style="white-space:nowrap;">
+	<table style=" white-space:nowrap;">
+		<tr>
+			<td style=" white-space:nowrap;">
+				Min: <input name="ctl00$ContentMain$ucPropertyEdit3$txtpMin" type="text" id="ctl00_ContentMain_ucPropertyEdit3_txtpMin" style="width:50px;" />
+				
+			</td>
+			<td style=" white-space:nowrap;">
+				Max: <input name="ctl00$ContentMain$ucPropertyEdit3$txtpMax" type="text" id="ctl00_ContentMain_ucPropertyEdit3_txtpMax" style="width:50px;" />
+				
+			</td>
+			<td style=" white-space:nowrap;">
+				Unit: <select name="ctl00$ContentMain$ucPropertyEdit3$dropPropUOMID" onchange="javascript:setTimeout('__doPostBack(\'ctl00$ContentMain$ucPropertyEdit3$dropPropUOMID\',\'\')', 0)" id="ctl00_ContentMain_ucPropertyEdit3_dropPropUOMID">
+
+	</select>
+			</td>
+		</tr>
+		<tr >
+			<td colspan="3" >
+				<span id="ctl00_ContentMain_ucPropertyEdit3_lblPropertyMinRange" class="usermessage"></span><br />
+				<span id="ctl00_ContentMain_ucPropertyEdit3_lblPropertyMaxRange" class="usermessage"></span>
+				
+			</td>
+		</tr>
+	</table>
+</div>
+
+
+
+
+								
+</div>
+						</td>
+					</tr>
+					
+				</table>
+	
+			</td>
+			
+		</tr>
+
+	</table>
+
+	<br />	
+	
+	
+
+	
+	<span id="ctl00_ContentMain_lblDebug"></span>
+
+	<hr />	
+	<a id="help"></a>
+	
+	<p/><b>Instructions:</b></a> Optionally choose a material search category such as a general category like <b>'Metal'</b> or a
+	child category like <b>'Aluminum Alloy'</b> from the category tree.  Click on the [+] symbol to open branches on the tree.  
+	Next, select a material property from the drop-down list and enter the Unit of Measure.  For the range, enter a minimum or a maximum value or both.  
+	Select up to two more material properties and set the ranges.  Choose whether you want the resulting materials
+	to match at least one or all of the material properties.  Then click the <b>'Find'</b> button.  Click a material from the results
+	list to see the full datasheet or add the data sheets to your folder for comparison or export.  <a href="/help/PropertySearch.aspx">More Detailed Property Search Instructions and Examples</a>
+
+	<p/><span class="hiText">Notes:</span>
+
+	<ul>
+		<li>Scientific notation may be used in the Min. and Max. range boxes (e. g. 1.04E-16).</li>
+		<li>Text searches can be performed from any page - use the <b>Quick Search</b> in the bar at the top right.</li>
+		<li>View more <a href="/help/strategy.aspx"><b>Search Strategies</b></a> on how to find information in MatWeb.</li>
+	</ul>
+
+</div>
+<!-- ===================================== END MAIN CONTENT ========================================== -->
+
+<table class="tabletight" style="width:100%" >
+        <tr>
+                <td align="center" class="footer" colspan="3">
+                        <br /><br />
+                
+                        <a href="/membership/regupgrade.aspx" class="footlink"><span class="subscribeLink">Subscribe to Premium Services</span></a><br/>
+                
+                        <span class="footer"><b>Searches:</b>&nbsp;&nbsp;</span>
+                        <a href="/search/AdvancedSearch.aspx" class="footlink"><span class="foot">Advanced</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/search/CompositionSearch.aspx" class="footlink"><span class="foot">Composition</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/search/PropertySearch.aspx" class="footlink"><span class="foot">Property</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/search/MaterialGroupSearch.aspx" class="footlink"><span class="foot">Material&nbsp;Type</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/search/SearchManufacturerName.aspx" class="footlink"><span class="foot">Manufacturer</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/search/SearchTradeName.aspx" class="footlink"><span class="foot">Trade&nbsp;Name</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/search/SearchUNS.aspx" class="footlink"><span class="foot">UNS Number</span></a>
+                        <br />
+                        <span class="footer"><b>Other&nbsp;Links:</b>&nbsp;&nbsp;</span>
+                        <a href="/services/advertising.aspx" class="footlink"><span class="foot">Advertising</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/services/submitdata.aspx" class="footlink"><span class="foot">Submit&nbsp;Data</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/services/databaselicense.aspx" class="footlink"><span class="foot">Database&nbsp;Licensing</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/services/webhosting.aspx" class="footlink"><span class="foot">Web&nbsp;Design&nbsp;&amp;&nbsp;Hosting</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/clickthrough.aspx?addataid=277" class="footlink"><span class="foot">Trade&nbsp;Publications</span></a>
+
+                        <br />
+                        <a href="/reference/suppliers.aspx" class="footlink"><span class="foot">Supplier&nbsp;List</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/tools/unitconverter.aspx" class="footlink"><span class="foot">Unit&nbsp;Converter</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/tools/contents.aspx#reference" class="footlink"><span class="foot">Reference</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/reference/link.aspx" class="footlink"><span class="foot">Links</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/help/help.aspx" class="footlink"><span class="foot">Help</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/services/contact.aspx" class="footlink"><span class="foot">Contact&nbsp;Us</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/tools/contents.aspx" class="footlink"><span class="foot" style="color:red;">Site&nbsp;Map</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/reference/faq.aspx" class="footlink"><span class="foot">FAQ</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/index.aspx" class="footlink"><span class="foot">Home</span></a>
+                        <br />&nbsp;
+                        <div id="fb-root"></div>
+
+<table><tr><td><script src="http://connect.facebook.net/en_US/all.js#xfbml=1"></script><fb:like-box href="https://www.facebook.com/MatWeb.LLC" width="175" show_faces="false" stream="false" header="false"></fb:like-box>
+
+</td><td>
+
+<a href="https://twitter.com/MatWeb" class="twitter-follow-button" data-show-count="false" data-show-screen-name="false">Follow @MatWeb</a> <script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src="//platform.twitter.com/widgets.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","twitter-wjs");</script>
+
+</td></tr></table>
+                </td>
+        </tr>
+        <tr>
+                <td colspan="3"><img src="/images/bluebar.gif" width="100%" height="5" alt="" /></td>
+        </tr>
+        <tr>
+                <td style="background-image:url(/images/gray.gif);"><img src="/images/spacer.gif" width="5" height="1" alt=""/></td>
+                <td style="background-image:url(/images/gray.gif);">
+                        <span class="footer">
+                        Please read our <a href="/reference/terms.aspx" class="footlink"><span class="foot">License Agreement</span></a> regarding materials data and our  <a href="/reference/privacy.aspx" class="footlink"><span class="foot">Privacy Policy</span></a>.
+                        Questions or comments about MatWeb? Please contact us at
+                        <a href="mailto:info@matweb.com" class="footlink"><span class="foot">info@matweb.com</span></a>. We appreciate your input.
+                        <br /><br />
+                        The contents of this web site, the MatWeb logo, and "MatWeb" are Copyright 1996-2025
+                        by MatWeb, LLC. MatWeb is intended for personal, non-commercial use. The contents, results, and technical data from this site
+                        may not be reproduced either electronically, photographically or substantively without permission from MatWeb, LLC.
+                        </span>
+                        <br />
+                </td>
+
+                <td style="background-image:url(/images/gray.gif);"><img src="/images/spacer.gif" width="5" height="1" alt=""/></td>
+        </tr>
+</table>
+
+
+
+
+<script type="text/javascript">
+//<![CDATA[
+var ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_ImageArray =  new Array('', '', '', '/WebResource.axd?d=zLp3QJeZSj4-fsnL2_raV70Mk3pr-OdjL_rvrZzXUTCnZ6LU5Dg_Tc5XZg4eZpT9O0gxZJrJcxGb23XJofeGD9JhYLr2wl0VkQZnJOx0T0ShBosq0&t=638313619312541215', '/WebResource.axd?d=vFualGN2ZZ4fny_RX_gYiUTY6FBLUapne4VfY6P3sGiyrOYd-Ji2sWg_olT-exaztendUUEOoH87RS2l44bpZTscfmmv4MKRqJK8rgesmkrNfP2O0&t=638313619312541215', '/WebResource.axd?d=4nLCbQ2Yfc2i_msrQXqKzK8pLQD-GrNVZ7DeXU-La2qatczrgeCLazv0RzIkDDHyYfLFalCBO8s71lRS8yifxTChF9dUJvTLxNEeeFlghyuY0dtM0&t=638313619312541215', '/WebResource.axd?d=uEI6Enq15_q4pXO6g0E7vtAqtD5WIokAEQ2Vz8V3Yi36cefediLfyCwENkPd-w1GxTXu-HkNqcDlrYOw8bxgGqeHJtzc-PBlTa9nrZRfdIyj8fQh0&t=638313619312541215', '/WebResource.axd?d=hzeik1gGhZrfDZXUWCMsBOx5b43bIFor8UCTzm_wuh92b9Z-WQU4_fQCSUw6CaP5tnc9LTU0jl0sy4Y6Cf_c8q8HFXRqeHQuscXIqqLNSZkgl2cu0&t=638313619312541215', '/WebResource.axd?d=6v5qM6VKQYD3XNwwXEy7Tix7dzVdqDJ8QTRIlUPrzXQqNsXQgUwIfmn34ZzRORd_IZj0bF4vkZzID1HuSFE5uKyLgaPYeAYE8VT8HYfb3Rk6zsDw0&t=638313619312541215', '/WebResource.axd?d=d9nh8nEM1YCqIfE9jLzNhPyFIZqARvlFExwnFG0vbvskO-A2qORlhTyUVIxDtSwldGrOp8o9ef8lZ9SRhPQ9rv9TkGV-NVYvH9_yHT6CvWpIPF4S0&t=638313619312541215', '/WebResource.axd?d=7_V5n1KYSQsj6PoSqgIxb0egBsAa91jSXPkbmM6FaiF14-JsNnpUDnfSdxZcvfd0OQCLDtC24pMIXigO-41cL2rsq-0xea-SSG7yZUyRcliFFqe70&t=638313619312541215', '/WebResource.axd?d=TinC6igX1vPDgWh7DstWwBTHTyH4uuybDU4NW47jJD06wHdAO3YyJC_eKK1Zn5oIbwqRo4Cri8YwhA82G-LD0p14yEF1EfoIZvKleYMIuQ2K1hkE0&t=638313619312541215', '/WebResource.axd?d=4B0dvJqmzY4ukTboQq7lmxokRL9NTsoWh4yErB11Tb-ucvMw_p_0mxYVn4U1Uz6Jk795umrO0C4-B-8Yq1Kxxz6uyDT15O2BSCb8349f4YWDdIVy0&t=638313619312541215', '/WebResource.axd?d=TUiibr9hjS_MlNf09dKZECe1z56fbaPbfgJfC5eYJi0TtdBviUcA1JQJLV81aqunzpXysgruhL3ihpgd7ziL5p9SQ86xVLNiUqbYpJnW9Rj7sN1E0&t=638313619312541215', '/WebResource.axd?d=vUBrM2nNhECNbFO0AJKq52p2zWrY5XG8nWgCDL4AfsrexStb0HREDV6GHMvdkAGDInxYtTyWXuxFUIiQv3JX2fScVRwQsrVv5srHrjOIeC3ayAG20&t=638313619312541215', '/WebResource.axd?d=Z-LP5lKcsnv2A9UpExXu-5leQYIAZMYp6SXNognZi1r66YT8u24-YjJaxjisE9ruYU8NKnNz72H4shclsk8PM3S5M-VYMk_F_G5fcd3ra6Sj9CaS0&t=638313619312541215', '/WebResource.axd?d=QI4SACqRn7PxBBHPfkR7peFMAEv7lX1_iZ_7jncKwxRTlvhSAncd5K2oRqw8J8WmJjWQcbGgEblhrufy-hUjZMa1YLUC47mjfV1eS4LM3kUqLT960&t=638313619312541215', '/WebResource.axd?d=ayrFqNSzdiTAdowDVbEH-ZzKbvw5bCq7onyCSAcJhCVPVIHlUB9M_fo8BLUTeGpbtcoMiyFy1MoeEIsweMrpVandBKC4vAK-NCBcfn2FIreK8mEJ0&t=638313619312541215', '/WebResource.axd?d=OK_uWiuoGURaJ3CC0fVlQ7v9GUnIAkx03w03rQ2ENqcwdObLiQwK7B9yRFyAWj9tuUqsa0874ksgkaRo8KirB7q1ZL_huh7gCq_XehXfHMEKMiAl0&t=638313619312541215');
+//]]>
+</script>
+
+
+<script type="text/javascript">
+//<![CDATA[
+
+var callBackFrameUrl='/WebResource.axd?d=Mt7MojvAyTqAEcx0MpKgcF_QVa09tLyMQS6c5JLNO4j2M_F6CMxYnN0HdVYxyrhggOpkTwyNqQ51iS6UoHXgJqHBROE1&t=638313619312541215';
+WebForm_InitCallback();var ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_Data = new Object();
+ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_Data.images = ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_ImageArray;
+ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_Data.collapseToolTip = "Collapse {0}";
+ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_Data.expandToolTip = "Expand {0}";
+ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_Data.expandState = theForm.elements['ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_ExpandState'];
+ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_Data.selectedNodeID = theForm.elements['ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_SelectedNode'];
+for (var i=0;i<19;i++) {
+var preLoad = new Image();
+if (ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_ImageArray[i].length > 0)
+preLoad.src = ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_ImageArray[i];
+}
+ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_Data.lastIndex = 6;
+ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_Data.populateLog = theForm.elements['ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_PopulateLog'];
+ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_Data.treeViewID = 'ctl00$ContentMain$ucMatGroupTree_LODCS1$msTreeView';
+ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_Data.name = 'ctl00_ContentMain_ucMatGroupTree_LODCS1_msTreeView_Data';
+Sys.Application.initialize();
+Sys.Application.add_init(function() {
+    $create(AjaxControlToolkit.ModalPopupBehavior, {"BackgroundCssClass":"modalBackground","OkControlID":"ctl00_ContentMain_ucModalPopup1_btnOK","PopupControlID":"ctl00_ContentMain_ucModalPopup1_divPopupMessage","PopupDragHandleControlID":"ctl00_ContentMain_ucModalPopup1_trTitleRow","dynamicServicePath":"/search/CompositionSearch.aspx","id":"ctl00_ContentMain_ucModalPopup1_ModalPopupExtender1"}, null, null, $get("ctl00_ContentMain_ucModalPopup1_hndPopupControl"));
+});
+Sys.Application.add_init(function() {
+    $create(Sys.UI._UpdateProgress, {"associatedUpdatePanelId":null,"displayAfter":500,"dynamicLayout":true}, null, null, $get("ctl00_ContentMain_ajxUpdateIndicator"));
+});
+//]]>
+</script>
+</form>
+
+
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+try {
+var pageTracker = _gat._getTracker("UA-15290815-1");
+pageTracker._setDomainName(".matweb.com");
+pageTracker._trackPageview();
+} catch(err) {}</script>
+
+<!-- 20160905 insert SpecialChem javascript -->
+<script type="text/javascript" src="//collect.specialchem.com/collect.js"></script>
+<script type="text/javascript">
+    //<![CDATA[
+    var _spc = (_spc || []);
+    _spc.push(['init',
+    {
+        partner: 'MatWeb'
+        
+        //, iid: '12345'
+    }]);
+    //]]>
+</script>
+<script> (function(){ var s = document.createElement('script'); var h = document.querySelector('head') || document.body; s.src = 'https://acsbapp.com/apps/app/dist/js/app.js'; s.async = true; s.onload = function(){ acsbJS.init({ statementLink : '', footerHtml : '', hideMobile : false, hideTrigger : false, disableBgProcess : false, language : 'en', position : 'right', leadColor : '#146FF8', triggerColor : '#146FF8', triggerRadius : '50%', triggerPositionX : 'right', triggerPositionY : 'bottom', triggerIcon : 'people', triggerSize : 'bottom', triggerOffsetX : 20, triggerOffsetY : 20, mobile : { triggerSize : 'small', triggerPositionX : 'right', triggerPositionY : 'bottom', triggerOffsetX : 20, triggerOffsetY : 20, triggerRadius : '20' } }); }; h.appendChild(s); })();</script>
+</body>
+</html>

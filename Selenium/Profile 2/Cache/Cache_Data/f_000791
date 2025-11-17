@@ -1,0 +1,395 @@
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+
+<head id="ctl00_mainHeader"><title>
+	MatWeb - The Online Materials Information Resource
+</title><meta http-equiv="Content-Style-Type" content="text/css" /><meta http-equiv="Content-Language" content="en" />
+
+        <script src="/includes/flash.js" type="text/javascript"></script>
+
+        <script src="/includes/prototype.js" type="text/javascript"></script>
+        <!-- script src="/includes/scriptaculous/effects.js" type="text/javascript"></script -->
+        <script src="/includes/matweb.js" type="text/javascript"></script>
+        <link rel="stylesheet" href="/includes/main.css" />
+
+        <script type="text/javascript">
+
+                function _onload(){
+                        matweb.debug = false; // ;
+                        //matweb.writeOverlay();
+                }
+
+                function _onkeydown(evt){
+                        //PREVENT GLOBAL AUTO-SUBMIT OF FORMS
+                        return matweb.DisableAutoSubmit(evt);
+                }
+
+                //EXAMPLE USAGE:
+                //matweb.register_onload(function(){alert("hello from onload event");});
+                //matweb.writeOverlay();
+
+
+        </script>
+
+        <style type="text/css" media="screen">
+        @import url("/ad_IES/css/styles.css");
+        </style>
+</head>
+
+<body onload="_onload();" onkeydown="return _onkeydown(event);">
+
+<a id="Top"></a>
+
+<div id="divSiteName" style="position:absolute; top:0; left:0 ;">
+<a href="/index.aspx"><img src="/images/sitelive.gif" alt="" /></a>
+</div>
+
+<div id="divPopupOverlay" style="display:none;"></div>
+
+<div id="divPopupAlert" class="popupAlert" style="display:none;">
+        <table style="width:100%; height:100%; border-style:outset; border-width:5px; border-color:blue;" >
+                <tr><th style=" height:25px; background-color:Maroon; font-size:14px; color:White; "><span id="spanPopupAlertTitle">System Message</span></th></tr>
+                <tr><td style=" vertical-align:top; padding:3px; background-color:White;" id="tdPopupAlertMessage" ></td></tr>
+                <tr><td style=" height:25px; text-align:center; background-color:Silver;"><input type="button" id="btnPopupAlert" onclick="matweb.alertClose();" style="" value="OK" /></td></tr>
+        </table>
+</div>
+
+<form name="aspnetForm" method="post" action="errorUser.aspx?msgid=4" id="aspnetForm">
+<div>
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__LASTFOCUS" id="__LASTFOCUS" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUKMTAyMTMzODg1Ng9kFgJmD2QWAgIBD2QWKgIBD2QWAmYPFgIeBFRleHQFZ0RhdGEgc2hlZXRzIGZvciBvdmVyIDxzcGFuIGNsYXNzPSJncmVldGluZyI+MTg1LDAwMDwvc3Bhbj4gIG1ldGFscywgcGxhc3RpY3MsIGNlcmFtaWNzLCBhbmQgY29tcG9zaXRlcy5kAgIPZBYCZg8WAh8ABQRIT01FZAIDD2QWAmYPFgIfAAUGU0VBUkNIZAIED2QWAmYPFgIfAAUFVE9PTFNkAgUPZBYCZg8WAh8ABQlTVVBQTElFUlNkAgYPZBYCZg8WAh8ABQdGT0xERVJTZAIHD2QWAmYPFgIfAAUIQUJPVVQgVVNkAggPZBYCZg8WAh8ABQNGQVFkAgkPZBYCZg8WAh8ABQdBQ0NPVU5UZAIKD2QWAmYPFgIfAAUGTE9HIElOZAILDxBkZBYBZmQCDA9kFgJmDxYCHwAFCFNlYXJjaGVzZAIND2QWAmYPFgIfAAUIQWR2YW5jZWRkAg4PZBYCZg8WAh8ABQhDYXRlZ29yeWQCDw9kFgJmDxYCHwAFCFByb3BlcnR5ZAIQD2QWAmYPFgIfAAUGTWV0YWxzZAIRD2QWAmYPFgIfAAUKVHJhZGUgTmFtZWQCEg9kFgJmDxYCHwAFDE1hbnVmYWN0dXJlcmQCEw9kFgICAQ9kFgJmDxYCHwAFGVJlY2VudGx5IFZpZXdlZCBNYXRlcmlhbHNkAhUPZBYCAgEPFgIfAAXFBTxoMz5BY2Nlc3MgRGVuaWVkIHRvIFZpZXcgTWF0ZXJpYWxzPC9oMz5Zb3VyIElQIEFkZHJlc3MgaGFzIGJlZW4gcmVzdHJpY3RlZCBkdWUgdG8gZXhjZXNzaXZlIHVzZS4gIFRoZSBwcm9ibGVtIG1heSBiZSBjb21wb3VuZGVkIHdoZW4gYW4gSVAgYWRkcmVzcyBtYXkgYmUgc2hhcmVkIGJ5IG1hbnkgcGVvcGxlIGluIGEgY29tcGFueSBvciB0aHJvdWdoIGFuIGludGVybmV0IHNlcnZpY2UgcHJvdmlkZXIuIFdlIGFwb2xvZ2l6ZSBmb3IgYW55IGluY29udmVuaWVuY2UuPHAvPiBSZWdpc3RlcmVkIGFuZCBQcmVtaXVtcyB1c2VycyBhcmUgYWxsb3dlZCBhIGhpZ2hlciBoaXQgbGltaXQuIElmIHlvdSBhcmUgYSByZWdpc3RlcmVkIG9yIHByZW1pdW0gdXNlciwgYW5kIHlvdSBhcmUgYWNjZXNzaW5nIE1hdFdlYiBhcyBhbiBhbm9ueW1vdXMgdXNlciAobm90IGxvZ2dlZCBpbiksIHRyeSBsb2dnaW5nIG9uLCBhbmQgc2VlIGlmIHRoYXQgZml4ZXMgdGhpcyBwcm9ibGVtLjxwLz4gSWYgeW91IHRoaW5rIHRoaXMgaGFzIGhhcHBlbmVkIGluIGVycm9yLCBvciBpZiB5b3Ugd291bGQgbGlrZSBhY2NvdW50IHJlLWFjdGl2YXRlZCwgcGxlYXNlIGNvbnRhY3QgdXMgYXQgPGEgaHJlZj0iIm1haWx0bzp3ZWJtYXN0ZXJAbWF0d2ViLmNvbSIiPndlYm1hc3RlckBtYXR3ZWIuY29tPC9hPiAgSW5jbHVkZSB5b3VyIGNvbXBhbnkgbmFtZSBhbmQgSVAgYWRkcmVzcy5kAhYPZBYCZg8WAh8ABXA8YSBocmVmPSIvY2xpY2t0aHJvdWdoLmFzcHg/YWRkYXRhaWQ9Mjc3IiBjbGFzcz0iZm9vdGxpbmsiPjxzcGFuIGNsYXNzPSJmb290Ij5UcmFkZSZuYnNwO1B1YmxpY2F0aW9uczwvc3Bhbj48L2E+ZGSckWtjriPb84kHpD5LLQKH3nrsfA==" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['aspnetForm'];
+if (!theForm) {
+    theForm = document.aspnetForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=M68BSyLvwBMHRYzsSV62mvczr7w5VyKnq2JbgqcAAU1ioThlC6FNEVBncBdaA4oqf8cXPzy7QERzajvFfM67hSR6S0w1&amp;t=638313619312541215" type="text/javascript"></script>
+
+
+<script src="/ScriptResource.axd?d=148LWaywfmset9PYVR0m-KYXX9JfyGYGqOtIYBGEAzoJh5VhFBwSI6JxnmoNvgtlAprhvntpc6lTDbRMgdKxckUmc8m2qw_fOCsX0G9LC8ojUpw4cTHWXgfuT_vU6m2Kpv3mt01iCczrTE2-J5X6EeBa2281&amp;t=637769794779625837" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=v_V1UgDrDAchg8Zuc1FL4qkvmjt-bwap7ZxwVGGPleYiJ6zfDOTL6wtCmVvILjbwo_sqb2PMUTNkjO4vp6nd-E7WWXTPgSI5-nvn3YDnHrVk5bgVX4Qv6F0fV4wTSslmaLZ3k98tckojDLWAEI7jm8h0H4d7BoGYxkqsyh8-Iujfrjjm0&amp;t=637769794779625837" type="text/javascript"></script>
+<script src="WebServices/Materials.asmx/js" type="text/javascript"></script>
+<div>
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="D46FD956" />
+</div>
+
+<!--
+The ScriptManager control is required for all ASP AJAX functionality - especially used by search pages.
+It generates the javascript required.
+Only one script manager is allowed on a page, and since this is the master page, this is the main script manager
+However, a ScriptManagerProxy control can be used to set properties and settings on indivual pages.
+For an example, see /WebControls/ucSearchResults.ascx
+-->
+<script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$ajxScriptManager', document.getElementById('aspnetForm'));
+Sys.WebForms.PageRequestManager.getInstance()._updateControls([], [], [], 90);
+//]]>
+</script>
+
+
+<table class="tabletight" style="width:100%; text-align:center;background-image: url(/images/gray.gif);">
+  <tr >
+    <td rowspan="2"><a href="/index.aspx"><img src="/images/logo1.gif" width="270" height="42" alt="MatWeb - Material Property Data"  /></a></td>
+
+                
+                <td style="text-align:right;vertical-align:middle; width:90%" ><span class='greeting'><span class='hiText'><a href ='/services/advertising.aspx'>Advertise with MatWeb!</a></span>&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+                <td style="text-align:right;vertical-align:middle; padding-right:5px;" ><a href='/membership/regstart.aspx'><img src='/images/buttons/btnRegisterBSF.gif' width="62" height="20" alt="Register Now" /></a></td>
+
+                
+  </tr>
+  <tr >
+    <td  align="left" valign="bottom" colspan="2"><span class="tagline">
+    
+    Data sheets for over <span class="greeting">185,000</span>  metals, plastics, ceramics, and composites.</span></td>
+  </tr>
+  <tr style="background-image:url(/images/blue.gif); background-color:#000099; " >
+    <td bgcolor="#000099"><a href="/index.aspx"><img src="/images/logo2.gif" width="270" height="23px" alt="MatWeb - Material Property Data" border="0" /></a></td>
+    <td class="topnavig8" style=" background-color:#000099;vertical-align:middle; text-align:right; white-space:nowrap;" colspan="2" align="right" valign="middle">
+        <a href="/index.aspx" class="topnavlink">HOME</a>&nbsp;&nbsp;&#8226;&nbsp;&nbsp;
+                        <a href="/search/search.aspx" class="topnavlink">SEARCH</a>&nbsp;&nbsp;&#8226;&nbsp;&nbsp;
+                        <a href="/tools/tools.aspx" class="topnavlink">TOOLS</a>&nbsp;&nbsp;&#8226;&nbsp;&nbsp;
+                        <a href="/reference/suppliers.aspx" class="topnavlink">SUPPLIERS</a>&nbsp;&nbsp;&#8226;&nbsp;&nbsp;
+                        <a href="/folders/ListFolders.aspx" class="topnavlink">FOLDERS</a>&nbsp;&nbsp;&#8226;&nbsp;&nbsp;
+                        <a href="/services/services.aspx" class="topnavlink">ABOUT US</a>&nbsp;&nbsp;&#8226;&nbsp;&nbsp;
+                        <a href="/reference/faq.aspx" class="topnavlink">FAQ</a>&nbsp;&nbsp;&#8226;&nbsp;&nbsp;
+                        
+                        <a href="/membership/login.aspx" class="topnavlink">LOG IN</a>
+                        
+                        &nbsp;
+                        
+                        &nbsp;
+    </td>
+  </tr>
+</table>
+
+<div id="divRecentMatls" class="tableborder tight" style=" display:none; position:absolute; top:95px; left:150px; width:400px; height:400px;" onmouseover="clearTimeout(tmrtmp);" onmouseout="tmrtmp=setTimeout('RecentMatls.Hide()', 800)">
+        <table class="headerblock tabletight" style="vertical-align:top; font-size:13px; width:100%;"><tr>
+                <td style="padding:3px;"> Recently Viewed Materials (most recent at top)</td>
+                <td style="padding:3px;text-align:right;"><input type="image" src="/images/buttons/btnCloseWhite.gif" onclick="RecentMatls.Hide();return false;" style="cursor:pointer;" />&nbsp;</td>
+        </tr></table>
+        <div id="divRecentMatlsBody" style="height:375px; overflow:auto; background-color:White;">
+
+                <table id="tblRecentMatls" class="tabledataformat tableloose" style="background-color:White;">
+    
+                <tr><td>
+                <p />
+                <a href="/membership/login.aspx">Login</a> to see your most recently viewed materials here.<p />
+                Or if you don't have an account with us yet, then <a href="/membership/regstart.aspx">click here to register.</a>
+                </td></tr>
+                
+                </table>
+
+        </div>
+</div>
+
+<script type="text/javascript">
+
+        var RecentMatls = new _RecentMatls();
+        var tmrtmp;
+
+        function _RecentMatls(){
+
+                var divRecentMatls;
+                var tblRecentMatls;
+                var trRecentMatlsRowTemplate;
+                var trRecentMatlsNoData;
+                var DataIsLoaded=false;
+
+                //Using prototype.js methods...
+                divRecentMatls = $("divRecentMatls");
+                tblRecentMatls = $("tblRecentMatls");
+    
+
+                divRecentMatls.style.display = "none";
+
+                this.Toggle = function(){
+                        //alert("Toggle()");
+                        if(divRecentMatls.style.display == "block"){this.Hide();}
+                        else{this.Show();}
+                }
+
+                this.Show = function(){
+                        //alert("Show()");
+                        divRecentMatls.style.display = "block";
+                        matweb.toggleSelect(divRecentMatls,0);
+                        if(!DataIsLoaded){
+            
+                        }
+                }
+
+                this.Hide = function(){
+                        //alert("Hide()");
+                        divRecentMatls.style.display = "none";
+                        matweb.toggleSelect(divRecentMatls,1);
+                }
+
+    
+
+        }//end class
+
+</script>
+
+<table class="tabletight t_ableborder t_ablegrid" style="width:100%;" >
+  <tr>
+   <td style="width:100%; height:27px; white-space:nowrap; text-align:left; vertical-align:middle;" class="tagline" >
+      <span class="navlink"><b>&nbsp;&nbsp;Searches:</b></span>
+      &nbsp;&nbsp;<a href="/search/AdvancedSearch.aspx" class="navlink"><span class="nav"><font color="#CC0000">Advanced</font></span></a>
+      &nbsp;|&nbsp;<a href="/search/MaterialGroupSearch.aspx" class="navlink"><span class="nav">Category</span></a>
+      &nbsp;|&nbsp;<a href="/search/PropertySearch.aspx" class="navlink"><span class="nav">Property</span></a>
+      &nbsp;|&nbsp;<a href="/search/CompositionSearch.aspx" class="navlink"><span class="nav">Metals</span></a>
+      &nbsp;|&nbsp;<a href="/search/SearchTradeName.aspx" class="navlink"><span class="nav">Trade Name</span></a>
+      &nbsp;|&nbsp;<a href="/search/SearchManufacturerName.aspx" class="navlink"><span class="nav">Manufacturer</span></a>
+                &nbsp;|&nbsp;<a href="javascript:RecentMatls.Toggle();" id="ctl00_lnkRecentMatls" class="navlink"><span class="nav"><font color="#CC0000">Recently Viewed Materials</font></span></a>
+    </td>
+
+    <td style="text-align:right; vertical-align:bottom; padding-right:5px;">
+
+      <table class="tabletight t_ableborder" ><tr>
+        <td style=" white-space:nowrap; vertical-align:bottom; " >
+                                        &nbsp;&nbsp;
+                                        <input name="ctl00$txtQuickText" type="text" id="ctl00_txtQuickText" style="width:100px;" maxlength="40" class="quicksearchinput" onkeydown="txtQuickText_OnKeyDown(event);" />
+                                        <input type="image" id="btnQuickTextSearch" style="vertical-align:top; width:60px; height:25px;" src="/images/buttons/btnSearch.gif" alt="Search" onclick="return btnQuickTextSearch_Click()"  />
+                                        <script type="text/javascript">
+
+                                                //SETUP THE AUTOPOST ON ENTER KEY EVENT FOR txtQuickText FIELD
+                                                //document.getElementById("ctl00_txtQuickText").onkeydown=txtQuickText_OnKeyDown;
+
+                                                function txtQuickText_OnKeyDown(evt){
+                                                        //SUBMIT THE FORM AS IF THE BUTTON WAS PUSHED
+                                                        //var UniqueID = "";
+                                                        var txtQuickText = document.getElementById('ctl00_txtQuickText');
+                                                        if(matweb.IsEnterKey(evt))
+                                                                if(checkSearchText(txtQuickText))
+                                                                        //matweb.DoPostBack(UniqueID, "");
+                                                                        window.location.href="/search/QuickText.aspx?SearchText=" + escape(txtQuickText.value);
+                                                        return false;
+                                                }
+
+                                                function btnQuickTextSearch_Click(){
+                                                        var txtQuickText = document.getElementById('ctl00_txtQuickText');
+                                                        if(checkSearchText(txtQuickText))
+                                                                window.location.href="/search/QuickText.aspx?SearchText=" + escape(txtQuickText.value);
+                                                        return false;
+                                                }
+
+                                                function checkSearchText(searchbox){
+                                                        searchbox.value = trim(searchbox.value);
+                                                        if(searchbox.value == ''){
+                                                                //alert('Please enter something to search for');
+                                                                matweb.alert('Please enter something to search for', 'Search Error');
+                                                                //searchbox.focus();
+                                                                return false;
+                                                        }
+                                                        return true;
+                                                }
+
+                                                function trim(s)  { return ltrim(rtrim(s)) }
+                                                function ltrim(s) { return s.replace(/^\s+/g, "") }
+                                                function rtrim(s) { return s.replace(/\s+$/g, "") }
+
+                                        </script>
+                                </td>
+                                </tr>
+                        </table>
+
+    </td>
+  </tr>
+  <tr style="background-image:url(/images/shad.gif);height:7px;" ><td colspan="2"></td></tr>
+</table>
+
+<!-- ====================================== MAIN CONTENT ============================================= -->
+<div style="vertical-align:top; padding-left:10px; padding-right:10px;" >
+
+
+	<h3>Access Denied to View Materials</h3>Your IP Address has been restricted due to excessive use.  The problem may be compounded when an IP address may be shared by many people in a company or through an internet service provider. We apologize for any inconvenience.<p/> Registered and Premiums users are allowed a higher hit limit. If you are a registered or premium user, and you are accessing MatWeb as an anonymous user (not logged in), try logging on, and see if that fixes this problem.<p/> If you think this has happened in error, or if you would like account re-activated, please contact us at <a href=""mailto:webmaster@matweb.com"">webmaster@matweb.com</a>  Include your company name and IP address.
+
+
+</div>
+<!-- ===================================== END MAIN CONTENT ========================================== -->
+
+<table class="tabletight" style="width:100%" >
+        <tr>
+                <td align="center" class="footer" colspan="3">
+                        <br /><br />
+                
+                        <a href="/membership/regupgrade.aspx" class="footlink"><span class="subscribeLink">Subscribe to Premium Services</span></a><br/>
+                
+                        <span class="footer"><b>Searches:</b>&nbsp;&nbsp;</span>
+                        <a href="/search/AdvancedSearch.aspx" class="footlink"><span class="foot">Advanced</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/search/CompositionSearch.aspx" class="footlink"><span class="foot">Composition</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/search/PropertySearch.aspx" class="footlink"><span class="foot">Property</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/search/MaterialGroupSearch.aspx" class="footlink"><span class="foot">Material&nbsp;Type</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/search/SearchManufacturerName.aspx" class="footlink"><span class="foot">Manufacturer</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/search/SearchTradeName.aspx" class="footlink"><span class="foot">Trade&nbsp;Name</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/search/SearchUNS.aspx" class="footlink"><span class="foot">UNS Number</span></a>
+                        <br />
+                        <span class="footer"><b>Other&nbsp;Links:</b>&nbsp;&nbsp;</span>
+                        <a href="/services/advertising.aspx" class="footlink"><span class="foot">Advertising</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/services/submitdata.aspx" class="footlink"><span class="foot">Submit&nbsp;Data</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/services/databaselicense.aspx" class="footlink"><span class="foot">Database&nbsp;Licensing</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/services/webhosting.aspx" class="footlink"><span class="foot">Web&nbsp;Design&nbsp;&amp;&nbsp;Hosting</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/clickthrough.aspx?addataid=277" class="footlink"><span class="foot">Trade&nbsp;Publications</span></a>
+
+                        <br />
+                        <a href="/reference/suppliers.aspx" class="footlink"><span class="foot">Supplier&nbsp;List</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/tools/unitconverter.aspx" class="footlink"><span class="foot">Unit&nbsp;Converter</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/tools/contents.aspx#reference" class="footlink"><span class="foot">Reference</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/reference/link.aspx" class="footlink"><span class="foot">Links</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/help/help.aspx" class="footlink"><span class="foot">Help</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/services/contact.aspx" class="footlink"><span class="foot">Contact&nbsp;Us</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/tools/contents.aspx" class="footlink"><span class="foot" style="color:red;">Site&nbsp;Map</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/reference/faq.aspx" class="footlink"><span class="foot">FAQ</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/index.aspx" class="footlink"><span class="foot">Home</span></a>
+                        <br />&nbsp;
+                        <div id="fb-root"></div>
+
+<table><tr><td><script src="http://connect.facebook.net/en_US/all.js#xfbml=1"></script><fb:like-box href="https://www.facebook.com/MatWeb.LLC" width="175" show_faces="false" stream="false" header="false"></fb:like-box>
+
+</td><td>
+
+<a href="https://twitter.com/MatWeb" class="twitter-follow-button" data-show-count="false" data-show-screen-name="false">Follow @MatWeb</a> <script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src="//platform.twitter.com/widgets.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","twitter-wjs");</script>
+
+</td></tr></table>
+                </td>
+        </tr>
+        <tr>
+                <td colspan="3"><img src="/images/bluebar.gif" width="100%" height="5" alt="" /></td>
+        </tr>
+        <tr>
+                <td style="background-image:url(/images/gray.gif);"><img src="/images/spacer.gif" width="5" height="1" alt=""/></td>
+                <td style="background-image:url(/images/gray.gif);">
+                        <span class="footer">
+                        Please read our <a href="/reference/terms.aspx" class="footlink"><span class="foot">License Agreement</span></a> regarding materials data and our  <a href="/reference/privacy.aspx" class="footlink"><span class="foot">Privacy Policy</span></a>.
+                        Questions or comments about MatWeb? Please contact us at
+                        <a href="mailto:info@matweb.com" class="footlink"><span class="foot">info@matweb.com</span></a>. We appreciate your input.
+                        <br /><br />
+                        The contents of this web site, the MatWeb logo, and "MatWeb" are Copyright 1996-2025
+                        by MatWeb, LLC. MatWeb is intended for personal, non-commercial use. The contents, results, and technical data from this site
+                        may not be reproduced either electronically, photographically or substantively without permission from MatWeb, LLC.
+                        </span>
+                        <br />
+                </td>
+
+                <td style="background-image:url(/images/gray.gif);"><img src="/images/spacer.gif" width="5" height="1" alt=""/></td>
+        </tr>
+</table>
+
+
+
+
+
+<script type="text/javascript">
+//<![CDATA[
+Sys.Application.initialize();
+//]]>
+</script>
+</form>
+
+
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+try {
+var pageTracker = _gat._getTracker("UA-15290815-1");
+pageTracker._setDomainName(".matweb.com");
+pageTracker._trackPageview();
+} catch(err) {}</script>
+
+<!-- 20160905 insert SpecialChem javascript -->
+<script type="text/javascript" src="//collect.specialchem.com/collect.js"></script>
+<script type="text/javascript">
+    //<![CDATA[
+    var _spc = (_spc || []);
+    _spc.push(['init',
+    {
+        partner: 'MatWeb'
+        
+        //, iid: '12345'
+    }]);
+    //]]>
+</script>
+<script> (function(){ var s = document.createElement('script'); var h = document.querySelector('head') || document.body; s.src = 'https://acsbapp.com/apps/app/dist/js/app.js'; s.async = true; s.onload = function(){ acsbJS.init({ statementLink : '', footerHtml : '', hideMobile : false, hideTrigger : false, disableBgProcess : false, language : 'en', position : 'right', leadColor : '#146FF8', triggerColor : '#146FF8', triggerRadius : '50%', triggerPositionX : 'right', triggerPositionY : 'bottom', triggerIcon : 'people', triggerSize : 'bottom', triggerOffsetX : 20, triggerOffsetY : 20, mobile : { triggerSize : 'small', triggerPositionX : 'right', triggerPositionY : 'bottom', triggerOffsetX : 20, triggerOffsetY : 20, triggerRadius : '20' } }); }; h.appendChild(s); })();</script>
+</body>
+</html>

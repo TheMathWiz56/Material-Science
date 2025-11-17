@@ -1,0 +1,1401 @@
+
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+
+<head id="ctl00_mainHeader"><title>
+	Advanced Materials Search by Property, Composition, or Text
+</title><meta http-equiv="Content-Style-Type" content="text/css" /><meta http-equiv="Content-Language" content="en" />
+
+        <script src="/includes/flash.js" type="text/javascript"></script>
+
+        <script src="/includes/prototype.js" type="text/javascript"></script>
+        <!-- script src="/includes/scriptaculous/effects.js" type="text/javascript"></script -->
+        <script src="/includes/matweb.js" type="text/javascript"></script>
+        <link rel="stylesheet" href="/includes/main.css" />
+
+        <script type="text/javascript">
+
+                function _onload(){
+                        matweb.debug = false; // ;
+                        //matweb.writeOverlay();
+                }
+
+                function _onkeydown(evt){
+                        //PREVENT GLOBAL AUTO-SUBMIT OF FORMS
+                        return matweb.DisableAutoSubmit(evt);
+                }
+
+                //EXAMPLE USAGE:
+                //matweb.register_onload(function(){alert("hello from onload event");});
+                //matweb.writeOverlay();
+
+
+        </script>
+
+        <style type="text/css" media="screen">
+        @import url("/ad_IES/css/styles.css");
+        </style>
+<meta name="KEYWORDS" content="metal alloy density, plastic tensile strength, stainless steel Poisson's ratio, polymer melt flow index, ceramic compressive strength, thermoplastic deflection temperature, polycarbonate ultimate strength, aluminum, nickel, copper, numeric search for material properties" /><meta name="DESCRIPTION" content="Search material property data using an iterative process.  Criteria based on properties (density, tensile strength, thermal conductivity, etc.); alloy compositions; or material category (nylon, titanium alloy, aluminum oxide, etc.) lead to a vast selection of technical property data." /><style type="text/css">
+	.ctl00_ContentMain_ucPropertyTree_msTreeView_0 { text-decoration:none; }
+	.ctl00_ContentMain_ucPropertyTree_msTreeView_1 { color:Black; }
+	.ctl00_ContentMain_ucPropertyTree_msTreeView_2 { padding:0px 3px 0px 3px; }
+	.ctl00_ContentMain_ucMatGroupTree_msTreeView_0 { text-decoration:none; }
+	.ctl00_ContentMain_ucMatGroupTree_msTreeView_1 { color:Black; }
+	.ctl00_ContentMain_ucMatGroupTree_msTreeView_2 { padding:0px 3px 0px 3px; }
+
+</style></head>
+
+<body onload="_onload();" onkeydown="return _onkeydown(event);">
+
+<a id="Top"></a>
+
+<div id="divSiteName" style="position:absolute; top:0; left:0 ;">
+<a href="/index.aspx"><img src="/images/sitelive.gif" alt="" /></a>
+</div>
+
+<div id="divPopupOverlay" style="display:none;"></div>
+
+<div id="divPopupAlert" class="popupAlert" style="display:none;">
+        <table style="width:100%; height:100%; border-style:outset; border-width:5px; border-color:blue;" >
+                <tr><th style=" height:25px; background-color:Maroon; font-size:14px; color:White; "><span id="spanPopupAlertTitle">System Message</span></th></tr>
+                <tr><td style=" vertical-align:top; padding:3px; background-color:White;" id="tdPopupAlertMessage" ></td></tr>
+                <tr><td style=" height:25px; text-align:center; background-color:Silver;"><input type="button" id="btnPopupAlert" onclick="matweb.alertClose();" style="" value="OK" /></td></tr>
+        </table>
+</div>
+
+<form name="aspnetForm" method="post" action="AdvancedSearch.aspx" onsubmit="javascript:return WebForm_OnSubmit();" id="aspnetForm">
+<div>
+<input type="hidden" name="__EVENTTARGET" id="__EVENTTARGET" value="" />
+<input type="hidden" name="__EVENTARGUMENT" id="__EVENTARGUMENT" value="" />
+<input type="hidden" name="__LASTFOCUS" id="__LASTFOCUS" value="" />
+<input type="hidden" name="ctl00_ContentMain_ucPropertyTree_msTreeView_ExpandState" id="ctl00_ContentMain_ucPropertyTree_msTreeView_ExpandState" value="ccccccc" />
+<input type="hidden" name="ctl00_ContentMain_ucPropertyTree_msTreeView_SelectedNode" id="ctl00_ContentMain_ucPropertyTree_msTreeView_SelectedNode" value="" />
+<input type="hidden" name="ctl00_ContentMain_ucPropertyTree_msTreeView_PopulateLog" id="ctl00_ContentMain_ucPropertyTree_msTreeView_PopulateLog" value="" />
+<input type="hidden" name="ctl00_ContentMain_ucMatGroupTree_msTreeView_ExpandState" id="ctl00_ContentMain_ucMatGroupTree_msTreeView_ExpandState" value="ccccccnc" />
+<input type="hidden" name="ctl00_ContentMain_ucMatGroupTree_msTreeView_SelectedNode" id="ctl00_ContentMain_ucMatGroupTree_msTreeView_SelectedNode" value="" />
+<input type="hidden" name="ctl00_ContentMain_ucMatGroupTree_msTreeView_PopulateLog" id="ctl00_ContentMain_ucMatGroupTree_msTreeView_PopulateLog" value="" />
+<input type="hidden" name="__VIEWSTATE" id="__VIEWSTATE" value="/wEPDwUJMTA0Mjg2ODM1D2QWAmYPZBYCAgEPZBYqAgEPZBYCZg8WAh4EVGV4dAVnRGF0YSBzaGVldHMgZm9yIG92ZXIgPHNwYW4gY2xhc3M9ImdyZWV0aW5nIj4xODUsMDAwPC9zcGFuPiAgbWV0YWxzLCBwbGFzdGljcywgY2VyYW1pY3MsIGFuZCBjb21wb3NpdGVzLmQCAg9kFgJmDxYCHwAFBEhPTUVkAgMPZBYCZg8WAh8ABQZTRUFSQ0hkAgQPZBYCZg8WAh8ABQVUT09MU2QCBQ9kFgJmDxYCHwAFCVNVUFBMSUVSU2QCBg9kFgJmDxYCHwAFB0ZPTERFUlNkAgcPZBYCZg8WAh8ABQhBQk9VVCBVU2QCCA9kFgJmDxYCHwAFA0ZBUWQCCQ9kFgJmDxYCHwAFB0FDQ09VTlRkAgoPZBYCZg8WAh8ABQZMT0cgSU5kAgsPEGRkFgFmZAIMD2QWAmYPFgIfAAUIU2VhcmNoZXNkAg0PZBYCZg8WAh8ABQhBZHZhbmNlZGQCDg9kFgJmDxYCHwAFCENhdGVnb3J5ZAIPD2QWAmYPFgIfAAUIUHJvcGVydHlkAhAPZBYCZg8WAh8ABQZNZXRhbHNkAhEPZBYCZg8WAh8ABQpUcmFkZSBOYW1lZAISD2QWAmYPFgIfAAUMTWFudWZhY3R1cmVyZAITD2QWAgIBD2QWAmYPFgIfAAUZUmVjZW50bHkgVmlld2VkIE1hdGVyaWFsc2QCFQ9kFgQCBQ8PFgIeB1Zpc2libGVoZGQCBw9kFgwCAQ9kFgYCAQ9kFgQCAQ8PZBYCHgVzdHlsZQUMV2lkdGg6MzQxcHg7ZAICDxAWBB8CBStwb3NpdGlvbjphYnNvbHV0ZTtkaXNwbGF5Om5vbmU7V2lkdGg6MzQ1cHg7HgRzaXplBQIxNGRkZAIDDw8WBB4IQ2xpZW50SUQCAR4KTGFuZ3VhZ2VJRAIBZBYCZg8UKwAJDxYOHhdQb3B1bGF0ZU5vZGVzRnJvbUNsaWVudGceEkVuYWJsZUNsaWVudFNjcmlwdGceCVNob3dMaW5lc2ceCE5vZGVXcmFwZx4NTmV2ZXJFeHBhbmRlZGQeDFNlbGVjdGVkTm9kZWQeCUxhc3RJbmRleAIHZBYIHgtOb2RlU3BhY2luZxsAAAAAAAAAAAEAAAAeCUZvcmVDb2xvcgojHhFIb3Jpem9udGFsUGFkZGluZxsAAAAAAAAIQAEAAAAeBF8hU0IChIAYZGRkZGRkFCsACAUbMDowLDA6MSwwOjIsMDozLDA6NCwwOjUsMDo2FCsAAhYKHghFeHBhbmRlZGgeDFNlbGVjdEFjdGlvbgsqLlN5c3RlbS5XZWIuVUkuV2ViQ29udHJvbHMuVHJlZU5vZGVTZWxlY3RBY3Rpb24BHgVWYWx1ZQUHR1JPVVBfMh8ABRNQaHlzaWNhbCAoMTAgcHJvcHMpHhBQb3B1bGF0ZU9uRGVtYW5kZ2QUKwACFgofEWgfEgsrBAEfEwUHR1JPVVBfNB8ABRVNZWNoYW5pY2FsICg2MCBwcm9wcykfFGdkFCsAAhYKHxFoHxILKwQBHxMFB0dST1VQXzUfAAUURWxlY3RyaWNhbCAoOCBwcm9wcykfFGdkFCsAAhYKHxFoHxILKwQBHxMFB0dST1VQXzYfAAUSVGhlcm1hbCAoMzIgcHJvcHMpHxRnZBQrAAIWCh8RaB8SCysEAR8TBQdHUk9VUF84HwAFEU9wdGljYWwgKDYgcHJvcHMpHxRnZBQrAAIWCh8RaB8SCysEAR8TBQdHUk9VUF85HwAFFFByb2Nlc3NpbmcgKDYgcHJvcHMpHxRnZBQrAAIWCh8RaB8SCysEAR8TBQhHUk9VUF8xMx8ABR5Db21wb25lbnQgRWxlbWVudHMgKDExOCBwcm9wcykfFGdkZAIFD2QWAmYPZBYCAgUPZBYIAgQPEGRkFgBkAggPEGRkFgBkAgoPEGRkFgBkAhIPZBYEAgEPEGRkFgBkAgMPZBYCAgUPEGRkFgBkAgIPZBYEAgEPZBYEAgEPD2QWAh8CBQxXaWR0aDozNDFweDtkAgIPEBYEHwIFK3Bvc2l0aW9uOmFic29sdXRlO2Rpc3BsYXk6bm9uZTtXaWR0aDozNDVweDsfAwUCMTRkZGQCAw8PFgQfBAIBHwUCAWQWAmYPFCsACQ8WDh8GZx8HZx8IZx8JZx8KZB8LZB8MAghkFggfDRsAAAAAAAAAAAEAAAAfDgojHw8bAAAAAAAACEABAAAAHxAChIAYZGRkZGRkFCsACQUfMDowLDA6MSwwOjIsMDozLDA6NCwwOjUsMDo2LDA6NxQrAAIWDB8ABRJDYXJib24gKDg2NiBtYXRscykfEwUDMjgzHxFoHxILKwQCHgtOYXZpZ2F0ZVVybAVAamF2YXNjcmlwdDp1Y01hdEdyb3VwVHJlZV9PblNlbGVjdGVkKCdDYXJib24gKDg2NiBtYXRscyknLCcyODMnKR8UZ2QUKwACFgwfAAUVQ2VyYW1pYyAoMTAwMDQgbWF0bHMpHxMFAjExHxFoHxILKwQCHxUFQmphdmFzY3JpcHQ6dWNNYXRHcm91cFRyZWVfT25TZWxlY3RlZCgnQ2VyYW1pYyAoMTAwMDQgbWF0bHMpJywnMTEnKR8UZ2QUKwACFgwfAAUSRmx1aWQgKDc1NjIgbWF0bHMpHxMFATUfEWgfEgsrBAIfFQU+amF2YXNjcmlwdDp1Y01hdEdyb3VwVHJlZV9PblNlbGVjdGVkKCdGbHVpZCAoNzU2MiBtYXRscyknLCc1JykfFGdkFCsAAhYMHwAFE01ldGFsICgxNzA1MiBtYXRscykfEwUBOR8RaB8SCysEAh8VBT9qYXZhc2NyaXB0OnVjTWF0R3JvdXBUcmVlX09uU2VsZWN0ZWQoJ01ldGFsICgxNzA1MiBtYXRscyknLCc5JykfFGdkFCsAAhYMHwAFJ090aGVyIEVuZ2luZWVyaW5nIE1hdGVyaWFsICg4MDYzIG1hdGxzKR8TBQMyODUfEWgfEgsrBAIfFQVVamF2YXNjcmlwdDp1Y01hdEdyb3VwVHJlZV9PblNlbGVjdGVkKCdPdGhlciBFbmdpbmVlcmluZyBNYXRlcmlhbCAoODA2MyBtYXRscyknLCcyODUnKR8UZ2QUKwACFgwfAAUVUG9seW1lciAoOTc2MzUgbWF0bHMpHxMFAjEwHxFoHxILKwQCHxUFQmphdmFzY3JpcHQ6dWNNYXRHcm91cFRyZWVfT25TZWxlY3RlZCgnUG9seW1lciAoOTc2MzUgbWF0bHMpJywnMTAnKR8UZ2QUKwACFgwfAAUYUHVyZSBFbGVtZW50ICg1MDcgbWF0bHMpHxMFAzE4NB8RaB8SCysEAh8VBUZqYXZhc2NyaXB0OnVjTWF0R3JvdXBUcmVlX09uU2VsZWN0ZWQoJ1B1cmUgRWxlbWVudCAoNTA3IG1hdGxzKScsJzE4NCcpHxRoZBQrAAIWDB8ABSVXb29kIGFuZCBOYXR1cmFsIFByb2R1Y3RzICgzOTggbWF0bHMpHxMFAzI3Nx8RaB8SCysEAh8VBVNqYXZhc2NyaXB0OnVjTWF0R3JvdXBUcmVlX09uU2VsZWN0ZWQoJ1dvb2QgYW5kIE5hdHVyYWwgUHJvZHVjdHMgKDM5OCBtYXRscyknLCcyNzcnKR8UZ2RkAgMPZBYCAgEPZBYCZg9kFgICAQ8QDxYCHgdDaGVja2VkZ2RkZGQCBA9kFgJmD2QWBgIBDw8WAh8ABRxObyBTZWFyY2ggQ3JpdGVyaWEgQWRkZWQgWWV0ZGQCAw8PFgIfAWhkFgICAQ8WAh4LXyFJdGVtQ291bnRmZAIFD2QWBAIBD2QWAgIBD2QWAgIBDxBkZBYBZmQCAw9kFgICAQ9kFggCBA8QZGQWAGQCCA8QZGQWAGQCCg8QZGQWAGQCEg9kFgQCAQ8QZGQWAGQCAw9kFgICBQ8QZGQWAGQCBQ9kFgJmD2QWAgIBD2QWAgIBDw8WAh4LQ3VycmVudFBhZ2UCAWQWAgIDD2QWKgIDDxBkZBYAZAILDxBkZBYBAgFkAhEPEA9kFgIeCG9uY2hhbmdlBRNTZXRTZWxlY3RlZEZvbGRlcigpZBYBZmQCFQ9kFgICAQ8QZGQWAWZkAhcPZBYEAgEPDxYCHgdFbmFibGVkaGQWAgIBDw8WAh8BaGRkAgIPDxYCHwFoZGQCGQ8PFgIfGmhkZAIbDw8WAh8BaGRkAh0PDxYCHwFoZGQCHw9kFgYCAQ8PFgIfGmhkZAIDDw8WAh8BaGRkAgUPDxYCHwFoZGQCIQ9kFgYCAQ8PFgIfGmhkZAIDDw8WAh8BaGRkAgUPDxYCHwFoZGQCIw9kFgYCAQ8PFgIfGmhkZAIDDw8WAh8BaGRkAgUPDxYCHwFoZGQCJQ9kFgYCAQ8PFgIfGmhkZAIDDw8WAh8BaGRkAgUPDxYCHwFoZGQCJw9kFgYCAQ8PFgIfGmhkZAIDDw8WAh8BaGRkAgUPDxYCHwFoZGQCKQ9kFgYCAQ8PFgIfGmhkZAIDDw8WAh8BaGRkAgUPDxYCHwFoZGQCKw9kFgYCAQ8PFgIfGmhkZAIDDw8WAh8BaGRkAgUPDxYCHwFoZGQCLQ9kFgYCAQ8PFgIfGmhkZAIDDw8WAh8BaGRkAgUPDxYCHwFoZGQCLw9kFgYCAQ8PFgIfGmhkZAIDDw8WAh8BaGRkAgUPDxYCHwFoZGQCMQ9kFgYCAQ8PFgIfGmhkZAIDDw8WAh8BaGRkAgUPDxYCHwFoZGQCNw8QZGQWAGQCPw8QZGQWAQIBZAJBD2QWAgIBDw8WAh8ABbgEPGJyIC8+DQpNYXRlcmlhbHMgZmxhZ2dlZCBhcyBkaXNjb250aW51ZWQgKDxpbWcgc3JjPSIvaW1hZ2VzL2J1dHRvbnMvaWNvbkRpc2NvbnRpbnVlZC5qcGciIGFsdD0iIiAvPikgYXJlIG5vIGxvbmdlciBwYXJ0IG9mIHRoZSBtYW51ZmFjdHVyZXLigJlzIHN0YW5kYXJkIHByb2R1Y3QgbGluZSBhY2NvcmRpbmcgdG8gb3VyIGxhdGVzdCBpbmZvcm1hdGlvbi4gIFRoZXNlIG1hdGVyaWFscyBtYXkgYmUgYXZhaWxhYmxlIGJ5IHNwZWNpYWwgb3JkZXIsIGluIGRpc3RyaWJ1dGlvbiBpbnZlbnRvcnksIG9yIHJlaW5zdGF0ZWQgYXMgYW4gYWN0aXZlIHByb2R1Y3QuICBEYXRhIHNoZWV0cyBmcm9tIG1hdGVyaWFscyB0aGF0IGFyZSBubyBsb25nZXIgYXZhaWxhYmxlIHJlbWFpbiBpbiBNYXRXZWIgdG8gYXNzaXN0IHVzZXJzIGluIGZpbmRpbmcgcmVwbGFjZW1lbnQgbWF0ZXJpYWxzLiAgDQo8YnIgLz48YnIgLz4NClVzZXJzIG9mIG91ciBBZHZhbmNlZCBTZWFyY2ggKHJlZ2lzdHJhdGlvbiByZXF1aXJlZCkgbWF5IGV4Y2x1ZGUgZGlzY29udGludWVkIG1hdGVyaWFscyBmcm9tIHNlYXJjaCByZXN1bHRzLmRkAgYPZBYCZg9kFgICAQ9kFgICAg8WAh8CBRlkaXNwbGF5Om5vbmU7d2lkdGg6MjUwcHg7FgYCAQ9kFgJmD2QWAmYPDxYCHwAFElVzZXIgSW5wdXQgUHJvYmxlbWRkAgMPDxYCHwBlZGQCBQ8WAh4FdmFsdWUFAk9LZAIWD2QWAmYPFgIfAAVwPGEgaHJlZj0iL2NsaWNrdGhyb3VnaC5hc3B4P2FkZGF0YWlkPTI3NyIgY2xhc3M9ImZvb3RsaW5rIj48c3BhbiBjbGFzcz0iZm9vdCI+VHJhZGUmbmJzcDtQdWJsaWNhdGlvbnM8L3NwYW4+PC9hPmQYAQUeX19Db250cm9sc1JlcXVpcmVQb3N0QmFja0tleV9fFgwFOGN0bDAwJENvbnRlbnRNYWluJHVjVGV4dEVkaXQxJGNoa0Z1bGxUZXh0V2lsZGNhcmRIYW5kbGVyBSxjdGwwMCRDb250ZW50TWFpbiR1Y1RleHRFZGl0MSRjaGtFeGNsdWRlVGV4dAUkY3RsMDAkQ29udGVudE1haW4kYnRuQWRkVGV4dENyaXRlcmlhBTJjdGwwMCRDb250ZW50TWFpbiR1Y1Byb3BGaW5kZXIxJHNlbGVjdFByb3BlcnR5TGlzdAUrY3RsMDAkQ29udGVudE1haW4kdWNQcm9wZXJ0eVRyZWUkbXNUcmVlVmlldwUkY3RsMDAkQ29udGVudE1haW4kY2hrRXhjbHVkZVByb3BlcnR5BShjdGwwMCRDb250ZW50TWFpbiRidG5BZGRQcm9wZXJ0eUNyaXRlcmlhBTVjdGwwMCRDb250ZW50TWFpbiR1Y01hdEdyb3VwRmluZGVyJHNlbGVjdENhdGVnb3J5TGlzdAUrY3RsMDAkQ29udGVudE1haW4kdWNNYXRHcm91cFRyZWUkbXNUcmVlVmlldwUkY3RsMDAkQ29udGVudE1haW4kY2hrRXhjbHVkZUNhdGVnb3J5BS1jdGwwMCRDb250ZW50TWFpbiRidG5BZGRNYXRlcmlhbEdyb3VwQ3JpdGVyaWEFKGN0bDAwJENvbnRlbnRNYWluJGNoa0luY2x1ZGVEaXNjb250aW51ZWRPIeWKStyo2i82WCrKTBa/SqjqJA==" />
+</div>
+
+<script type="text/javascript">
+//<![CDATA[
+var theForm = document.forms['aspnetForm'];
+if (!theForm) {
+    theForm = document.aspnetForm;
+}
+function __doPostBack(eventTarget, eventArgument) {
+    if (!theForm.onsubmit || (theForm.onsubmit() != false)) {
+        theForm.__EVENTTARGET.value = eventTarget;
+        theForm.__EVENTARGUMENT.value = eventArgument;
+        theForm.submit();
+    }
+}
+//]]>
+</script>
+
+
+<script src="/WebResource.axd?d=M68BSyLvwBMHRYzsSV62mvczr7w5VyKnq2JbgqcAAU1ioThlC6FNEVBncBdaA4oqf8cXPzy7QERzajvFfM67hSR6S0w1&amp;t=638313619312541215" type="text/javascript"></script>
+
+
+<script src="/WebResource.axd?d=ClzPoKUn1iQnMGy7NeMJw70TvMayZ5w9nNmB7h_dY64i4BFFgjVcppyp69BFqhuzHctzc-rEantAjczzQ6UVMYkaWJw1&amp;t=638313619312541215" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+
+    function TreeView_PopulateNodeDoCallBack(context,param) {
+        WebForm_DoCallback(context.data.treeViewID,param,TreeView_ProcessNodeData,context,TreeView_ProcessNodeData,false);
+    }
+var ctl00_ContentMain_ucPropertyTree_msTreeView_Data = null;var ctl00_ContentMain_ucMatGroupTree_msTreeView_Data = null;//]]>
+</script>
+
+<script src="/ScriptResource.axd?d=148LWaywfmset9PYVR0m-KYXX9JfyGYGqOtIYBGEAzoJh5VhFBwSI6JxnmoNvgtlAprhvntpc6lTDbRMgdKxckUmc8m2qw_fOCsX0G9LC8ojUpw4cTHWXgfuT_vU6m2Kpv3mt01iCczrTE2-J5X6EeBa2281&amp;t=637769794779625837" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=v_V1UgDrDAchg8Zuc1FL4qkvmjt-bwap7ZxwVGGPleYiJ6zfDOTL6wtCmVvILjbwo_sqb2PMUTNkjO4vp6nd-E7WWXTPgSI5-nvn3YDnHrVk5bgVX4Qv6F0fV4wTSslmaLZ3k98tckojDLWAEI7jm8h0H4d7BoGYxkqsyh8-Iujfrjjm0&amp;t=637769794779625837" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=V7Zma3AISNyGTbHVRPw8svJ4Ub7xUUaeoKwImcvnuDiy-XBR331l3eTjiEP8J_QlX2qgyAHxZFLywNbNyZ50fJLVEOCjx11lIDJOiQxc0oGA3qi7XXiggiwEcIWwzb9j2Is1n1D9sU40Zusk35AtkqRKL3Y1&amp;t=633177911400000000" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=wOguQo_yd3hCG4ajcSXPC6-XdeL0hmYWSMaFjvMXt1CBqR9neJqTXyTfPki4lIz4B29Zz_83btvS12BY6KpBKT-AgP0eaXp7V3h6XRdjiozV5w_n3oQRZg5Yq1QW8UNGj0Cy9jsap_7EcU2M99CapUyVG6I1&amp;t=633177911400000000" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=Z7-pZSKJ6vCyr9H9S4r9baB7TLiJ-T4EoMOvlH-iQ5-icaO-vWMrjXk3EPctuPrcO5qwJSTaLQtHyguwle7Kty78exrSwHataIriNUEu1DnUkixv4pxU7Dknp_GDVHby5XcMA4lMwazAE0AFG9Cndu0An_gAGACGlYXsGUG9W6okCQsH0&amp;t=633177911400000000" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=MAJxSy62Z3EtRwHXuuMc8KC6PFmrPqmkpcwdpcPGeqtqUQyJ3FBQ3cFyYWN1zNID_ngA53aMZdG_dpRu3TRDH8-iqKAjPAcc2BWe63WYGrGbyHc9syJxR6lypTgvRaYmwwEmkLEsaGUniMurHc16yr1VrjmzG3HWOeu9UXNr23Wv2xzh0&amp;t=633177911400000000" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=ukx9eyyt483y_CGgCF1OToQPWzPYyCynhpMvhxN7idzW3WaKjHjpgAOcMgtXZIEcspnbyDEADdRWCSHB-hF39Ycl13KWsqdlOHElw2qgSkGmkL8iNH37htb0BNS0lxw6oHvtqYiVpw-nZeYoQ1NkgX2qXOI1&amp;t=633177911400000000" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=Ovkr-MWDypjnq0C7FVbNgOs-Mt3NaktNVf8SEOX721PoQ5mQqTM6S4igSQL1_PXvh96km3stLiqrorOgm8nnnUU6y6edTkhxmLiwfFtEXQEAAnFFQpUepgsxEd0ahMvWcDfEac0EE7J8iDb2rqSMTxk51ydfY-c-8zcKvo5Mrn83cvfN0&amp;t=633177911400000000" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=pKQF4iQYwkSn5cAwTNDM8ez4TLepowWnai-WD6NVL5h0ay9Qtt0a9vPCaI-KN9OHcv1fL8VnwxEDM6EAVtgZY06V8XJTlVrbmb8WlMvGmhwBeL3_SVtKKOS-QExY8AnVbTFl_wOknplhy8bz-9sIWNCh4XPq1WhRj7ALNAKaeruPhS7d0&amp;t=633177911400000000" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=uM6eUuIuIa_NiCgVrtwgqczDeqTqI37XalY8Ri_W2ZjXEzIKi84afVBjFk8gneIDXcFnw8yjCD1qhE8mzDTzAUSdKnbDte0yC23kMoyvxPyu7vRH9E-6JMZtE8-gELUPmoZdOZJ9nXitHKYBLw2P6skU1IkzFRegK74bETu2FdEtuaeR0&amp;t=633177911400000000" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=ewF5FMb1ckbNCdJ9rpE5xMSXy-WecqVGE8uma1_520KusuW7jTUE2tnPMG7JyR0FDIFqDUMQbsfTZlsQ0sD4YAW8MnN90GKIMPvzaP7eOG3ss8E050_l7Rpnaz7I_U3ITzBXkcJZIOPcI1PxOReT8FSeWmo1&amp;t=633177911400000000" type="text/javascript"></script>
+<script src="/ScriptResource.axd?d=3lB_EBCMPyiwzDhzWdoE-i4mLHhkIMbbkaLwMr-U1WcAoDqBHS-oYFn4gz3ZwnpzK_KZp97Ev8ZbiUNo7WMJ45h2xgOH59erMFo1BpNb87-yu3X0mFyWs5rB3ANm4lsVSIu7RZd7XUEwfZXzugJ3CoJqxvRqiTGLpcXquEF24hK3OUH-0&amp;t=633177911400000000" type="text/javascript"></script>
+<script src="../WebServices/Materials.asmx/js" type="text/javascript"></script>
+<script src="../WebServices/Properties.asmx/js" type="text/javascript"></script>
+<script src="../WebServices/MatGroups.asmx/js" type="text/javascript"></script>
+<script src="../WebServices/Folders.asmx/js" type="text/javascript"></script>
+<script type="text/javascript">
+//<![CDATA[
+function WebForm_OnSubmit() {
+null;
+return true;
+}
+//]]>
+</script>
+
+<div>
+
+	<input type="hidden" name="__VIEWSTATEGENERATOR" id="__VIEWSTATEGENERATOR" value="81E50120" />
+</div>
+
+<!--
+The ScriptManager control is required for all ASP AJAX functionality - especially used by search pages.
+It generates the javascript required.
+Only one script manager is allowed on a page, and since this is the master page, this is the main script manager
+However, a ScriptManagerProxy control can be used to set properties and settings on indivual pages.
+For an example, see /WebControls/ucSearchResults.ascx
+-->
+<script type="text/javascript">
+//<![CDATA[
+Sys.WebForms.PageRequestManager._initialize('ctl00$ajxScriptManager', document.getElementById('aspnetForm'));
+Sys.WebForms.PageRequestManager.getInstance()._updateControls(['tctl00$ContentMain$ajxpnlTextCriteria','tctl00$ContentMain$ajxpnlPropertyCriteria','tctl00$ContentMain$ajxpnlSelectedMatGroup','tctl00$ContentMain$ajxpnlSearchOptions','tctl00$ContentMain$ajxpnlSearchCriteria','tctl00$ContentMain$ajxpnlSearchResults','tctl00$ContentMain$ajxpnlValidationMessage'], ['ctl00$ContentMain$ucMatGroupTree','ctl00$ContentMain$btnAddTextCriteria','ctl00$ContentMain$btnAddPropertyCriteria','ctl00$ContentMain$btnAddMaterialGroupCriteria','ctl00$ContentMain$chkIncludeDiscontinued'], [], 90);
+//]]>
+</script>
+
+
+<table class="tabletight" style="width:100%; text-align:center;background-image: url(/images/gray.gif);">
+  <tr >
+    <td rowspan="2"><a href="/index.aspx"><img src="/images/logo1.gif" width="270" height="42" alt="MatWeb - Material Property Data"  /></a></td>
+
+                
+                <td style="text-align:right;vertical-align:middle; width:90%"><span class='greeting'>Welcome,&nbsp;Joseph&nbsp;&nbsp;&nbsp;&nbsp;</span></td>
+                <td style="text-align:right;vertical-align:middle; padding-right:5px;" ><a href='/membership/logout.aspx'><img src='/images/buttons/btnLogOut.gif' width="60" height="25" alt="Logout" /></a></td>
+
+                
+  </tr>
+  <tr >
+    <td  align="left" valign="bottom" colspan="2"><span class="tagline">
+    
+    Data sheets for over <span class="greeting">185,000</span>  metals, plastics, ceramics, and composites.</span></td>
+  </tr>
+  <tr style="background-image:url(/images/blue.gif); background-color:#000099; " >
+    <td bgcolor="#000099"><a href="/index.aspx"><img src="/images/logo2.gif" width="270" height="23px" alt="MatWeb - Material Property Data" border="0" /></a></td>
+    <td class="topnavig8" style=" background-color:#000099;vertical-align:middle; text-align:right; white-space:nowrap;" colspan="2" align="right" valign="middle">
+        <a href="/index.aspx" class="topnavlink">HOME</a>&nbsp;&nbsp;&#8226;&nbsp;&nbsp;
+                        <a href="/search/search.aspx" class="topnavlink">SEARCH</a>&nbsp;&nbsp;&#8226;&nbsp;&nbsp;
+                        <a href="/tools/tools.aspx" class="topnavlink">TOOLS</a>&nbsp;&nbsp;&#8226;&nbsp;&nbsp;
+                        <a href="/reference/suppliers.aspx" class="topnavlink">SUPPLIERS</a>&nbsp;&nbsp;&#8226;&nbsp;&nbsp;
+                        <a href="/folders/ListFolders.aspx" class="topnavlink">FOLDERS</a>&nbsp;&nbsp;&#8226;&nbsp;&nbsp;
+                        <a href="/services/services.aspx" class="topnavlink">ABOUT US</a>&nbsp;&nbsp;&#8226;&nbsp;&nbsp;
+                        <a href="/reference/faq.aspx" class="topnavlink">FAQ</a>&nbsp;&nbsp;&#8226;&nbsp;&nbsp;
+                        
+                        <a href="/membership/myaccount.aspx" class="topnavlink">ACCOUNT</a>
+                        
+                        &nbsp;
+                        
+                        &nbsp;
+    </td>
+  </tr>
+</table>
+
+<div id="divRecentMatls" class="tableborder tight" style=" display:none; position:absolute; top:95px; left:150px; width:400px; height:400px;" onmouseover="clearTimeout(tmrtmp);" onmouseout="tmrtmp=setTimeout('RecentMatls.Hide()', 800)">
+        <table class="headerblock tabletight" style="vertical-align:top; font-size:13px; width:100%;"><tr>
+                <td style="padding:3px;"> Recently Viewed Materials (most recent at top)</td>
+                <td style="padding:3px;text-align:right;"><input type="image" src="/images/buttons/btnCloseWhite.gif" onclick="RecentMatls.Hide();return false;" style="cursor:pointer;" />&nbsp;</td>
+        </tr></table>
+        <div id="divRecentMatlsBody" style="height:375px; overflow:auto; background-color:White;">
+
+                <table id="tblRecentMatls" class="tabledataformat tableloose" style="background-color:White;">
+    
+                        <tr id="trRecentMatlsRowTemplate" class="[RowClass]" style="display:none;">
+                                <td style="text-align:center;width:11px; vertical-align:top;">[RowIndex]</td>
+                                <td colspan="1" style=" font-size:11px; "><a href="/search/datasheet.aspx?MatGUID=[MatGUID]" style="text-decoration:none;">[AssembledName]</a></td>
+                        </tr>
+                        <tr id="trRecentMatlsNoData" style="display:none;">
+                                <td colspan="2" class="" style="font-size:14px;" >You have not viewed any materials yet.</td>
+                        </tr>
+                
+                </table>
+
+        </div>
+</div>
+
+<script type="text/javascript">
+
+        var RecentMatls = new _RecentMatls();
+        var tmrtmp;
+
+        function _RecentMatls(){
+
+                var divRecentMatls;
+                var tblRecentMatls;
+                var trRecentMatlsRowTemplate;
+                var trRecentMatlsNoData;
+                var DataIsLoaded=false;
+
+                //Using prototype.js methods...
+                divRecentMatls = $("divRecentMatls");
+                tblRecentMatls = $("tblRecentMatls");
+    
+                trRecentMatlsRowTemplate = $("trRecentMatlsRowTemplate");
+                trRecentMatlsNoData = $("trRecentMatlsNoData");
+                
+
+                divRecentMatls.style.display = "none";
+
+                this.Toggle = function(){
+                        //alert("Toggle()");
+                        if(divRecentMatls.style.display == "block"){this.Hide();}
+                        else{this.Show();}
+                }
+
+                this.Show = function(){
+                        //alert("Show()");
+                        divRecentMatls.style.display = "block";
+                        matweb.toggleSelect(divRecentMatls,0);
+                        if(!DataIsLoaded){
+            
+                        this.RequestMaterialData();
+                        
+                        }
+                }
+
+                this.Hide = function(){
+                        //alert("Hide()");
+                        divRecentMatls.style.display = "none";
+                        matweb.toggleSelect(divRecentMatls,1);
+                }
+
+    
+
+                this.RequestMaterialData=function(){
+                        aci.matweb.WebServices.Materials.GetRecentMaterials(this.LoadMaterialData,matweb.WebServiceErrorHandler,"RecentMatls.RequestMaterialData");
+                }
+
+                this.LoadMaterialData=function(MaterialData,Context){
+                        //The web service returns an object array of MatIDs and AssembledMaterialNames
+                        //alert(MaterialData);
+                        //alert(MaterialData.length);
+                        var MatID,MatGUID,AssembledName,DataItem,NewRow,bodyNode,AltRow;
+                        bodyNode = tblRecentMatls.tBodies[0];
+                        if(!MaterialData.length>0){
+                                trRecentMatlsNoData.show();     //Using prototype.js methods...
+                        }
+                        else{
+                                for(var i=0;i<=MaterialData.length-1;i++){
+                                        MatID=MaterialData[i].MatID;
+                                        MatGUID=MaterialData[i].MatGUID;
+                                        AssembledName=MaterialData[i].AssembledName;
+                                        //alert("MatID: " + MatID);
+                                        //alert("AssembledName: " + AssembledName);
+                                        NewRow=trRecentMatlsRowTemplate.cloneNode(true);
+                                        bodyNode.appendChild(NewRow);
+                                        /*
+                                        NewRow.innerHTML=NewRow.innerHTML.replace("[RowIndex]",i+1);
+                                        NewRow.innerHTML=NewRow.innerHTML.replace("[AssembledName]",AssembledName);
+                                        NewRow.innerHTML=NewRow.innerHTML.replace("[MatID]",MatID);
+                                        NewRow.innerHTML=NewRow.innerHTML.replace(escape("[MatID]"),MatID);
+                                        NewRow.style.display="table-row";
+                                        */
+                                        /************************************
+                                        DEPENDENCY --> prototype.js
+                                        The above code breaks in IE...can't update row innerHTML.
+                                        Using prototype.js methods...automatically cross browser compatible.
+                                        see: http://prototypejs.org/api/
+                                        *************************************/
+                                        NewRow.show();
+                                        NewRow.update(NewRow.innerHTML.replace("[RowIndex]",i+1));
+                                        NewRow.update(NewRow.innerHTML.replace("[AssembledName]",AssembledName));
+                                        //NewRow.update(NewRow.innerHTML.replace("[MatID]",MatID));
+                                        NewRow.update(NewRow.innerHTML.replace("[MatGUID]",MatGUID));
+                                        //NewRow.update(NewRow.innerHTML.replace(escape("[MatID]"),MatID)); //escape is required for FireFox
+                                        NewRow.update(NewRow.innerHTML.replace(escape("[MatGUID]"),MatGUID)); //escape is required for FireFox
+                                        if(i%2){NewRow.className="altrow";}
+
+                                }//end for loop
+                        }//end if we have data
+                        DataIsLoaded=true;
+                }
+
+                
+
+        }//end class
+
+</script>
+
+<table class="tabletight t_ableborder t_ablegrid" style="width:100%;" >
+  <tr>
+   <td style="width:100%; height:27px; white-space:nowrap; text-align:left; vertical-align:middle;" class="tagline" >
+      <span class="navlink"><b>&nbsp;&nbsp;Searches:</b></span>
+      &nbsp;&nbsp;<a href="/search/AdvancedSearch.aspx" class="navlink"><span class="nav"><font color="#CC0000">Advanced</font></span></a>
+      &nbsp;|&nbsp;<a href="/search/MaterialGroupSearch.aspx" class="navlink"><span class="nav">Category</span></a>
+      &nbsp;|&nbsp;<a href="/search/PropertySearch.aspx" class="navlink"><span class="nav">Property</span></a>
+      &nbsp;|&nbsp;<a href="/search/CompositionSearch.aspx" class="navlink"><span class="nav">Metals</span></a>
+      &nbsp;|&nbsp;<a href="/search/SearchTradeName.aspx" class="navlink"><span class="nav">Trade Name</span></a>
+      &nbsp;|&nbsp;<a href="/search/SearchManufacturerName.aspx" class="navlink"><span class="nav">Manufacturer</span></a>
+                &nbsp;|&nbsp;<a href="javascript:RecentMatls.Toggle();" id="ctl00_lnkRecentMatls" class="navlink"><span class="nav"><font color="#CC0000">Recently Viewed Materials</font></span></a>
+    </td>
+
+    <td style="text-align:right; vertical-align:bottom; padding-right:5px;">
+
+      <table class="tabletight t_ableborder" ><tr>
+        <td style=" white-space:nowrap; vertical-align:bottom; " >
+                                        &nbsp;&nbsp;
+                                        <input name="ctl00$txtQuickText" type="text" id="ctl00_txtQuickText" style="width:100px;" maxlength="40" class="quicksearchinput" onkeydown="txtQuickText_OnKeyDown(event);" />
+                                        <input type="image" id="btnQuickTextSearch" style="vertical-align:top; width:60px; height:25px;" src="/images/buttons/btnSearch.gif" alt="Search" onclick="return btnQuickTextSearch_Click()"  />
+                                        <script type="text/javascript">
+
+                                                //SETUP THE AUTOPOST ON ENTER KEY EVENT FOR txtQuickText FIELD
+                                                //document.getElementById("ctl00_txtQuickText").onkeydown=txtQuickText_OnKeyDown;
+
+                                                function txtQuickText_OnKeyDown(evt){
+                                                        //SUBMIT THE FORM AS IF THE BUTTON WAS PUSHED
+                                                        //var UniqueID = "";
+                                                        var txtQuickText = document.getElementById('ctl00_txtQuickText');
+                                                        if(matweb.IsEnterKey(evt))
+                                                                if(checkSearchText(txtQuickText))
+                                                                        //matweb.DoPostBack(UniqueID, "");
+                                                                        window.location.href="/search/QuickText.aspx?SearchText=" + escape(txtQuickText.value);
+                                                        return false;
+                                                }
+
+                                                function btnQuickTextSearch_Click(){
+                                                        var txtQuickText = document.getElementById('ctl00_txtQuickText');
+                                                        if(checkSearchText(txtQuickText))
+                                                                window.location.href="/search/QuickText.aspx?SearchText=" + escape(txtQuickText.value);
+                                                        return false;
+                                                }
+
+                                                function checkSearchText(searchbox){
+                                                        searchbox.value = trim(searchbox.value);
+                                                        if(searchbox.value == ''){
+                                                                //alert('Please enter something to search for');
+                                                                matweb.alert('Please enter something to search for', 'Search Error');
+                                                                //searchbox.focus();
+                                                                return false;
+                                                        }
+                                                        return true;
+                                                }
+
+                                                function trim(s)  { return ltrim(rtrim(s)) }
+                                                function ltrim(s) { return s.replace(/^\s+/g, "") }
+                                                function rtrim(s) { return s.replace(/\s+$/g, "") }
+
+                                        </script>
+                                </td>
+                                </tr>
+                        </table>
+
+    </td>
+  </tr>
+  <tr style="background-image:url(/images/shad.gif);height:7px;" ><td colspan="2"></td></tr>
+</table>
+
+<!-- ====================================== MAIN CONTENT ============================================= -->
+<div style="vertical-align:top; padding-left:10px; padding-right:10px;" >
+
+
+
+
+
+	<br />
+	<table class="tabletight">
+		<tr>
+			<td style="vertical-align:middle;">
+				<a href="#help"><img src="/images/buttons/iconHelp.gif" alt="" /></a>
+				<span class="pageTitle">Advanced Search</span>				
+			</td>
+			<td style="vertical-align:middle; padding-left:25px;">
+
+						
+
+				<span id="ucProgressIndicator" class="progressIndicator" style="display:none;">
+					Working ...	<img src="/images/loading/LoadingProgressBar.gif" alt="" />
+				</span>
+
+			</td>
+		</tr>
+	</table>
+
+	<!--
+	<br />
+	<table border="0" cellpadding="0" cellspacing="0">
+		<tr>
+			<td valign="middle"><a href="/search/flashDemo.aspx?id=4"><img src="/images/buttons/btnFlashDemo.gif" border="0" alt="Flash Demo" /></a></td>
+			<td valign="middle"><span class="hiText">Need some help with this search?	Try our <a href="/search/flashDemo.aspx?id=4" class="reglink">Flash demo</a>!</span></td>
+		</tr>
+	</table>
+	-->
+
+	<script type="text/javascript">
+	
+		// See MS ajax.net client side documentation
+		// http://ajax.asp.net/docs/ClientReference/Sys.Net/WebrequestManagerClass/	
+		Sys.Net.WebRequestManager.add_invokingRequest(OnRequestStart);
+		Sys.Net.WebRequestManager.add_completedRequest(OnRequestEnd);
+		
+		var timerID = 0;
+
+		function OnRequestStart(){
+			document.body.style.cursor="progress";
+			//show the progress indicator only for events that take more than 1 second
+			timerID=setTimeout("showProgressIndicator()",1000);
+		}
+		
+		function showProgressIndicator(){
+			clearTimeout(timerID);
+			var f = document.getElementById("ucProgressIndicator");
+			//matweb.center(f);
+			f.style.display="block";
+		}
+		
+		function OnRequestEnd(){
+			clearTimeout(timerID); //clear the timer, if it has not run yet.
+			document.body.style.cursor="auto";
+			var f = document.getElementById("ucProgressIndicator");
+			f.style.display="none";
+		}
+		
+	</script>
+	
+	
+	
+	
+	<div id="ctl00_ContentMain_pnlRegisteredContent">
+	
+
+		<table class="t_ableborder t_ablegrid">
+			<tr><td style="vertical-align:top;">
+
+		<!--	
+		Add Search Criteria:<br />
+		-->
+
+				<table class="tabset" cellpadding="0" cellspacing="0" id="Table1" style="z-index:0;"  >
+					<tr>
+						<td id="tabTextLeft" style="background-image:url(/images/tab/tab_left_ON.gif); width:3px;"></td>
+						<td id="tabTextMid" style="background-image:url(/images/tab/tab_mid_ON.gif); ">&nbsp;<a onclick="togglePanel('Text');">Text</a>&nbsp;</td>
+						<td id="tabTextRight" style="background-image:url(/images/tab/tab_right_ON.gif); width:3px;"></td>
+						
+						<td style="width:2px;"></td>
+						
+						<td id="tabPropLeft" style="background-image:url(/images/tab/tab_left_OFF.gif); width:3px;"></td>
+						<td id="tabPropMid" style="background-image:url(/images/tab/tab_mid_OFF.gif); ">&nbsp;<a onclick="togglePanel('Prop');">Property</a>&nbsp;</td>
+						<td id="tabPropRight" style="background-image:url(/images/tab/tab_right_OFF.gif); width:3px;"></td>
+
+						<td style=" width:2px;"></td>
+
+						<td id="tabGroupLeft" style="background-image:url(/images/tab/tab_left_OFF.gif); width:3px;"></td>
+						<td id="tabGroupMid"  style="background-image:url(/images/tab/tab_mid_OFF.gif); ">&nbsp;<a onclick="togglePanel('Group');">Material Category</a>&nbsp;</td>
+						<td id="tabGroupRight"  style="background-image:url(/images/tab/tab_right_OFF.gif); width:3px;"></td>
+
+						<td style=" width:2px;"></td>
+
+						<td id="tabOptionsLeft" style="background-image:url(/images/tab/tab_left_OFF.gif); width:3px;"></td>
+						<td id="tabOptionsMid"  style="background-image:url(/images/tab/tab_mid_OFF.gif); ">&nbsp;<a onclick="togglePanel('Options');">Search Options</a>&nbsp;</td>
+						<td id="tabOptionsRight"  style="background-image:url(/images/tab/tab_right_OFF.gif); width:3px;"></td>
+						
+					</tr>
+				</table>
+
+				<div class="tableborder" style="width:360px; white-space:normal;" >
+				
+				<script type="text/javascript">
+					function txtSearchText_OnKeyDown(evt){
+						matweb.DoPostBack_OnEnter(evt,"ctl00$ContentMain$btnAddTextCriteria");
+					}
+				</script>
+
+				<div id="ctl00_ContentMain_pnlTextCriteria">
+		
+				<span id="ctl00_ContentMain_ajxpnlTextCriteria">
+							<strong>Enter Search Text:</strong><br />
+							<input name="ctl00$ContentMain$ucTextEdit1$txtSearchText" type="text" id="ctl00_ContentMain_ucTextEdit1_txtSearchText" style="width:235px;" onkeydown="txtSearchText_OnKeyDown(event);" />
+
+
+
+<p/>How should multiple words be handled:
+<br /><select name="ctl00$ContentMain$ucTextEdit1$drpFullTextMultipleWordHandler" id="ctl00_ContentMain_ucTextEdit1_drpFullTextMultipleWordHandler">
+			<option selected="selected" value="AND">Material should include ALL of my words</option>
+			<option value="OR">Material may contain ANY of my words</option>
+			<option value="PHRASE">Material should contain the full phrase</option>
+
+		</select>
+
+<p/><input id="ctl00_ContentMain_ucTextEdit1_chkFullTextWildcardHandler" type="checkbox" name="ctl00$ContentMain$ucTextEdit1$chkFullTextWildcardHandler" /><label for="ctl00_ContentMain_ucTextEdit1_chkFullTextWildcardHandler">Don't use wildcards.  Find the exact word(s) or phrase.  (returns fewer results)</label>
+
+<p/><input id="ctl00_ContentMain_ucTextEdit1_chkExcludeText" type="checkbox" name="ctl00$ContentMain$ucTextEdit1$chkExcludeText" /><label for="ctl00_ContentMain_ucTextEdit1_chkExcludeText">Exclude materials with this text criteria</label>
+
+<!-- ctl00_ContentMain_ucTextEdit1_txtSearchText -->
+
+<script type="text/javascript">
+	function txtSearchText_OnKeyDown(evt){
+		
+	}
+</script>
+
+							
+							<p/><input type="image" name="ctl00$ContentMain$btnAddTextCriteria" id="ctl00_ContentMain_btnAddTextCriteria" title="Add this criteria to the search" src="/images/buttons/btnAddLg.gif" style="border-width:0px;" />
+						</span>
+				
+	</div>
+
+				<script type="text/javascript">
+				
+					function ucPropFinder_OnSelected(PropID,PropertyName){
+						//alert("Property Name: " + Name);
+						//alert("PropID: " + PropID);
+						hdnPropID = $get("ctl00_ContentMain_hdnPropID");
+						hdnPropID.value = PropID;
+						hdnPropGroupID = $get("ctl00_ContentMain_hdnPropGroupID");
+						hdnPropGroupID.value = "0";
+						//__doPostBack triggers the OnServerChange event for hdnPropID
+						__doPostBack("ctl00$ContentMain$hdnPropID","");
+					}
+
+					function ucPropertyTree_OnPropertySelected(Name,PropID){
+						//alert("Property Name: " + Name);
+						//alert("PropID: " + PropID);
+						hdnPropID = $get("ctl00_ContentMain_hdnPropID");
+						hdnPropID.value = PropID;
+						hdnPropGroupID = $get("ctl00_ContentMain_hdnPropGroupID");
+						hdnPropGroupID.value = "0";
+						//__doPostBack triggers the OnServerChange event for hdnPropID
+						__doPostBack("ctl00$ContentMain$hdnPropID","");
+					}
+
+					function ucPropertyTree_OnPropertyGroupSelected(Name,PropGroupID){
+						//alert("Property Group Name: " + Name);
+						//alert("PropGroupID: " + PropGroupID);
+						hdnPropGroupID = $get("ctl00_ContentMain_hdnPropGroupID");
+						hdnPropGroupID.value = PropGroupID;
+						hdnPropID = $get("ctl00_ContentMain_hdnPropID");
+						hdnPropID.value = "0";
+						//__doPostBack triggers the OnServerChange event for hdnPropGroupID
+						__doPostBack("ctl00$ContentMain$hdnPropGroupID","");
+					}
+				</script>
+
+				<div id="ctl00_ContentMain_pnlPropertyCriteria" style="display:none;">
+		
+				
+					<strong>Search for a Property:</strong><br />
+					
+
+<input name="ctl00$ContentMain$ucPropFinder1$txtPropSearchText" type="text" id="ctl00_ContentMain_ucPropFinder1_txtPropSearchText" style="Width:341px;" /><br />
+<select name="ctl00$ContentMain$ucPropFinder1$selectPropertyList" id="ctl00_ContentMain_ucPropFinder1_selectPropertyList" style="position:absolute;display:none;Width:345px;" size="14">
+		</select>
+
+<input type="hidden" name="ctl00$ContentMain$ucPropFinder1$TextBoxWatermarkExtender2_ClientState" id="ctl00_ContentMain_ucPropFinder1_TextBoxWatermarkExtender2_ClientState" />
+
+<script type="text/javascript">
+
+var ucPropFinderManager = new _ucPropFinderManager("ctl00_ContentMain_ucPropFinder1_txtPropSearchText","ctl00_ContentMain_ucPropFinder1_selectPropertyList");
+
+function _ucPropFinderManager(txtPropSearchTextID,selectPropertyListID){
+
+	var txtPropSearchText = document.getElementById(txtPropSearchTextID);
+	var selectPropertyList = document.getElementById(selectPropertyListID);
+	var showtime;
+	var blurtime;
+	var MinTextLength = 4;
+	var KeyStrokeActionDelay = 650;
+	var FadeInOutDelay = 0.2;
+	var LastUsedText;
+
+	//The init function is currently run at the bottom of this class
+	this.init = function(){
+		
+		//Assign Events...
+		txtPropSearchText.onfocus = txtPropSearchText_onfocus;
+		txtPropSearchText.onkeyup = txtPropSearchText_checktext;
+		txtPropSearchText.onblur = selectPropertyList_startblur;
+
+		selectPropertyList.onfocus = selectPropertyList_clearblur;
+		selectPropertyList.onchange = selectPropertyList_onchange;
+		selectPropertyList.onblur = selectPropertyList_startblur;
+
+	}
+
+	txtPropSearchText_onfocus = function(){
+		//alert("txtPropSearchText_onfocus");
+		if(txtPropSearchText.value == "Type at least 4 characters here...")
+			txtPropSearchText.value = "";
+		selectPropertyList_clearblur();
+		txtPropSearchText_checktext();
+	}
+
+	txtPropSearchText_checktext=function(){
+		//alert("txtPropSearchText_checktext()");
+		var searchText = txtPropSearchText.value;
+		//alert("txtPropSearchText_checktext() --> searchText: " + searchText);
+		clearTimeout(showtime);
+		if(searchText.length >= MinTextLength){
+			showtime = setTimeout(function(){
+				selectPropertyList.style.display = "block";
+				if(txtPropSearchText.value!=LastUsedText){
+					LastUsedText = searchText;
+					aci.matweb.WebServices.Properties.FindProperties(searchText,DisplayPropData,matweb.WebServiceErrorHandler,"txtPropSearchText_checktext");
+				}
+				//AjaxControlToolkit.Animation.FadeInAnimation.play(selectPropertyList, FadeInOutDelay, 1, 25, 0, 1, true);
+			},KeyStrokeActionDelay);
+		}
+		else{
+			LastUsedText = "";
+			showtime = setTimeout(function(){
+				selectPropertyList.options.length = 0;
+				selectPropertyList.style.display = "none";
+				//AjaxControlToolkit.Animation.FadeOutAnimation.play(selectPropertyList,FadeInOutDelay);
+				//AjaxControlToolkit.Animation.FadeOutAnimation.play(selectPropertyList,FadeInOutDelay, 25, 0, 1, true);
+			},KeyStrokeActionDelay);
+		}
+	}
+
+	selectPropertyList_clearblur=function(){
+		clearTimeout(blurtime);
+	}
+
+	selectPropertyList_onchange=function(){
+		var PropID = selectPropertyList.options[selectPropertyList.selectedIndex].value;
+		var MatGroupText = selectPropertyList.options[selectPropertyList.selectedIndex].text;
+		//alert("Selected PropID: " + PropID);
+		//alert("Selected MatGroupText: " + MatGroupText);
+		//When no data is found, we have a "No Categories Contain Text..." message, but the PropID is set to 0, so we can ignore if PropID == 0.
+		if(PropID > 0){
+			ucPropFinder_OnSelected(PropID,MatGroupText)
+		}
+		selectPropertyList_startblur();
+		//txtPropSearchText.value = "";
+	}
+	
+	selectPropertyList_startblur=function(){
+		//alert("selectPropertyList_startblur()");
+		clearTimeout(blurtime);
+		blurtime = setTimeout(function(){
+			selectPropertyList.style.display = "none";
+			//AjaxControlToolkit.Animation.FadeOutAnimation.play(selectPropertyList,FadeInOutDelay, 25, 0, 1, true);
+		},KeyStrokeActionDelay);
+	}
+
+	DisplayPropData=function(PropertyData){
+		//alert(PropertyData);
+		var PropID,PropertyName, MatCount;
+		selectPropertyList.options.length = 0;//clear any existing options....
+		if(PropertyData.length==0){
+				//alert(vwMaterialGroupList[i].PropertyName);
+				PropID = 0;
+				PropertyName = "No properties contain the text: " + txtPropSearchText.value;
+				selectPropertyList.options[0] = new Option(PropertyName,PropID);					
+		}
+		else{
+			for(i=0;i<PropertyData.length;i++){
+				//alert(vwMaterialGroupList[i].PropertyName);
+				MatCount = PropertyData[i].MatCount;
+				PropID = PropertyData[i].PropID;
+				PropertyName = PropertyData[i].PropertyName + " (" + MatCount + " matls)";
+				selectPropertyList.options[i] = new Option(PropertyName,PropID);					
+			}
+		}
+	}
+	
+	this.init();
+	
+}//end function
+	
+</script>
+
+
+				
+					<!-- <strong>Find a Property Heirarchicially:</strong><br />-->
+					<strong>Select a Property:</strong><br />
+					<div class="tableborder" style="height:180px; width:340px; overflow:scroll;">
+					<a href="#ctl00_ContentMain_ucPropertyTree_msTreeView_SkipLink"><img alt="Skip Navigation Links." src="/WebResource.axd?d=vAkieGj3ugBpu6CKp7dqvCP5iHLzPbUd2XME-h1vQcC6d5hLg7Vc1kNVzB8A45Ui3K9XZ9m3-E2pxsaJQYh2uMkAul41&amp;t=638313619312541215" width="0" height="0" style="border-width:0px;" /></a><div id="ctl00_ContentMain_ucPropertyTree_msTreeView">
+			<table cellpadding="0" cellspacing="0" style="border-width:0;">
+				<tr>
+					<td><a id="ctl00_ContentMain_ucPropertyTree_msTreeViewn0" href="javascript:TreeView_PopulateNode(ctl00_ContentMain_ucPropertyTree_msTreeView_Data,0,document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewn0'),document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewt0'),null,'r','Physical (10 props)','GROUP_2','f','','f')"><img src="/WebResource.axd?d=6v5qM6VKQYD3XNwwXEy7Tix7dzVdqDJ8QTRIlUPrzXQqNsXQgUwIfmn34ZzRORd_IZj0bF4vkZzID1HuSFE5uKyLgaPYeAYE8VT8HYfb3Rk6zsDw0&amp;t=638313619312541215" alt="Expand Physical (10 props)" style="border-width:0;" /></a></td><td class="ctl00_ContentMain_ucPropertyTree_msTreeView_2"><a class="ctl00_ContentMain_ucPropertyTree_msTreeView_0 ctl00_ContentMain_ucPropertyTree_msTreeView_1" href="javascript:TreeView_PopulateNode(ctl00_ContentMain_ucPropertyTree_msTreeView_Data,0,document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewn0'),document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewt0'),null,'r','Physical (10 props)','GROUP_2','f','','f')" id="ctl00_ContentMain_ucPropertyTree_msTreeViewt0">Physical (10 props)</a></td>
+				</tr><tr style="height:0px;">
+					<td></td>
+				</tr>
+			</table><table cellpadding="0" cellspacing="0" style="border-width:0;">
+				<tr style="height:0px;">
+					<td></td>
+				</tr><tr>
+					<td><a id="ctl00_ContentMain_ucPropertyTree_msTreeViewn1" href="javascript:TreeView_PopulateNode(ctl00_ContentMain_ucPropertyTree_msTreeView_Data,1,document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewn1'),document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewt1'),null,'t','Mechanical (60 props)','GROUP_4','f','','f')"><img src="/WebResource.axd?d=TinC6igX1vPDgWh7DstWwBTHTyH4uuybDU4NW47jJD06wHdAO3YyJC_eKK1Zn5oIbwqRo4Cri8YwhA82G-LD0p14yEF1EfoIZvKleYMIuQ2K1hkE0&amp;t=638313619312541215" alt="Expand Mechanical (60 props)" style="border-width:0;" /></a></td><td class="ctl00_ContentMain_ucPropertyTree_msTreeView_2"><a class="ctl00_ContentMain_ucPropertyTree_msTreeView_0 ctl00_ContentMain_ucPropertyTree_msTreeView_1" href="javascript:TreeView_PopulateNode(ctl00_ContentMain_ucPropertyTree_msTreeView_Data,1,document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewn1'),document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewt1'),null,'t','Mechanical (60 props)','GROUP_4','f','','f')" id="ctl00_ContentMain_ucPropertyTree_msTreeViewt1">Mechanical (60 props)</a></td>
+				</tr><tr style="height:0px;">
+					<td></td>
+				</tr>
+			</table><table cellpadding="0" cellspacing="0" style="border-width:0;">
+				<tr style="height:0px;">
+					<td></td>
+				</tr><tr>
+					<td><a id="ctl00_ContentMain_ucPropertyTree_msTreeViewn2" href="javascript:TreeView_PopulateNode(ctl00_ContentMain_ucPropertyTree_msTreeView_Data,2,document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewn2'),document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewt2'),null,'t','Electrical (8 props)','GROUP_5','f','','f')"><img src="/WebResource.axd?d=TinC6igX1vPDgWh7DstWwBTHTyH4uuybDU4NW47jJD06wHdAO3YyJC_eKK1Zn5oIbwqRo4Cri8YwhA82G-LD0p14yEF1EfoIZvKleYMIuQ2K1hkE0&amp;t=638313619312541215" alt="Expand Electrical (8 props)" style="border-width:0;" /></a></td><td class="ctl00_ContentMain_ucPropertyTree_msTreeView_2"><a class="ctl00_ContentMain_ucPropertyTree_msTreeView_0 ctl00_ContentMain_ucPropertyTree_msTreeView_1" href="javascript:TreeView_PopulateNode(ctl00_ContentMain_ucPropertyTree_msTreeView_Data,2,document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewn2'),document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewt2'),null,'t','Electrical (8 props)','GROUP_5','f','','f')" id="ctl00_ContentMain_ucPropertyTree_msTreeViewt2">Electrical (8 props)</a></td>
+				</tr><tr style="height:0px;">
+					<td></td>
+				</tr>
+			</table><table cellpadding="0" cellspacing="0" style="border-width:0;">
+				<tr style="height:0px;">
+					<td></td>
+				</tr><tr>
+					<td><a id="ctl00_ContentMain_ucPropertyTree_msTreeViewn3" href="javascript:TreeView_PopulateNode(ctl00_ContentMain_ucPropertyTree_msTreeView_Data,3,document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewn3'),document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewt3'),null,'t','Thermal (32 props)','GROUP_6','f','','f')"><img src="/WebResource.axd?d=TinC6igX1vPDgWh7DstWwBTHTyH4uuybDU4NW47jJD06wHdAO3YyJC_eKK1Zn5oIbwqRo4Cri8YwhA82G-LD0p14yEF1EfoIZvKleYMIuQ2K1hkE0&amp;t=638313619312541215" alt="Expand Thermal (32 props)" style="border-width:0;" /></a></td><td class="ctl00_ContentMain_ucPropertyTree_msTreeView_2"><a class="ctl00_ContentMain_ucPropertyTree_msTreeView_0 ctl00_ContentMain_ucPropertyTree_msTreeView_1" href="javascript:TreeView_PopulateNode(ctl00_ContentMain_ucPropertyTree_msTreeView_Data,3,document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewn3'),document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewt3'),null,'t','Thermal (32 props)','GROUP_6','f','','f')" id="ctl00_ContentMain_ucPropertyTree_msTreeViewt3">Thermal (32 props)</a></td>
+				</tr><tr style="height:0px;">
+					<td></td>
+				</tr>
+			</table><table cellpadding="0" cellspacing="0" style="border-width:0;">
+				<tr style="height:0px;">
+					<td></td>
+				</tr><tr>
+					<td><a id="ctl00_ContentMain_ucPropertyTree_msTreeViewn4" href="javascript:TreeView_PopulateNode(ctl00_ContentMain_ucPropertyTree_msTreeView_Data,4,document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewn4'),document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewt4'),null,'t','Optical (6 props)','GROUP_8','f','','f')"><img src="/WebResource.axd?d=TinC6igX1vPDgWh7DstWwBTHTyH4uuybDU4NW47jJD06wHdAO3YyJC_eKK1Zn5oIbwqRo4Cri8YwhA82G-LD0p14yEF1EfoIZvKleYMIuQ2K1hkE0&amp;t=638313619312541215" alt="Expand Optical (6 props)" style="border-width:0;" /></a></td><td class="ctl00_ContentMain_ucPropertyTree_msTreeView_2"><a class="ctl00_ContentMain_ucPropertyTree_msTreeView_0 ctl00_ContentMain_ucPropertyTree_msTreeView_1" href="javascript:TreeView_PopulateNode(ctl00_ContentMain_ucPropertyTree_msTreeView_Data,4,document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewn4'),document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewt4'),null,'t','Optical (6 props)','GROUP_8','f','','f')" id="ctl00_ContentMain_ucPropertyTree_msTreeViewt4">Optical (6 props)</a></td>
+				</tr><tr style="height:0px;">
+					<td></td>
+				</tr>
+			</table><table cellpadding="0" cellspacing="0" style="border-width:0;">
+				<tr style="height:0px;">
+					<td></td>
+				</tr><tr>
+					<td><a id="ctl00_ContentMain_ucPropertyTree_msTreeViewn5" href="javascript:TreeView_PopulateNode(ctl00_ContentMain_ucPropertyTree_msTreeView_Data,5,document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewn5'),document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewt5'),null,'t','Processing (6 props)','GROUP_9','f','','f')"><img src="/WebResource.axd?d=TinC6igX1vPDgWh7DstWwBTHTyH4uuybDU4NW47jJD06wHdAO3YyJC_eKK1Zn5oIbwqRo4Cri8YwhA82G-LD0p14yEF1EfoIZvKleYMIuQ2K1hkE0&amp;t=638313619312541215" alt="Expand Processing (6 props)" style="border-width:0;" /></a></td><td class="ctl00_ContentMain_ucPropertyTree_msTreeView_2"><a class="ctl00_ContentMain_ucPropertyTree_msTreeView_0 ctl00_ContentMain_ucPropertyTree_msTreeView_1" href="javascript:TreeView_PopulateNode(ctl00_ContentMain_ucPropertyTree_msTreeView_Data,5,document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewn5'),document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewt5'),null,'t','Processing (6 props)','GROUP_9','f','','f')" id="ctl00_ContentMain_ucPropertyTree_msTreeViewt5">Processing (6 props)</a></td>
+				</tr><tr style="height:0px;">
+					<td></td>
+				</tr>
+			</table><table cellpadding="0" cellspacing="0" style="border-width:0;">
+				<tr style="height:0px;">
+					<td></td>
+				</tr><tr>
+					<td><a id="ctl00_ContentMain_ucPropertyTree_msTreeViewn6" href="javascript:TreeView_PopulateNode(ctl00_ContentMain_ucPropertyTree_msTreeView_Data,6,document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewn6'),document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewt6'),null,'l','Component Elements (118 props)','GROUP_13','f','','t')"><img src="/WebResource.axd?d=vUBrM2nNhECNbFO0AJKq52p2zWrY5XG8nWgCDL4AfsrexStb0HREDV6GHMvdkAGDInxYtTyWXuxFUIiQv3JX2fScVRwQsrVv5srHrjOIeC3ayAG20&amp;t=638313619312541215" alt="Expand Component Elements (118 props)" style="border-width:0;" /></a></td><td class="ctl00_ContentMain_ucPropertyTree_msTreeView_2"><a class="ctl00_ContentMain_ucPropertyTree_msTreeView_0 ctl00_ContentMain_ucPropertyTree_msTreeView_1" href="javascript:TreeView_PopulateNode(ctl00_ContentMain_ucPropertyTree_msTreeView_Data,6,document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewn6'),document.getElementById('ctl00_ContentMain_ucPropertyTree_msTreeViewt6'),null,'l','Component Elements (118 props)','GROUP_13','f','','t')" id="ctl00_ContentMain_ucPropertyTree_msTreeViewt6">Component Elements (118 props)</a></td>
+				</tr><tr style="height:0px;">
+					<td></td>
+				</tr>
+			</table>
+		</div><a id="ctl00_ContentMain_ucPropertyTree_msTreeView_SkipLink"></a>
+<span id="ctl00_ContentMain_ucPropertyTree_lblDebug"></span>
+					</div>
+					<!--
+					<strong>Find a Property Alpabetically:</strong><br />
+
+					-->
+					<div id="ctl00_ContentMain_ajxpnlPropertyCriteria">
+			
+					
+					<input name="ctl00$ContentMain$hdnPropID" type="hidden" id="ctl00_ContentMain_hdnPropID" />
+					<input name="ctl00$ContentMain$hdnPropGroupID" type="hidden" id="ctl00_ContentMain_hdnPropGroupID" />
+					<div id="ctl00_ContentMain_ucPropertyEdit1_pnlPropertyLabel">
+				
+	<strong><span id="ctl00_ContentMain_ucPropertyEdit1_lblSelectedType">Selected Property:</span></strong>
+	<div class="selectedItem">
+		<span id="ctl00_ContentMain_ucPropertyEdit1_lblSelectedProperty">none</span>
+	</div>
+
+			</div>
+
+<div style="white-space:nowrap;">
+	<table style=" white-space:nowrap;">
+		<tr>
+			<td style=" white-space:nowrap;">
+				Min: <input name="ctl00$ContentMain$ucPropertyEdit1$txtpMin" type="text" id="ctl00_ContentMain_ucPropertyEdit1_txtpMin" style="width:50px;" />
+				
+			</td>
+			<td style=" white-space:nowrap;">
+				Max: <input name="ctl00$ContentMain$ucPropertyEdit1$txtpMax" type="text" id="ctl00_ContentMain_ucPropertyEdit1_txtpMax" style="width:50px;" />
+				
+			</td>
+			<td style=" white-space:nowrap;">
+				Unit: <select name="ctl00$ContentMain$ucPropertyEdit1$dropPropUOMID" onchange="javascript:setTimeout('__doPostBack(\'ctl00$ContentMain$ucPropertyEdit1$dropPropUOMID\',\'\')', 0)" id="ctl00_ContentMain_ucPropertyEdit1_dropPropUOMID">
+
+			</select>
+			</td>
+		</tr>
+		<tr >
+			<td colspan="3" >
+				<span id="ctl00_ContentMain_ucPropertyEdit1_lblPropertyMinRange" class="usermessage"></span><br />
+				<span id="ctl00_ContentMain_ucPropertyEdit1_lblPropertyMaxRange" class="usermessage"></span>
+				
+			</td>
+		</tr>
+	</table>
+</div>
+
+
+
+
+					<br /><input id="ctl00_ContentMain_chkExcludeProperty" type="checkbox" name="ctl00$ContentMain$chkExcludeProperty" /><label for="ctl00_ContentMain_chkExcludeProperty">Exclude materials with this property criteria</label>
+					<p /><input type="image" name="ctl00$ContentMain$btnAddPropertyCriteria" id="ctl00_ContentMain_btnAddPropertyCriteria" title="Add this criteria to the search" src="../images/buttons/btnAddLg.gif" style="border-width:0px;" />
+					
+		</div>
+				
+	</div>
+				
+				<script type="text/javascript">
+
+				function ucMatGroupFinder_OnSelected(MatGroupID,GroupName){
+					SetMatGroupData(MatGroupID,GroupName)
+				}
+				
+				function ucMatGroupTree_OnSelected(GroupName,MatGroupID){
+					SetMatGroupData(MatGroupID,GroupName)
+				}
+
+				function SetMatGroupData(MatGroupID,GroupName){
+					//alert("GroupName: " + GroupName);
+					//alert("MatGroupID: " + MatGroupID);
+					txtMatGroupID = $get("ctl00_ContentMain_txtMatGroupID");
+					txtMatGroupID.value = MatGroupID;
+					txtMatGroupName = $get("ctl00_ContentMain_txtMatGroupName");
+					txtMatGroupName.value = GroupName;
+					divMatGroupName = $get("divSelectedMatGroup");
+					divMatGroupName.innerHTML = GroupName;
+				}
+
+				</script>
+
+				<div id="ctl00_ContentMain_pnlMaterialGroupCriteria" style="display:none;">
+		
+					<!--<strong>Find a Material Group Heirarchicially:</strong><br />-->
+					<strong>Search for a Material Category: </strong><br />
+					
+
+<input name="ctl00$ContentMain$ucMatGroupFinder$txtSearchText" type="text" id="ctl00_ContentMain_ucMatGroupFinder_txtSearchText" style="Width:341px;" /><br />
+<select name="ctl00$ContentMain$ucMatGroupFinder$selectCategoryList" id="ctl00_ContentMain_ucMatGroupFinder_selectCategoryList" style="position:absolute;display:none;Width:345px;" size="14">
+		</select>
+
+<input type="hidden" name="ctl00$ContentMain$ucMatGroupFinder$TextBoxWatermarkExtender2_ClientState" id="ctl00_ContentMain_ucMatGroupFinder_TextBoxWatermarkExtender2_ClientState" />
+
+<script type="text/javascript">
+
+var ucMatGroupFinderManager = new _ucMatGroupFinderManager("ctl00_ContentMain_ucMatGroupFinder_txtSearchText","ctl00_ContentMain_ucMatGroupFinder_selectCategoryList");
+
+function _ucMatGroupFinderManager(txtSearchTextID,selectCategoryListID){
+
+	var txtSearchText = document.getElementById(txtSearchTextID);
+	var selectCategoryList = document.getElementById(selectCategoryListID);
+	var showtime;
+	var blurtime;
+	var MinTextLength = 4;
+	var KeyStrokeActionDelay = 650;
+	var FadeInOutDelay = 0.2;
+	var LastUsedText;
+	
+	//The init function is currently run at the bottom of this class
+	this.init=function(){
+
+		txtSearchText.onfocus = txtSearchText_onfocus;
+		txtSearchText.onkeyup = txtSearchText_checktext;
+		txtSearchText.onblur = selectCategoryList_startblur;
+		
+		selectCategoryList.onfocus = selectCategoryList_clearblur;
+		selectCategoryList.onchange = selectCategoryList_onchange;
+		selectCategoryList.onblur = selectCategoryList_startblur;
+
+	}
+
+	txtSearchText_onfocus = function(){
+		if(txtSearchText.value == "Type at least 4 characters here...")
+			txtSearchText.value = "";
+		selectCategoryList_clearblur();
+		txtSearchText_checktext();
+	}
+
+	function txtSearchText_checktext(){
+		searchText = txtSearchText.value;
+		//alert(searchText);
+		clearTimeout(showtime);
+		if(searchText.length >= MinTextLength){
+			showtime = setTimeout(function(){
+				selectCategoryList.style.display = "block";
+				if(txtSearchText.value!=LastUsedText){
+					LastUsedText = searchText;
+					aci.matweb.WebServices.MatGroups.FindMatGroups(searchText,DisplayCatData,matweb.WebServiceErrorHandler,"txtSearchText_checktext");
+				}
+				//AjaxControlToolkit.Animation.FadeInAnimation.play(selectCategoryList, FadeInOutDelay, 1, 25, 0, 1, true);
+			},KeyStrokeActionDelay);
+		}
+		else{
+			LastUsedText = "";
+			showtime = setTimeout(function(){
+				selectCategoryList.options.length = 0;
+				selectCategoryList.style.display = "none";
+				//AjaxControlToolkit.Animation.FadeOutAnimation.play(selectCategoryList,FadeInOutDelay);
+				//AjaxControlToolkit.Animation.FadeOutAnimation.play(selectCategoryList,FadeInOutDelay, 25, 0, 1, true);
+			},KeyStrokeActionDelay);
+		}
+	}
+
+	function selectCategoryList_clearblur(){
+		clearTimeout(blurtime);
+	}
+
+	function selectCategoryList_onchange(){
+		var MatGroupID = selectCategoryList.options[selectCategoryList.selectedIndex].value;
+		var MatGroupText = selectCategoryList.options[selectCategoryList.selectedIndex].text;
+		//alert("Selected MatGroupID: " + MatGroupID);
+		//alert("Selected MatGroupText: " + MatGroupText);
+		//When no data is found, we have a "No Categories Contain Text..." message, but the MatGroupID is set to 0, so we can ignore if MatGroupID == 0.
+		if(MatGroupID > 0){
+			ucMatGroupFinder_OnSelected(MatGroupID,MatGroupText)
+		}
+		selectCategoryList_startblur();
+		//txtSearchText.value = "";
+	}
+	
+	function selectCategoryList_startblur(){
+		//alert("selectCategoryList_onblur()");
+		clearTimeout(blurtime);
+		blurtime = setTimeout(function(){
+			selectCategoryList.style.display = "none";
+			//AjaxControlToolkit.Animation.FadeOutAnimation.play(selectCategoryList,FadeInOutDelay, 25, 0, 1, true);
+		},KeyStrokeActionDelay);
+	}
+	
+	function DisplayCatData(MatGroupData){
+		//alert("GetCatData()");
+		//alert("vwMaterialGroupList: " + vwMaterialGroupList);
+		var MatGroupID,GroupName, MatCount;
+		selectCategoryList.options.length = 0;//clear any existing options....
+		if(MatGroupData.length==0){
+				//alert(vwMaterialGroupList[i].GroupName);
+				MatGroupID = 0;
+				GroupName = "No categories contain the text: " + txtSearchText.value
+				selectCategoryList.options[0] = new Option(GroupName,MatGroupID);					
+		}
+		else{
+			for(i=0;i<MatGroupData.length;i++){
+				//alert(vwMaterialGroupList[i].GroupName);
+				MatCount = MatGroupData[i].MatCount;
+				MatGroupID = MatGroupData[i].MatGroupID;
+				GroupName = MatGroupData[i].GroupName + " (" + MatCount + " matls)";
+				selectCategoryList.options[i] = new Option(GroupName,MatGroupID);					
+			}
+		}
+	}
+	
+	this.init();
+
+}//end class
+	
+</script>
+
+
+					<strong>Select a Material Category: </strong><br />
+					<div class="tableborder" style="height:180px; width:340px; overflow:scroll;">
+					<a href="#ctl00_ContentMain_ucMatGroupTree_msTreeView_SkipLink"><img alt="Skip Navigation Links." src="/WebResource.axd?d=vAkieGj3ugBpu6CKp7dqvCP5iHLzPbUd2XME-h1vQcC6d5hLg7Vc1kNVzB8A45Ui3K9XZ9m3-E2pxsaJQYh2uMkAul41&amp;t=638313619312541215" width="0" height="0" style="border-width:0px;" /></a><div id="ctl00_ContentMain_ucMatGroupTree_msTreeView">
+			<table cellpadding="0" cellspacing="0" style="border-width:0;">
+				<tr>
+					<td><a id="ctl00_ContentMain_ucMatGroupTree_msTreeViewn0" href="javascript:TreeView_PopulateNode(ctl00_ContentMain_ucMatGroupTree_msTreeView_Data,0,document.getElementById('ctl00_ContentMain_ucMatGroupTree_msTreeViewn0'),document.getElementById('ctl00_ContentMain_ucMatGroupTree_msTreeViewt0'),null,'r','Carbon (866 matls)','283','f','','f')"><img src="/WebResource.axd?d=6v5qM6VKQYD3XNwwXEy7Tix7dzVdqDJ8QTRIlUPrzXQqNsXQgUwIfmn34ZzRORd_IZj0bF4vkZzID1HuSFE5uKyLgaPYeAYE8VT8HYfb3Rk6zsDw0&amp;t=638313619312541215" alt="Expand Carbon (866 matls)" style="border-width:0;" /></a></td><td class="ctl00_ContentMain_ucMatGroupTree_msTreeView_2"><a class="ctl00_ContentMain_ucMatGroupTree_msTreeView_0 ctl00_ContentMain_ucMatGroupTree_msTreeView_1" href="javascript:ucMatGroupTree_OnSelected('Carbon (866 matls)','283')" id="ctl00_ContentMain_ucMatGroupTree_msTreeViewt0">Carbon (866 matls)</a></td>
+				</tr><tr style="height:0px;">
+					<td></td>
+				</tr>
+			</table><table cellpadding="0" cellspacing="0" style="border-width:0;">
+				<tr style="height:0px;">
+					<td></td>
+				</tr><tr>
+					<td><a id="ctl00_ContentMain_ucMatGroupTree_msTreeViewn1" href="javascript:TreeView_PopulateNode(ctl00_ContentMain_ucMatGroupTree_msTreeView_Data,1,document.getElementById('ctl00_ContentMain_ucMatGroupTree_msTreeViewn1'),document.getElementById('ctl00_ContentMain_ucMatGroupTree_msTreeViewt1'),null,'t','Ceramic (10004 matls)','11','f','','f')"><img src="/WebResource.axd?d=TinC6igX1vPDgWh7DstWwBTHTyH4uuybDU4NW47jJD06wHdAO3YyJC_eKK1Zn5oIbwqRo4Cri8YwhA82G-LD0p14yEF1EfoIZvKleYMIuQ2K1hkE0&amp;t=638313619312541215" alt="Expand Ceramic (10004 matls)" style="border-width:0;" /></a></td><td class="ctl00_ContentMain_ucMatGroupTree_msTreeView_2"><a class="ctl00_ContentMain_ucMatGroupTree_msTreeView_0 ctl00_ContentMain_ucMatGroupTree_msTreeView_1" href="javascript:ucMatGroupTree_OnSelected('Ceramic (10004 matls)','11')" id="ctl00_ContentMain_ucMatGroupTree_msTreeViewt1">Ceramic (10004 matls)</a></td>
+				</tr><tr style="height:0px;">
+					<td></td>
+				</tr>
+			</table><table cellpadding="0" cellspacing="0" style="border-width:0;">
+				<tr style="height:0px;">
+					<td></td>
+				</tr><tr>
+					<td><a id="ctl00_ContentMain_ucMatGroupTree_msTreeViewn2" href="javascript:TreeView_PopulateNode(ctl00_ContentMain_ucMatGroupTree_msTreeView_Data,2,document.getElementById('ctl00_ContentMain_ucMatGroupTree_msTreeViewn2'),document.getElementById('ctl00_ContentMain_ucMatGroupTree_msTreeViewt2'),null,'t','Fluid (7562 matls)','5','f','','f')"><img src="/WebResource.axd?d=TinC6igX1vPDgWh7DstWwBTHTyH4uuybDU4NW47jJD06wHdAO3YyJC_eKK1Zn5oIbwqRo4Cri8YwhA82G-LD0p14yEF1EfoIZvKleYMIuQ2K1hkE0&amp;t=638313619312541215" alt="Expand Fluid (7562 matls)" style="border-width:0;" /></a></td><td class="ctl00_ContentMain_ucMatGroupTree_msTreeView_2"><a class="ctl00_ContentMain_ucMatGroupTree_msTreeView_0 ctl00_ContentMain_ucMatGroupTree_msTreeView_1" href="javascript:ucMatGroupTree_OnSelected('Fluid (7562 matls)','5')" id="ctl00_ContentMain_ucMatGroupTree_msTreeViewt2">Fluid (7562 matls)</a></td>
+				</tr><tr style="height:0px;">
+					<td></td>
+				</tr>
+			</table><table cellpadding="0" cellspacing="0" style="border-width:0;">
+				<tr style="height:0px;">
+					<td></td>
+				</tr><tr>
+					<td><a id="ctl00_ContentMain_ucMatGroupTree_msTreeViewn3" href="javascript:TreeView_PopulateNode(ctl00_ContentMain_ucMatGroupTree_msTreeView_Data,3,document.getElementById('ctl00_ContentMain_ucMatGroupTree_msTreeViewn3'),document.getElementById('ctl00_ContentMain_ucMatGroupTree_msTreeViewt3'),null,'t','Metal (17052 matls)','9','f','','f')"><img src="/WebResource.axd?d=TinC6igX1vPDgWh7DstWwBTHTyH4uuybDU4NW47jJD06wHdAO3YyJC_eKK1Zn5oIbwqRo4Cri8YwhA82G-LD0p14yEF1EfoIZvKleYMIuQ2K1hkE0&amp;t=638313619312541215" alt="Expand Metal (17052 matls)" style="border-width:0;" /></a></td><td class="ctl00_ContentMain_ucMatGroupTree_msTreeView_2"><a class="ctl00_ContentMain_ucMatGroupTree_msTreeView_0 ctl00_ContentMain_ucMatGroupTree_msTreeView_1" href="javascript:ucMatGroupTree_OnSelected('Metal (17052 matls)','9')" id="ctl00_ContentMain_ucMatGroupTree_msTreeViewt3">Metal (17052 matls)</a></td>
+				</tr><tr style="height:0px;">
+					<td></td>
+				</tr>
+			</table><table cellpadding="0" cellspacing="0" style="border-width:0;">
+				<tr style="height:0px;">
+					<td></td>
+				</tr><tr>
+					<td><a id="ctl00_ContentMain_ucMatGroupTree_msTreeViewn4" href="javascript:TreeView_PopulateNode(ctl00_ContentMain_ucMatGroupTree_msTreeView_Data,4,document.getElementById('ctl00_ContentMain_ucMatGroupTree_msTreeViewn4'),document.getElementById('ctl00_ContentMain_ucMatGroupTree_msTreeViewt4'),null,'t','Other Engineering Material (8063 matls)','285','f','','f')"><img src="/WebResource.axd?d=TinC6igX1vPDgWh7DstWwBTHTyH4uuybDU4NW47jJD06wHdAO3YyJC_eKK1Zn5oIbwqRo4Cri8YwhA82G-LD0p14yEF1EfoIZvKleYMIuQ2K1hkE0&amp;t=638313619312541215" alt="Expand Other Engineering Material (8063 matls)" style="border-width:0;" /></a></td><td class="ctl00_ContentMain_ucMatGroupTree_msTreeView_2"><a class="ctl00_ContentMain_ucMatGroupTree_msTreeView_0 ctl00_ContentMain_ucMatGroupTree_msTreeView_1" href="javascript:ucMatGroupTree_OnSelected('Other Engineering Material (8063 matls)','285')" id="ctl00_ContentMain_ucMatGroupTree_msTreeViewt4">Other Engineering Material (8063 matls)</a></td>
+				</tr><tr style="height:0px;">
+					<td></td>
+				</tr>
+			</table><table cellpadding="0" cellspacing="0" style="border-width:0;">
+				<tr style="height:0px;">
+					<td></td>
+				</tr><tr>
+					<td><a id="ctl00_ContentMain_ucMatGroupTree_msTreeViewn5" href="javascript:TreeView_PopulateNode(ctl00_ContentMain_ucMatGroupTree_msTreeView_Data,5,document.getElementById('ctl00_ContentMain_ucMatGroupTree_msTreeViewn5'),document.getElementById('ctl00_ContentMain_ucMatGroupTree_msTreeViewt5'),null,'t','Polymer (97635 matls)','10','f','','f')"><img src="/WebResource.axd?d=TinC6igX1vPDgWh7DstWwBTHTyH4uuybDU4NW47jJD06wHdAO3YyJC_eKK1Zn5oIbwqRo4Cri8YwhA82G-LD0p14yEF1EfoIZvKleYMIuQ2K1hkE0&amp;t=638313619312541215" alt="Expand Polymer (97635 matls)" style="border-width:0;" /></a></td><td class="ctl00_ContentMain_ucMatGroupTree_msTreeView_2"><a class="ctl00_ContentMain_ucMatGroupTree_msTreeView_0 ctl00_ContentMain_ucMatGroupTree_msTreeView_1" href="javascript:ucMatGroupTree_OnSelected('Polymer (97635 matls)','10')" id="ctl00_ContentMain_ucMatGroupTree_msTreeViewt5">Polymer (97635 matls)</a></td>
+				</tr><tr style="height:0px;">
+					<td></td>
+				</tr>
+			</table><table cellpadding="0" cellspacing="0" style="border-width:0;">
+				<tr style="height:0px;">
+					<td></td>
+				</tr><tr>
+					<td><img src="/WebResource.axd?d=7_V5n1KYSQsj6PoSqgIxb0egBsAa91jSXPkbmM6FaiF14-JsNnpUDnfSdxZcvfd0OQCLDtC24pMIXigO-41cL2rsq-0xea-SSG7yZUyRcliFFqe70&amp;t=638313619312541215" alt="" /></td><td class="ctl00_ContentMain_ucMatGroupTree_msTreeView_2"><a class="ctl00_ContentMain_ucMatGroupTree_msTreeView_0 ctl00_ContentMain_ucMatGroupTree_msTreeView_1" href="javascript:ucMatGroupTree_OnSelected('Pure Element (507 matls)','184')" id="ctl00_ContentMain_ucMatGroupTree_msTreeViewt6">Pure Element (507 matls)</a></td>
+				</tr><tr style="height:0px;">
+					<td></td>
+				</tr>
+			</table><table cellpadding="0" cellspacing="0" style="border-width:0;">
+				<tr style="height:0px;">
+					<td></td>
+				</tr><tr>
+					<td><a id="ctl00_ContentMain_ucMatGroupTree_msTreeViewn7" href="javascript:TreeView_PopulateNode(ctl00_ContentMain_ucMatGroupTree_msTreeView_Data,7,document.getElementById('ctl00_ContentMain_ucMatGroupTree_msTreeViewn7'),document.getElementById('ctl00_ContentMain_ucMatGroupTree_msTreeViewt7'),null,'l','Wood and Natural Products (398 matls)','277','f','','t')"><img src="/WebResource.axd?d=vUBrM2nNhECNbFO0AJKq52p2zWrY5XG8nWgCDL4AfsrexStb0HREDV6GHMvdkAGDInxYtTyWXuxFUIiQv3JX2fScVRwQsrVv5srHrjOIeC3ayAG20&amp;t=638313619312541215" alt="Expand Wood and Natural Products (398 matls)" style="border-width:0;" /></a></td><td class="ctl00_ContentMain_ucMatGroupTree_msTreeView_2"><a class="ctl00_ContentMain_ucMatGroupTree_msTreeView_0 ctl00_ContentMain_ucMatGroupTree_msTreeView_1" href="javascript:ucMatGroupTree_OnSelected('Wood and Natural Products (398 matls)','277')" id="ctl00_ContentMain_ucMatGroupTree_msTreeViewt7">Wood and Natural Products (398 matls)</a></td>
+				</tr><tr style="height:0px;">
+					<td></td>
+				</tr>
+			</table>
+		</div><a id="ctl00_ContentMain_ucMatGroupTree_msTreeView_SkipLink"></a>
+<span id="ctl00_ContentMain_ucMatGroupTree_lblDebug"></span>
+
+					</div>
+						<strong>Selected Material Category:</strong><br />
+							<div id="ctl00_ContentMain_ajxpnlSelectedMatGroup">
+			
+								<div class="selectedItem" id="divSelectedMatGroup" >none</div>
+								<input id="ctl00_ContentMain_chkExcludeCategory" type="checkbox" name="ctl00$ContentMain$chkExcludeCategory" /><label for="ctl00_ContentMain_chkExcludeCategory">Exclude materials in this category</label>
+								<input name="ctl00$ContentMain$txtMatGroupName" type="hidden" id="ctl00_ContentMain_txtMatGroupName" class="selectedItem" value="text" />
+								<input name="ctl00$ContentMain$txtMatGroupID" type="hidden" id="ctl00_ContentMain_txtMatGroupID" />
+							
+		</div>
+						<input type="image" name="ctl00$ContentMain$btnAddMaterialGroupCriteria" id="ctl00_ContentMain_btnAddMaterialGroupCriteria" title="Add this criteria to the search" src="../images/buttons/btnAddLg.gif" style="border-width:0px;" />
+				
+	</div>
+
+				<div id="ctl00_ContentMain_pnlSearchOptions" style="display:none; ">
+		
+					<strong>Select a Search Option:</strong><p />
+					<div id="ctl00_ContentMain_ajxpnlSearchOptions">
+			
+					Include Discontinued Materials: <input id="ctl00_ContentMain_chkIncludeDiscontinued" type="checkbox" name="ctl00$ContentMain$chkIncludeDiscontinued" checked="checked" onclick="javascript:setTimeout('__doPostBack(\'ctl00$ContentMain$chkIncludeDiscontinued\',\'\')', 0)" />
+					
+		</div>
+					<br />
+				
+	</div>
+
+			</div>	
+		</td>
+		
+		<td style="width:10px;"><!-- SPACER CELL --></td>
+		<td style="vertical-align:top;">
+		
+		<span class="" style="font-weight:bold;">Selected Criteria</span><br />
+		<div class="tableborder" style="width:375px;">
+		
+		<div id="ctl00_ContentMain_ajxpnlSearchCriteria">
+		
+
+				<span id="ctl00_ContentMain_lblCriteriaMessage">No Search Criteria Added Yet</span>
+				
+				
+
+				
+
+			
+	</div>
+		</div>
+		
+		<!-- close wrapper table -->
+		</td></tr></table>	
+
+		<div id="ctl00_ContentMain_ajxpnlSearchResults">
+		
+				
+			
+	</div>
+
+		<br />
+
+		<script type="text/javascript">
+			
+			function togglePanel(panel){
+				//alert(panel);		
+				setTabs(panel);
+				setPanels(panel);
+			}
+			
+			function setTabs(panel){
+				switch(panel){
+					case "Text":
+						setTab("Text","ON")
+						setTab("Prop","OFF")
+						setTab("Group","OFF")
+						setTab("Options","OFF")
+						break;
+					case "Prop":
+						setTab("Text","OFF")
+						setTab("Prop","ON")
+						setTab("Group","OFF")
+						setTab("Options","OFF")
+						break;
+					case "Group":
+						setTab("Text","OFF")
+						setTab("Prop","OFF")
+						setTab("Group","ON")
+						setTab("Options","OFF")
+						break;
+					case "Options":
+						setTab("Text","OFF")
+						setTab("Prop","OFF")
+						setTab("Group","OFF")
+						setTab("Options","ON")
+						break;
+					default : 
+						alert("Invalid/Unsupported panel name: " + panel);
+				}
+			}//end function
+			
+			function setTab(panel,ON_OFF){
+				tabLeft = document.getElementById("tab" + panel + "Left");
+				tabMid = document.getElementById("tab" + panel + "Mid");
+				tabRight = document.getElementById("tab" + panel + "Right");
+
+				tabLeft.style.backgroundImage = "url(/images/tab/tab_left_" + ON_OFF + ".gif)";
+				tabMid.style.backgroundImage = "url(/images/tab/tab_mid_" + ON_OFF + ".gif)";
+				tabRight.style.backgroundImage = "url(/images/tab/tab_right_" + ON_OFF + ".gif)";
+			}
+			
+			function setPanels(panel){
+				panelText = document.getElementById("ctl00_ContentMain_pnlTextCriteria");
+				panelProp = document.getElementById("ctl00_ContentMain_pnlPropertyCriteria");
+				panelGroup = document.getElementById("ctl00_ContentMain_pnlMaterialGroupCriteria");
+				panelSearchOptions = document.getElementById("ctl00_ContentMain_pnlSearchOptions");
+
+				switch(panel){
+					case "Text":
+						panelText.style.display = "block";
+						panelProp.style.display = "none";
+						panelGroup.style.display = "none";
+						panelSearchOptions.style.display = "none";
+						break;
+					case "Prop":
+						panelText.style.display = "none";
+						panelProp.style.display = "block";
+						panelGroup.style.display = "none";
+						panelSearchOptions.style.display = "none";
+						break;
+					case "Group":
+						panelText.style.display = "none";
+						panelProp.style.display = "none";
+						panelGroup.style.display = "block";
+						panelSearchOptions.style.display = "none";
+						break;
+					case "Options":
+						panelText.style.display = "none";
+						panelProp.style.display = "none";
+						panelGroup.style.display = "none";
+						panelSearchOptions.style.display = "block";
+						break;
+					default : 
+						alert("Invalid/Unsupported panel name: " + panel);
+				}
+			}//end function
+			
+		</script>
+		
+		<script type="text/javascript">
+			setPanels("Text");
+		</script>
+
+		<div id="ctl00_ContentMain_ajxpnlValidationMessage">
+		
+			
+
+<div id="ctl00_ContentMain_ucAddCriteriaValidationMessage_divPopupMessage" class="divPopupAlert" style="display:none;width:250px;">
+	<table >
+		<tr id="ctl00_ContentMain_ucAddCriteriaValidationMessage_trTitleRow" class="divPopupAlert_TitleRow" style="cursor:move;">
+			<th><span id="ctl00_ContentMain_ucAddCriteriaValidationMessage_lblTitle">User Input Problem</span></th>
+		</tr>
+		
+		<tr class="divPopupAlert_ContentRow" ><td style="" ><span id="ctl00_ContentMain_ucAddCriteriaValidationMessage_lblMessage"></span></td></tr>
+		<tr class="divPopupAlert_ButtonRow"><td><input name="ctl00$ContentMain$ucAddCriteriaValidationMessage$btnOK" type="button" id="ctl00_ContentMain_ucAddCriteriaValidationMessage_btnOK" value="OK" /></td></tr>
+	</table>
+</div>
+
+<input type="hidden" name="ctl00$ContentMain$ucAddCriteriaValidationMessage$hndPopupControl" id="ctl00_ContentMain_ucAddCriteriaValidationMessage_hndPopupControl" />
+
+		
+	</div>	
+	
+	
+</div>
+	
+	<a id="help"></a>
+	
+	<hr/><b>Instructions: </b><br/>
+
+		<ul>
+		<li>combine multiple types of criteria (3 for Registered users, 10 for Premium members)</li>
+		<li>include or exclude keywords</li>
+		<li>include or exclude material categories</li>
+		<li>include or exclude property ranges and optional conditions (i.e. temperature ranges)</li>
+		</ul>
+
+	Each criterion will appear in the Selected Search Criteria list and the materials
+	returned counter will update each time you make a selection and click the <b>Add</b> button.  
+	Scroll down to see the
+	results of your search.  
+	To delete a search criterion, click the <b>Trash Can</b> icon next to it.  
+	To edit only an individual search criterion, click the <b>Pencil</b>  icon next to it. 
+	The Results counter will automatically update after each change to the entered criteria.<p/>
+
+	For example, you could find all materials that:<br/>
+		<ul>
+		<li>are in the Material Category "solder" (<span style="color:#000099; font-style:italic;">greater than 1250 materials</span>)</li>
+		<li>with a melting point < 175°C (<span style="color:#000099; font-style:italic;">greater than 190 materials</span>)</li>
+		<li>exclude lead content above 0.01% (<span style="color:#000099; font-style:italic;">less than 80 materials</span>)</li>
+		</ul>
+
+	<p/>Need more help? Click <a href="/help/AdvancedSearchHelp.aspx">here</a>.
+
+	<p/>Need help with the property criteria? Click <a href="/help/AdvancedSearchHelp.aspx#PropertyFAQ">here</a>.
+
+	<p/><a href="#Top">Top</a>
+
+	<span id="ctl00_ContentMain_lblDebug"></span>
+	
+
+</div>
+<!-- ===================================== END MAIN CONTENT ========================================== -->
+
+<table class="tabletight" style="width:100%" >
+        <tr>
+                <td align="center" class="footer" colspan="3">
+                        <br /><br />
+                
+                        <a href="/membership/regupgrade.aspx" class="footlink"><span class="subscribeLink">Subscribe to Premium Services</span></a><br/>
+                
+                        <span class="footer"><b>Searches:</b>&nbsp;&nbsp;</span>
+                        <a href="/search/AdvancedSearch.aspx" class="footlink"><span class="foot">Advanced</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/search/CompositionSearch.aspx" class="footlink"><span class="foot">Composition</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/search/PropertySearch.aspx" class="footlink"><span class="foot">Property</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/search/MaterialGroupSearch.aspx" class="footlink"><span class="foot">Material&nbsp;Type</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/search/SearchManufacturerName.aspx" class="footlink"><span class="foot">Manufacturer</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/search/SearchTradeName.aspx" class="footlink"><span class="foot">Trade&nbsp;Name</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/search/SearchUNS.aspx" class="footlink"><span class="foot">UNS Number</span></a>
+                        <br />
+                        <span class="footer"><b>Other&nbsp;Links:</b>&nbsp;&nbsp;</span>
+                        <a href="/services/advertising.aspx" class="footlink"><span class="foot">Advertising</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/services/submitdata.aspx" class="footlink"><span class="foot">Submit&nbsp;Data</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/services/databaselicense.aspx" class="footlink"><span class="foot">Database&nbsp;Licensing</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/services/webhosting.aspx" class="footlink"><span class="foot">Web&nbsp;Design&nbsp;&amp;&nbsp;Hosting</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/clickthrough.aspx?addataid=277" class="footlink"><span class="foot">Trade&nbsp;Publications</span></a>
+
+                        <br />
+                        <a href="/reference/suppliers.aspx" class="footlink"><span class="foot">Supplier&nbsp;List</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/tools/unitconverter.aspx" class="footlink"><span class="foot">Unit&nbsp;Converter</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/tools/contents.aspx#reference" class="footlink"><span class="foot">Reference</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/reference/link.aspx" class="footlink"><span class="foot">Links</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/help/help.aspx" class="footlink"><span class="foot">Help</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/services/contact.aspx" class="footlink"><span class="foot">Contact&nbsp;Us</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/tools/contents.aspx" class="footlink"><span class="foot" style="color:red;">Site&nbsp;Map</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/reference/faq.aspx" class="footlink"><span class="foot">FAQ</span></a>&nbsp; &#8226; &nbsp;
+                        <a href="/index.aspx" class="footlink"><span class="foot">Home</span></a>
+                        <br />&nbsp;
+                        <div id="fb-root"></div>
+
+<table><tr><td><script src="http://connect.facebook.net/en_US/all.js#xfbml=1"></script><fb:like-box href="https://www.facebook.com/MatWeb.LLC" width="175" show_faces="false" stream="false" header="false"></fb:like-box>
+
+</td><td>
+
+<a href="https://twitter.com/MatWeb" class="twitter-follow-button" data-show-count="false" data-show-screen-name="false">Follow @MatWeb</a> <script>!function(d,s,id){var js,fjs=d.getElementsByTagName(s)[0];if(!d.getElementById(id)){js=d.createElement(s);js.id=id;js.src="//platform.twitter.com/widgets.js";fjs.parentNode.insertBefore(js,fjs);}}(document,"script","twitter-wjs");</script>
+
+</td></tr></table>
+                </td>
+        </tr>
+        <tr>
+                <td colspan="3"><img src="/images/bluebar.gif" width="100%" height="5" alt="" /></td>
+        </tr>
+        <tr>
+                <td style="background-image:url(/images/gray.gif);"><img src="/images/spacer.gif" width="5" height="1" alt=""/></td>
+                <td style="background-image:url(/images/gray.gif);">
+                        <span class="footer">
+                        Please read our <a href="/reference/terms.aspx" class="footlink"><span class="foot">License Agreement</span></a> regarding materials data and our  <a href="/reference/privacy.aspx" class="footlink"><span class="foot">Privacy Policy</span></a>.
+                        Questions or comments about MatWeb? Please contact us at
+                        <a href="mailto:info@matweb.com" class="footlink"><span class="foot">info@matweb.com</span></a>. We appreciate your input.
+                        <br /><br />
+                        The contents of this web site, the MatWeb logo, and "MatWeb" are Copyright 1996-2025
+                        by MatWeb, LLC. MatWeb is intended for personal, non-commercial use. The contents, results, and technical data from this site
+                        may not be reproduced either electronically, photographically or substantively without permission from MatWeb, LLC.
+                        </span>
+                        <br />
+                </td>
+
+                <td style="background-image:url(/images/gray.gif);"><img src="/images/spacer.gif" width="5" height="1" alt=""/></td>
+        </tr>
+</table>
+
+
+
+
+<script type="text/javascript">
+//<![CDATA[
+var ctl00_ContentMain_ucPropertyTree_msTreeView_ImageArray =  new Array('', '', '', '/WebResource.axd?d=zLp3QJeZSj4-fsnL2_raV70Mk3pr-OdjL_rvrZzXUTCnZ6LU5Dg_Tc5XZg4eZpT9O0gxZJrJcxGb23XJofeGD9JhYLr2wl0VkQZnJOx0T0ShBosq0&t=638313619312541215', '/WebResource.axd?d=vFualGN2ZZ4fny_RX_gYiUTY6FBLUapne4VfY6P3sGiyrOYd-Ji2sWg_olT-exaztendUUEOoH87RS2l44bpZTscfmmv4MKRqJK8rgesmkrNfP2O0&t=638313619312541215', '/WebResource.axd?d=4nLCbQ2Yfc2i_msrQXqKzK8pLQD-GrNVZ7DeXU-La2qatczrgeCLazv0RzIkDDHyYfLFalCBO8s71lRS8yifxTChF9dUJvTLxNEeeFlghyuY0dtM0&t=638313619312541215', '/WebResource.axd?d=uEI6Enq15_q4pXO6g0E7vtAqtD5WIokAEQ2Vz8V3Yi36cefediLfyCwENkPd-w1GxTXu-HkNqcDlrYOw8bxgGqeHJtzc-PBlTa9nrZRfdIyj8fQh0&t=638313619312541215', '/WebResource.axd?d=hzeik1gGhZrfDZXUWCMsBOx5b43bIFor8UCTzm_wuh92b9Z-WQU4_fQCSUw6CaP5tnc9LTU0jl0sy4Y6Cf_c8q8HFXRqeHQuscXIqqLNSZkgl2cu0&t=638313619312541215', '/WebResource.axd?d=6v5qM6VKQYD3XNwwXEy7Tix7dzVdqDJ8QTRIlUPrzXQqNsXQgUwIfmn34ZzRORd_IZj0bF4vkZzID1HuSFE5uKyLgaPYeAYE8VT8HYfb3Rk6zsDw0&t=638313619312541215', '/WebResource.axd?d=d9nh8nEM1YCqIfE9jLzNhPyFIZqARvlFExwnFG0vbvskO-A2qORlhTyUVIxDtSwldGrOp8o9ef8lZ9SRhPQ9rv9TkGV-NVYvH9_yHT6CvWpIPF4S0&t=638313619312541215', '/WebResource.axd?d=7_V5n1KYSQsj6PoSqgIxb0egBsAa91jSXPkbmM6FaiF14-JsNnpUDnfSdxZcvfd0OQCLDtC24pMIXigO-41cL2rsq-0xea-SSG7yZUyRcliFFqe70&t=638313619312541215', '/WebResource.axd?d=TinC6igX1vPDgWh7DstWwBTHTyH4uuybDU4NW47jJD06wHdAO3YyJC_eKK1Zn5oIbwqRo4Cri8YwhA82G-LD0p14yEF1EfoIZvKleYMIuQ2K1hkE0&t=638313619312541215', '/WebResource.axd?d=4B0dvJqmzY4ukTboQq7lmxokRL9NTsoWh4yErB11Tb-ucvMw_p_0mxYVn4U1Uz6Jk795umrO0C4-B-8Yq1Kxxz6uyDT15O2BSCb8349f4YWDdIVy0&t=638313619312541215', '/WebResource.axd?d=TUiibr9hjS_MlNf09dKZECe1z56fbaPbfgJfC5eYJi0TtdBviUcA1JQJLV81aqunzpXysgruhL3ihpgd7ziL5p9SQ86xVLNiUqbYpJnW9Rj7sN1E0&t=638313619312541215', '/WebResource.axd?d=vUBrM2nNhECNbFO0AJKq52p2zWrY5XG8nWgCDL4AfsrexStb0HREDV6GHMvdkAGDInxYtTyWXuxFUIiQv3JX2fScVRwQsrVv5srHrjOIeC3ayAG20&t=638313619312541215', '/WebResource.axd?d=Z-LP5lKcsnv2A9UpExXu-5leQYIAZMYp6SXNognZi1r66YT8u24-YjJaxjisE9ruYU8NKnNz72H4shclsk8PM3S5M-VYMk_F_G5fcd3ra6Sj9CaS0&t=638313619312541215', '/WebResource.axd?d=QI4SACqRn7PxBBHPfkR7peFMAEv7lX1_iZ_7jncKwxRTlvhSAncd5K2oRqw8J8WmJjWQcbGgEblhrufy-hUjZMa1YLUC47mjfV1eS4LM3kUqLT960&t=638313619312541215', '/WebResource.axd?d=ayrFqNSzdiTAdowDVbEH-ZzKbvw5bCq7onyCSAcJhCVPVIHlUB9M_fo8BLUTeGpbtcoMiyFy1MoeEIsweMrpVandBKC4vAK-NCBcfn2FIreK8mEJ0&t=638313619312541215', '/WebResource.axd?d=OK_uWiuoGURaJ3CC0fVlQ7v9GUnIAkx03w03rQ2ENqcwdObLiQwK7B9yRFyAWj9tuUqsa0874ksgkaRo8KirB7q1ZL_huh7gCq_XehXfHMEKMiAl0&t=638313619312541215');
+var ctl00_ContentMain_ucMatGroupTree_msTreeView_ImageArray =  new Array('', '', '', '/WebResource.axd?d=zLp3QJeZSj4-fsnL2_raV70Mk3pr-OdjL_rvrZzXUTCnZ6LU5Dg_Tc5XZg4eZpT9O0gxZJrJcxGb23XJofeGD9JhYLr2wl0VkQZnJOx0T0ShBosq0&t=638313619312541215', '/WebResource.axd?d=vFualGN2ZZ4fny_RX_gYiUTY6FBLUapne4VfY6P3sGiyrOYd-Ji2sWg_olT-exaztendUUEOoH87RS2l44bpZTscfmmv4MKRqJK8rgesmkrNfP2O0&t=638313619312541215', '/WebResource.axd?d=4nLCbQ2Yfc2i_msrQXqKzK8pLQD-GrNVZ7DeXU-La2qatczrgeCLazv0RzIkDDHyYfLFalCBO8s71lRS8yifxTChF9dUJvTLxNEeeFlghyuY0dtM0&t=638313619312541215', '/WebResource.axd?d=uEI6Enq15_q4pXO6g0E7vtAqtD5WIokAEQ2Vz8V3Yi36cefediLfyCwENkPd-w1GxTXu-HkNqcDlrYOw8bxgGqeHJtzc-PBlTa9nrZRfdIyj8fQh0&t=638313619312541215', '/WebResource.axd?d=hzeik1gGhZrfDZXUWCMsBOx5b43bIFor8UCTzm_wuh92b9Z-WQU4_fQCSUw6CaP5tnc9LTU0jl0sy4Y6Cf_c8q8HFXRqeHQuscXIqqLNSZkgl2cu0&t=638313619312541215', '/WebResource.axd?d=6v5qM6VKQYD3XNwwXEy7Tix7dzVdqDJ8QTRIlUPrzXQqNsXQgUwIfmn34ZzRORd_IZj0bF4vkZzID1HuSFE5uKyLgaPYeAYE8VT8HYfb3Rk6zsDw0&t=638313619312541215', '/WebResource.axd?d=d9nh8nEM1YCqIfE9jLzNhPyFIZqARvlFExwnFG0vbvskO-A2qORlhTyUVIxDtSwldGrOp8o9ef8lZ9SRhPQ9rv9TkGV-NVYvH9_yHT6CvWpIPF4S0&t=638313619312541215', '/WebResource.axd?d=7_V5n1KYSQsj6PoSqgIxb0egBsAa91jSXPkbmM6FaiF14-JsNnpUDnfSdxZcvfd0OQCLDtC24pMIXigO-41cL2rsq-0xea-SSG7yZUyRcliFFqe70&t=638313619312541215', '/WebResource.axd?d=TinC6igX1vPDgWh7DstWwBTHTyH4uuybDU4NW47jJD06wHdAO3YyJC_eKK1Zn5oIbwqRo4Cri8YwhA82G-LD0p14yEF1EfoIZvKleYMIuQ2K1hkE0&t=638313619312541215', '/WebResource.axd?d=4B0dvJqmzY4ukTboQq7lmxokRL9NTsoWh4yErB11Tb-ucvMw_p_0mxYVn4U1Uz6Jk795umrO0C4-B-8Yq1Kxxz6uyDT15O2BSCb8349f4YWDdIVy0&t=638313619312541215', '/WebResource.axd?d=TUiibr9hjS_MlNf09dKZECe1z56fbaPbfgJfC5eYJi0TtdBviUcA1JQJLV81aqunzpXysgruhL3ihpgd7ziL5p9SQ86xVLNiUqbYpJnW9Rj7sN1E0&t=638313619312541215', '/WebResource.axd?d=vUBrM2nNhECNbFO0AJKq52p2zWrY5XG8nWgCDL4AfsrexStb0HREDV6GHMvdkAGDInxYtTyWXuxFUIiQv3JX2fScVRwQsrVv5srHrjOIeC3ayAG20&t=638313619312541215', '/WebResource.axd?d=Z-LP5lKcsnv2A9UpExXu-5leQYIAZMYp6SXNognZi1r66YT8u24-YjJaxjisE9ruYU8NKnNz72H4shclsk8PM3S5M-VYMk_F_G5fcd3ra6Sj9CaS0&t=638313619312541215', '/WebResource.axd?d=QI4SACqRn7PxBBHPfkR7peFMAEv7lX1_iZ_7jncKwxRTlvhSAncd5K2oRqw8J8WmJjWQcbGgEblhrufy-hUjZMa1YLUC47mjfV1eS4LM3kUqLT960&t=638313619312541215', '/WebResource.axd?d=ayrFqNSzdiTAdowDVbEH-ZzKbvw5bCq7onyCSAcJhCVPVIHlUB9M_fo8BLUTeGpbtcoMiyFy1MoeEIsweMrpVandBKC4vAK-NCBcfn2FIreK8mEJ0&t=638313619312541215', '/WebResource.axd?d=OK_uWiuoGURaJ3CC0fVlQ7v9GUnIAkx03w03rQ2ENqcwdObLiQwK7B9yRFyAWj9tuUqsa0874ksgkaRo8KirB7q1ZL_huh7gCq_XehXfHMEKMiAl0&t=638313619312541215');
+//]]>
+</script>
+
+
+<script type="text/javascript">
+//<![CDATA[
+
+var callBackFrameUrl='/WebResource.axd?d=Mt7MojvAyTqAEcx0MpKgcF_QVa09tLyMQS6c5JLNO4j2M_F6CMxYnN0HdVYxyrhggOpkTwyNqQ51iS6UoHXgJqHBROE1&t=638313619312541215';
+WebForm_InitCallback();var ctl00_ContentMain_ucPropertyTree_msTreeView_Data = new Object();
+ctl00_ContentMain_ucPropertyTree_msTreeView_Data.images = ctl00_ContentMain_ucPropertyTree_msTreeView_ImageArray;
+ctl00_ContentMain_ucPropertyTree_msTreeView_Data.collapseToolTip = "Collapse {0}";
+ctl00_ContentMain_ucPropertyTree_msTreeView_Data.expandToolTip = "Expand {0}";
+ctl00_ContentMain_ucPropertyTree_msTreeView_Data.expandState = theForm.elements['ctl00_ContentMain_ucPropertyTree_msTreeView_ExpandState'];
+ctl00_ContentMain_ucPropertyTree_msTreeView_Data.selectedNodeID = theForm.elements['ctl00_ContentMain_ucPropertyTree_msTreeView_SelectedNode'];
+for (var i=0;i<19;i++) {
+var preLoad = new Image();
+if (ctl00_ContentMain_ucPropertyTree_msTreeView_ImageArray[i].length > 0)
+preLoad.src = ctl00_ContentMain_ucPropertyTree_msTreeView_ImageArray[i];
+}
+ctl00_ContentMain_ucPropertyTree_msTreeView_Data.lastIndex = 7;
+ctl00_ContentMain_ucPropertyTree_msTreeView_Data.populateLog = theForm.elements['ctl00_ContentMain_ucPropertyTree_msTreeView_PopulateLog'];
+ctl00_ContentMain_ucPropertyTree_msTreeView_Data.treeViewID = 'ctl00$ContentMain$ucPropertyTree$msTreeView';
+ctl00_ContentMain_ucPropertyTree_msTreeView_Data.name = 'ctl00_ContentMain_ucPropertyTree_msTreeView_Data';
+var ctl00_ContentMain_ucMatGroupTree_msTreeView_Data = new Object();
+ctl00_ContentMain_ucMatGroupTree_msTreeView_Data.images = ctl00_ContentMain_ucMatGroupTree_msTreeView_ImageArray;
+ctl00_ContentMain_ucMatGroupTree_msTreeView_Data.collapseToolTip = "Collapse {0}";
+ctl00_ContentMain_ucMatGroupTree_msTreeView_Data.expandToolTip = "Expand {0}";
+ctl00_ContentMain_ucMatGroupTree_msTreeView_Data.expandState = theForm.elements['ctl00_ContentMain_ucMatGroupTree_msTreeView_ExpandState'];
+ctl00_ContentMain_ucMatGroupTree_msTreeView_Data.selectedNodeID = theForm.elements['ctl00_ContentMain_ucMatGroupTree_msTreeView_SelectedNode'];
+for (var i=0;i<19;i++) {
+var preLoad = new Image();
+if (ctl00_ContentMain_ucMatGroupTree_msTreeView_ImageArray[i].length > 0)
+preLoad.src = ctl00_ContentMain_ucMatGroupTree_msTreeView_ImageArray[i];
+}
+ctl00_ContentMain_ucMatGroupTree_msTreeView_Data.lastIndex = 8;
+ctl00_ContentMain_ucMatGroupTree_msTreeView_Data.populateLog = theForm.elements['ctl00_ContentMain_ucMatGroupTree_msTreeView_PopulateLog'];
+ctl00_ContentMain_ucMatGroupTree_msTreeView_Data.treeViewID = 'ctl00$ContentMain$ucMatGroupTree$msTreeView';
+ctl00_ContentMain_ucMatGroupTree_msTreeView_Data.name = 'ctl00_ContentMain_ucMatGroupTree_msTreeView_Data';
+(function() {var fn = function() {AjaxControlToolkit.ModalPopupBehavior.invokeViaServer('ctl00_ContentMain_ucAddCriteriaValidationMessage_ModalPopupExtender1', false); Sys.Application.remove_load(fn);};Sys.Application.add_load(fn);})();Sys.Application.initialize();
+Sys.Application.add_init(function() {
+    $create(AjaxControlToolkit.TextBoxWatermarkBehavior, {"ClientStateFieldID":"ctl00_ContentMain_ucPropFinder1_TextBoxWatermarkExtender2_ClientState","WatermarkCssClass":"greyOut","WatermarkText":"Type at least 4 characters here...","id":"ctl00_ContentMain_ucPropFinder1_TextBoxWatermarkExtender2"}, null, null, $get("ctl00_ContentMain_ucPropFinder1_txtPropSearchText"));
+});
+Sys.Application.add_init(function() {
+    $create(AjaxControlToolkit.TextBoxWatermarkBehavior, {"ClientStateFieldID":"ctl00_ContentMain_ucMatGroupFinder_TextBoxWatermarkExtender2_ClientState","WatermarkCssClass":"greyOut","WatermarkText":"Type at least 4 characters here...","id":"ctl00_ContentMain_ucMatGroupFinder_TextBoxWatermarkExtender2"}, null, null, $get("ctl00_ContentMain_ucMatGroupFinder_txtSearchText"));
+});
+Sys.Application.add_init(function() {
+    $create(AjaxControlToolkit.ModalPopupBehavior, {"BackgroundCssClass":"modalBackground","OkControlID":"ctl00_ContentMain_ucAddCriteriaValidationMessage_btnOK","PopupControlID":"ctl00_ContentMain_ucAddCriteriaValidationMessage_divPopupMessage","PopupDragHandleControlID":"ctl00_ContentMain_ucAddCriteriaValidationMessage_trTitleRow","dynamicServicePath":"/search/AdvancedSearch.aspx","id":"ctl00_ContentMain_ucAddCriteriaValidationMessage_ModalPopupExtender1"}, null, null, $get("ctl00_ContentMain_ucAddCriteriaValidationMessage_hndPopupControl"));
+});
+//]]>
+</script>
+</form>
+
+
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+<script type="text/javascript">
+try {
+var pageTracker = _gat._getTracker("UA-15290815-1");
+pageTracker._setDomainName(".matweb.com");
+pageTracker._trackPageview();
+} catch(err) {}</script>
+
+<!-- 20160905 insert SpecialChem javascript -->
+<script type="text/javascript" src="//collect.specialchem.com/collect.js"></script>
+<script type="text/javascript">
+    //<![CDATA[
+    var _spc = (_spc || []);
+    _spc.push(['init',
+    {
+        partner: 'MatWeb'
+        
+        , uid: '834775'
+        
+        //, iid: '12345'
+    }]);
+    //]]>
+</script>
+<script> (function(){ var s = document.createElement('script'); var h = document.querySelector('head') || document.body; s.src = 'https://acsbapp.com/apps/app/dist/js/app.js'; s.async = true; s.onload = function(){ acsbJS.init({ statementLink : '', footerHtml : '', hideMobile : false, hideTrigger : false, disableBgProcess : false, language : 'en', position : 'right', leadColor : '#146FF8', triggerColor : '#146FF8', triggerRadius : '50%', triggerPositionX : 'right', triggerPositionY : 'bottom', triggerIcon : 'people', triggerSize : 'bottom', triggerOffsetX : 20, triggerOffsetY : 20, mobile : { triggerSize : 'small', triggerPositionX : 'right', triggerPositionY : 'bottom', triggerOffsetX : 20, triggerOffsetY : 20, triggerRadius : '20' } }); }; h.appendChild(s); })();</script>
+</body>
+</html>
